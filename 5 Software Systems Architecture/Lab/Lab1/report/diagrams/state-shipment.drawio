@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net">
+  <diagram id="shipment-state-machine" name="Диаграмма состояний">
+    <mxGraphModel dx="900" dy="700" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="start" value="" style="ellipse;html=1;aspect=fixed;fillColor=#33495E;strokeColor=#33495E;" vertex="1" parent="1">
+          <mxGeometry x="128" y="25" width="20" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="await-loading" value="К загрузке" style="rounded=1;arcSize=23;html=1;whiteSpace=wrap;strokeWidth=1.5;strokeColor=#33495E;fillColor=#EAF2F8;fontFamily=Arial;fontColor=#1E3142;fontSize=19;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="42" y="98" width="192" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="ready" value="Готово к выдаче" style="rounded=1;arcSize=23;html=1;whiteSpace=wrap;strokeWidth=1.5;strokeColor=#33495E;fillColor=#EAF2F8;fontFamily=Arial;fontColor=#1E3142;fontSize=19;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="42" y="241" width="192" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="issued" value="Выдано" style="rounded=1;arcSize=23;html=1;whiteSpace=wrap;strokeWidth=1.5;strokeColor=#33495E;fillColor=#EAF2F8;fontFamily=Arial;fontColor=#1E3142;fontSize=19;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="554" y="241" width="164" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="expired" value="Срок истёк" style="rounded=1;arcSize=23;html=1;whiteSpace=wrap;strokeWidth=1.5;strokeColor=#33495E;fillColor=#EAF2F8;fontFamily=Arial;fontColor=#1E3142;fontSize=19;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="42" y="404" width="192" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="collected" value="Изъято" style="rounded=1;arcSize=23;html=1;whiteSpace=wrap;strokeWidth=1.5;strokeColor=#33495E;fillColor=#EAF2F8;fontFamily=Arial;fontColor=#1E3142;fontSize=19;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="42" y="537" width="192" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="issued-end" value="" style="ellipse;html=1;aspect=fixed;fillColor=#FFFFFF;strokeColor=#33495E;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="625" y="340" width="22" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="issued-end-center" value="" style="ellipse;html=1;aspect=fixed;fillColor=#33495E;strokeColor=none;" vertex="1" connectable="0" parent="issued-end">
+          <mxGeometry x="5" y="5" width="12" height="12" as="geometry" />
+        </mxCell>
+        <mxCell id="collected-end" value="" style="ellipse;html=1;aspect=fixed;fillColor=#FFFFFF;strokeColor=#33495E;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="127" y="636" width="22" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="collected-end-center" value="" style="ellipse;html=1;aspect=fixed;fillColor=#33495E;strokeColor=none;" vertex="1" connectable="0" parent="collected-end">
+          <mxGeometry x="5" y="5" width="12" height="12" as="geometry" />
+        </mxCell>
+        <mxCell id="initial" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=1.5;strokeColor=#33495E;endArrow=open;endFill=0;endSize=9;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="start" target="await-loading">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="placement" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=1.5;strokeColor=#33495E;endArrow=open;endFill=0;endSize=9;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="await-loading" target="ready">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="placement-label" value="UC-02 Размещение подтверждено" style="edgeLabel;html=1;align=left;verticalAlign=middle;resizable=0;points=[];fontFamily=Arial;fontSize=16;fontColor=#1E3142;" vertex="1" connectable="0" parent="placement">
+          <mxGeometry x="0" y="0" relative="1" as="geometry"><mxPoint x="24" as="offset" /></mxGeometry>
+        </mxCell>
+        <mxCell id="delivery" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=1.5;strokeColor=#33495E;endArrow=open;endFill=0;endSize=9;exitX=1;exitY=0.32;entryX=0;entryY=0.32;" edge="1" parent="1" source="ready" target="issued">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="delivery-label" value="UC-01 Получение подтверждено" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Arial;fontSize=16;fontColor=#1E3142;" vertex="1" connectable="0" parent="delivery">
+          <mxGeometry relative="1" as="geometry"><mxPoint y="-15" as="offset" /></mxGeometry>
+        </mxCell>
+        <mxCell id="reconciled-delivery" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=1.5;strokeColor=#33495E;endArrow=open;endFill=0;endSize=9;exitX=1;exitY=0.76;entryX=0;entryY=0.76;" edge="1" parent="1" source="ready" target="issued">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="reconciled-delivery-label" value="UC-07 Выдача подтверждена проверкой" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Arial;fontSize=16;fontColor=#1E3142;" vertex="1" connectable="0" parent="reconciled-delivery">
+          <mxGeometry relative="1" as="geometry"><mxPoint y="16" as="offset" /></mxGeometry>
+        </mxCell>
+        <mxCell id="expiration" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=1.5;strokeColor=#33495E;endArrow=open;endFill=0;endSize=9;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="ready" target="expired">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="expiration-label" value="UC-11 Срок хранения истёк&lt;br&gt;[нет активного доступа и открытой проверки]" style="edgeLabel;html=1;align=left;verticalAlign=middle;resizable=0;points=[];fontFamily=Arial;fontSize=16;fontColor=#1E3142;" vertex="1" connectable="0" parent="expiration">
+          <mxGeometry x="0" y="0" relative="1" as="geometry"><mxPoint x="24" as="offset" /></mxGeometry>
+        </mxCell>
+        <mxCell id="withdrawal" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=1.5;strokeColor=#33495E;endArrow=open;endFill=0;endSize=9;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="expired" target="collected">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="withdrawal-label" value="UC-08 Изъятие подтверждено" style="edgeLabel;html=1;align=left;verticalAlign=middle;resizable=0;points=[];fontFamily=Arial;fontSize=16;fontColor=#1E3142;" vertex="1" connectable="0" parent="withdrawal">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="24" as="offset" /></mxGeometry>
+        </mxCell>
+        <mxCell id="issue-finish" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=1.5;strokeColor=#33495E;endArrow=open;endFill=0;endSize=9;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="issued" target="issued-end">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="withdrawal-finish" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=1.5;strokeColor=#33495E;endArrow=open;endFill=0;endSize=9;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="collected" target="collected-end">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -3,11 +3,18 @@ import numpy as np
 from .spectral import load_tables
 
 
-# CIE RGB→XYZ 矩阵，与显示用 sRGB 矩阵属于不同颜色空间。
-CIE_RGB_TO_XYZ = np.array([[.49, .31, .20],
-                          [.17697, .81240, .01063], [0, .01, .99]])
-# 由同一矩阵求逆实现 XYZ→CIE RGB；CIE RGB 坐标允许有符号分量。
-XYZ_TO_CIE_RGB = np.linalg.inv(CIE_RGB_TO_XYZ)
+# 任务书给出的 CIE RGB→XYZ 矩阵，包含外部系数 1/0.17697。
+CIE_RGB_TO_XYZ = np.array([
+    [0.49000, 0.31000, 0.20000],
+    [0.17697, 0.81240, 0.01063],
+    [0.00000, 0.01000, 0.99000],
+])
+# XYZ→CIE RGB 采用任务书所列的独立矩阵。两条公式往返会引入约 5.65 倍的缩放。
+XYZ_TO_CIE_RGB = np.array([
+    [2.36461, -0.89654, -0.46807],
+    [-0.51517, 1.42641, 0.08876],
+    [0.00520, -0.01441, 1.00920],
+])
 # 将 XYZ 转为线性 sRGB，gamma 编码留到最后显示时进行。
 XYZ_TO_LINEAR_SRGB = np.array([[3.2406, -1.5372, -.4986],
                               [-.9689, 1.8758, .0415], [.0557, -.2040, 1.0570]])

@@ -1,0 +1,1015 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jakarta EE / Spring — защита лабораторной</title>
+<style>
+:root{--text:#1f2328;--muted:#59636e;--border:#d1d9e0;--code:#f6f8fa;--accent:#0969da;--ru:#0969da;--zh:#8250df;--side:#f8f9fa}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#fff;color:var(--text);font-family:-apple-system,"Segoe UI",Helvetica,Arial,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif;font-size:16px;line-height:1.7}
+nav#toc{position:fixed;top:0;left:0;bottom:0;width:290px;overflow-y:auto;background:var(--side);border-right:1px solid var(--border);padding:24px 18px}
+nav#toc .brand{font-weight:700;font-size:15px;margin-bottom:4px}
+nav#toc .sub{font-size:12px;color:var(--muted);margin-bottom:16px}
+nav#toc ol{list-style:none;margin:0;padding:0}
+nav#toc li{margin:2px 0}
+nav#toc a{display:block;padding:6px 10px;border-radius:6px;color:var(--text);text-decoration:none;font-size:14px;line-height:1.4}
+nav#toc a small{display:block;color:var(--muted);font-size:12px}
+nav#toc a:hover{background:#eaeef2}
+nav#toc a.active{background:#ddf4ff;color:var(--accent)}
+main{margin-left:290px;padding:40px 56px 120px;max-width:980px}
+h1{font-size:30px;border-bottom:1px solid var(--border);padding-bottom:10px;margin-top:0}
+h2{font-size:24px;border-bottom:1px solid var(--border);padding-bottom:8px;margin-top:56px}
+h2 .zh-t{display:block;font-size:17px;color:var(--muted);font-weight:500}
+h3{font-size:19px;margin-top:32px}
+h4{font-size:16px;margin:26px 0 6px}
+section{scroll-margin-top:12px}
+.task{background:#f6f8fa;border:1px solid var(--border);border-radius:6px;padding:10px 14px;margin:14px 0;font-size:15px}
+.task b{color:var(--muted)}
+.ru,.zh{padding-left:14px;margin:6px 0;position:relative}
+.ru{border-left:3px solid var(--ru)}
+.zh{border-left:3px solid var(--zh);margin-bottom:14px;color:#2b2b2b}
+.ru::before,.zh::before{position:absolute;left:-1px;top:-1px;transform:translateX(-130%);font-size:10px;font-weight:700;line-height:1;padding:3px 4px;border-radius:3px;color:#fff}
+.ru::before{content:"RU";background:var(--ru)}
+.zh::before{content:"中";background:var(--zh)}
+.ru p,.zh p{margin:4px 0}
+.ru ul,.zh ul,.ru ol,.zh ol{margin:4px 0;padding-left:22px}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.86em;background:var(--code);padding:.12em .38em;border-radius:4px}
+pre{background:var(--code);border-radius:6px;padding:12px 14px;overflow-x:auto;font-size:13.5px;line-height:1.5}
+pre code{background:none;padding:0}
+table{border-collapse:collapse;width:100%;margin:12px 0 18px;font-size:14px;display:block;overflow-x:auto}
+th,td{border:1px solid var(--border);padding:7px 10px;vertical-align:top;text-align:left}
+th{background:#f6f8fa}
+td .t,th .t{display:block;color:var(--zh);font-size:13px}
+.note{font-size:14px;color:var(--muted)}
+details{border:1px solid var(--border);border-radius:6px;margin:10px 0;background:#fff}
+details[open]{background:#fcfcfd}
+summary{cursor:pointer;padding:10px 14px;list-style:none;font-weight:600}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"▸";display:inline-block;width:16px;color:var(--muted)}
+details[open] summary::before{content:"▾"}
+summary .sq-zh{display:block;font-weight:500;color:var(--zh);margin-left:16px;font-size:15px}
+details .ans{padding:4px 16px 10px 30px}
+.links{font-size:14px}
+.links a{color:var(--accent)}
+hr{border:none;border-top:1px solid var(--border);margin:40px 0}
+.legend{font-size:14px;color:var(--muted)}
+@media (max-width:960px){
+ nav#toc{position:static;width:auto;border-right:none;border-bottom:1px solid var(--border);max-height:none}
+ main{margin-left:0;padding:20px 16px 80px}
+ .ru::before,.zh::before{position:static;transform:none;display:inline-block;margin-right:6px}
+ .ru,.zh{padding-left:10px}
+}
+@media print{nav#toc{display:none}main{margin:0;max-width:none}details{break-inside:avoid}}
+</style>
+</head>
+<body>
+<nav id="toc">
+ <div class="brand">Защита лабораторной</div>
+ <div class="sub">Jakarta EE · ORM · Spring<br>答辩资料（俄 / 中）</div>
+ <ol>
+  <li><a href="#q1">1. Шаблоны проектирования и архитектурные шаблоны<small>设计模式与架构模式</small></a></li>
+  <li><a href="#q2">2. Платформа Jakarta EE. Виды компонентов<small>Jakarta EE 平台与组件类型</small></a></li>
+  <li><a href="#q3">3. Управляемые бины. CDI-бины<small>Managed Bean 与 CDI Bean</small></a></li>
+  <li><a href="#q4">4. ORM. Hibernate и EclipseLink<small>ORM 概念、Hibernate 与 EclipseLink</small></a></li>
+  <li><a href="#q5">5. Jakarta Persistence<small>Jakarta Persistence（JPA）</small></a></li>
+  <li><a href="#q6">6. Jakarta Data<small>Jakarta Data</small></a></li>
+  <li><a href="#q7">7. Spring и сравнение с Java EE<small>Spring 平台及与 Java EE 对比</small></a></li>
+  <li><a href="#q8">8. Spring Boot<small>Spring Boot</small></a></li>
+  <li><a href="#q9">9. Spring Data<small>Spring Data</small></a></li>
+ </ol>
+</nav>
+<main>
+<h1>Вопросы к защите лабораторной работы<br><span style="font-size:18px;color:var(--muted);font-weight:500">实验答辩题目 · 中俄对照口述资料</span></h1>
+<p class="legend">Каждый пункт: сначала текст на русском (<b style="color:var(--ru)">RU</b>) для устного ответа, ниже — тот же смысл на китайском (<b style="color:var(--zh)">中</b>). Вопросы преподавателя раскрываются по клику.<br>每个要点先给可直接口述的俄语，下面是含义一致的中文。“老师追问”点击展开。版本信息以 Jakarta EE 11（2025）、Spring Framework 7 / Spring Boot 4（2025.11）为准。</p>
+
+<!-- ===================== Q1 ===================== -->
+<section id="q1">
+<h2>1. Шаблоны проектирования и архитектурные шаблоны<span class="zh-t">设计模式与架构模式</span></h2>
+<div class="task"><b>Что спросить могут / 题意：</b> что такое шаблон проектирования и архитектурный шаблон, какие бывают виды, чем они отличаются и где используются в Jakarta EE и Spring. ／ 什么是设计模式和架构模式、有哪些类型、二者区别，以及在 Jakarta EE 与 Spring 中如何体现。</div>
+
+<h3>Главный ответ / 主回答</h3>
+
+<h4>1.1 Что такое шаблон проектирования / 什么是设计模式</h4>
+<div class="ru"><p><b>Шаблон проектирования</b> (design pattern) — это типовое, проверенное решение часто встречающейся задачи проектирования в определённом контексте. Это <b>не готовый код и не библиотека</b>, а схема: какие классы и объекты нужны, как они связаны и как взаимодействуют.</p><p>Каждый шаблон описывают четырьмя частями: <b>имя</b>, <b>проблема</b>, <b>решение</b> и <b>последствия</b> (плюсы и минусы). Классический каталог — книга «банды четырёх» (Gang of Four, GoF, 1994), в ней 23 шаблона. Общее имя шаблона помогает команде быстро понимать друг друга.</p></div>
+<div class="zh"><p><b>设计模式</b>是在特定情境下，针对反复出现的设计问题的典型、经过验证的解决方案。它<b>不是现成代码或库</b>，而是一种方案：需要哪些类和对象、它们怎样关联、怎样交互。</p><p>每个模式用四部分描述：<b>名称</b>、<b>问题</b>、<b>解决方案</b>、<b>效果</b>（优缺点）。经典目录是“四人帮”（GoF，1994）一书，共 23 个模式。统一的模式名称让团队沟通更快。</p></div>
+
+<h4>1.2 Классификация шаблонов GoF / GoF 模式分类</h4>
+<div class="ru"><p>GoF делят шаблоны на три группы по назначению:</p><ul>
+<li><b>Порождающие</b> (creational) — управляют созданием объектов: Singleton, Factory Method, Abstract Factory, Builder, Prototype.</li>
+<li><b>Структурные</b> (structural) — собирают классы и объекты в более крупные структуры: Adapter, Decorator, Proxy, Facade, Composite, Bridge, Flyweight.</li>
+<li><b>Поведенческие</b> (behavioral) — распределяют обязанности и описывают взаимодействие объектов: Observer, Strategy, Template Method, Command, Iterator, State, Chain of Responsibility, Mediator, Memento, Visitor, Interpreter.</li></ul></div>
+<div class="zh"><p>GoF 按用途把模式分为三类：</p><ul>
+<li><b>创建型</b>：管理对象的创建，如 Singleton、Factory Method、Abstract Factory、Builder、Prototype。</li>
+<li><b>结构型</b>：把类和对象组合成更大的结构，如 Adapter、Decorator、Proxy、Facade、Composite、Bridge、Flyweight。</li>
+<li><b>行为型</b>：分配职责、描述对象之间的交互，如 Observer、Strategy、Template Method、Command、Iterator、State、Chain of Responsibility、Mediator、Memento、Visitor、Interpreter。</li></ul></div>
+
+<table>
+<tr><th>Шаблон<span class="t">模式</span></th><th>Группа<span class="t">类别</span></th><th>Суть<span class="t">要点</span></th><th>Где встречается<span class="t">在框架中的体现</span></th></tr>
+<tr><td>Singleton</td><td>порожд.<span class="t">创建型</span></td><td>Один экземпляр и общая точка доступа<span class="t">唯一实例 + 全局访问点</span></td><td><code>@ApplicationScoped</code>, <code>@Singleton</code> EJB, singleton-бин Spring</td></tr>
+<tr><td>Factory Method</td><td>порожд.<span class="t">创建型</span></td><td>Объект создаётся методом, а не <code>new</code><span class="t">通过方法而不是 new 创建对象</span></td><td>CDI <code>@Produces</code>, Spring <code>@Bean</code></td></tr>
+<tr><td>Builder</td><td>порожд.<span class="t">创建型</span></td><td>Пошаговое создание сложного объекта<span class="t">分步构建复杂对象</span></td><td><code>UriBuilder</code> (REST), <code>HttpRequest.newBuilder()</code></td></tr>
+<tr><td>Proxy</td><td>структ.<span class="t">结构型</span></td><td>Заместитель контролирует доступ к объекту<span class="t">代理控制对真实对象的访问</span></td><td>CDI client proxy, Spring AOP (<code>@Transactional</code>), lazy-прокси ORM</td></tr>
+<tr><td>Decorator</td><td>структ.<span class="t">结构型</span></td><td>Добавляет поведение, не меняя класс<span class="t">不改类即可增加行为</span></td><td>CDI <code>@Decorator</code>, потоки <code>java.io</code></td></tr>
+<tr><td>Facade</td><td>структ.<span class="t">结构型</span></td><td>Простой интерфейс к сложной подсистеме<span class="t">为复杂子系统提供简单接口</span></td><td>Session Facade (EJB), сервисный слой</td></tr>
+<tr><td>Observer</td><td>поведен.<span class="t">行为型</span></td><td>Подписчики получают уведомления о событии<span class="t">订阅者收到事件通知</span></td><td>CDI <code>Event</code> / <code>@Observes</code>, Spring <code>ApplicationEvent</code></td></tr>
+<tr><td>Strategy</td><td>поведен.<span class="t">行为型</span></td><td>Взаимозаменяемые алгоритмы за одним интерфейсом<span class="t">同一接口下可替换的算法</span></td><td><code>Comparator</code>, реализации <code>PlatformTransactionManager</code></td></tr>
+<tr><td>Template Method</td><td>поведен.<span class="t">行为型</span></td><td>Скелет алгоритма в базовом классе, шаги — в подклассах<span class="t">父类定骨架，子类实现步骤</span></td><td><code>HttpServlet.service()</code> → <code>doGet()</code>/<code>doPost()</code></td></tr>
+<tr><td>Chain of Responsibility</td><td>поведен.<span class="t">行为型</span></td><td>Запрос проходит цепочку обработчиков<span class="t">请求沿处理者链传递</span></td><td>цепочка <code>Filter</code> в Servlet, Spring Security filter chain</td></tr>
+</table>
+
+<h4>1.3 Что такое архитектурный шаблон / 什么是架构模式</h4>
+<div class="ru"><p><b>Архитектурный шаблон</b> описывает структуру <b>всей системы</b> или её большой части: из каких основных частей она состоит, за что отвечает каждая часть и как части общаются друг с другом.</p><p>Он работает на более высоком уровне, чем шаблон проектирования. Выбор архитектурного шаблона влияет на масштабирование, развёртывание, тестирование и даже на организацию команды. Изменить его позже очень дорого.</p></div>
+<div class="zh"><p><b>架构模式</b>描述<b>整个系统</b>或其大块部分的结构：由哪些主要部分组成、各自负责什么、彼此如何通信。</p><p>它比设计模式层次更高。架构模式的选择会影响扩展、部署、测试，甚至团队组织。后期更改代价很大。</p></div>
+
+<h4>1.4 Основные архитектурные шаблоны / 常见架构模式</h4>
+<table>
+<tr><th>Шаблон<span class="t">模式</span></th><th>Идея<span class="t">思想</span></th><th>Пример в Java<span class="t">Java 中的例子</span></th></tr>
+<tr><td><b>Многоуровневая</b> (Layered)<span class="t">分层架构</span></td><td>Слои: представление → бизнес-логика → доступ к данным → БД. Слой вызывает только слой ниже.<span class="t">表示层→业务层→数据访问层→数据库；只调用下一层</span></td><td><code>Controller → Service → Repository</code></td></tr>
+<tr><td><b>MVC</b></td><td>Model — данные, View — отображение, Controller — обработка ввода.<span class="t">模型-视图-控制器，分离数据、展示与输入处理</span></td><td>Jakarta Faces, Spring MVC</td></tr>
+<tr><td><b>Клиент–сервер</b><span class="t">客户端-服务器</span></td><td>Клиент отправляет запросы, сервер их обслуживает.<span class="t">客户端发请求，服务器响应</span></td><td>браузер + сервер приложений</td></tr>
+<tr><td><b>Микросервисы</b><span class="t">微服务</span></td><td>Много маленьких независимых сервисов, у каждого своя БД; связь по сети (REST, сообщения).<span class="t">多个独立小服务，各有数据库，通过网络通信</span></td><td>Spring Boot + Spring Cloud, Jakarta EE Core Profile</td></tr>
+<tr><td><b>Событийная</b> (Event-driven)<span class="t">事件驱动</span></td><td>Компоненты общаются событиями через брокер, слабая связанность.<span class="t">组件通过消息代理以事件通信，松耦合</span></td><td>Jakarta Messaging + MDB, Kafka</td></tr>
+<tr><td><b>Гексагональная</b> (Ports &amp; Adapters)<span class="t">六边形（端口与适配器）</span></td><td>Ядро бизнес-логики не зависит от БД и UI; связь через порты (интерфейсы) и адаптеры.<span class="t">业务核心不依赖数据库和界面，通过端口（接口）和适配器连接</span></td><td>репозиторий как порт, JPA-реализация как адаптер</td></tr>
+</table>
+
+<h4>1.5 Чем они отличаются / 二者的区别</h4>
+<table>
+<tr><th>Критерий<span class="t">维度</span></th><th>Шаблон проектирования<span class="t">设计模式</span></th><th>Архитектурный шаблон<span class="t">架构模式</span></th></tr>
+<tr><td>Уровень<span class="t">层次</span></td><td>Классы и объекты, один модуль<span class="t">类与对象、单个模块</span></td><td>Вся система, крупные компоненты<span class="t">整个系统、大组件</span></td></tr>
+<tr><td>Что решает<span class="t">解决什么</span></td><td>Локальную задачу кода (создание, связь, поведение)<span class="t">代码局部问题（创建、组合、行为）</span></td><td>Разделение ответственности, развёртывание, масштаб<span class="t">职责划分、部署、扩展</span></td></tr>
+<tr><td>Цена изменения<span class="t">修改代价</span></td><td>Небольшая, рефакторинг<span class="t">小，可重构</span></td><td>Высокая, затрагивает всё<span class="t">大，影响全局</span></td></tr>
+<tr><td>Связь<span class="t">关系</span></td><td colspan="2">Архитектурный шаблон реализуется с помощью многих шаблонов проектирования.<span class="t">架构模式通常由多个设计模式共同实现。</span></td></tr>
+</table>
+
+<h4>1.6 Шаблоны корпоративных приложений / 企业应用模式</h4>
+<div class="ru"><p>Для работы с данными важен каталог М. Фаулера (<i>Patterns of Enterprise Application Architecture</i>, 2002):</p><ul>
+<li><b>DAO / Repository</b> — прячут доступ к хранилищу за интерфейсом.</li>
+<li><b>DTO</b> — простой объект для передачи данных между слоями или по сети.</li>
+<li><b>Data Mapper</b> — отдельный слой переносит данные между объектами и таблицами; объект ничего не знает о БД. Противоположность — <b>Active Record</b>, где объект сам умеет себя сохранять.</li>
+<li><b>Unit of Work</b> — собирает изменения и записывает их в БД одной операцией.</li>
+<li><b>Identity Map</b> — одна строка БД = один объект в памяти в рамках сессии.</li>
+<li><b>Lazy Load</b> — данные загружаются только при первом обращении.</li></ul>
+<p>Jakarta Persistence построена как <b>Data Mapper</b>; <code>EntityManager</code> со своим контекстом — это <b>Unit of Work + Identity Map</b>; Spring Data и Jakarta Data реализуют <b>Repository</b>.</p></div>
+<div class="zh"><p>数据访问方面重要的是 Fowler 的目录（《企业应用架构模式》，2002）：</p><ul>
+<li><b>DAO / Repository</b>：把存储访问隐藏在接口后面。</li>
+<li><b>DTO</b>：在层之间或网络上传递数据的简单对象。</li>
+<li><b>Data Mapper</b>：由独立的一层在对象和表之间搬运数据，对象本身不知道数据库。与之相对的是 <b>Active Record</b>：对象自己会保存自己。</li>
+<li><b>Unit of Work</b>：收集修改，一次性写入数据库。</li>
+<li><b>Identity Map</b>：在一个会话中，数据库一行对应内存中一个对象。</li>
+<li><b>Lazy Load</b>：首次访问时才加载数据。</li></ul>
+<p>Jakarta Persistence 按 <b>Data Mapper</b> 设计；<code>EntityManager</code> 及其持久化上下文就是 <b>Unit of Work + Identity Map</b>；Spring Data 和 Jakarta Data 实现了 <b>Repository</b> 模式。</p></div>
+
+<h4>1.7 Шаблоны, на которых стоят фреймворки / 框架背后的模式</h4>
+<div class="ru"><ul>
+<li><b>Inversion of Control (IoC)</b> — объект не создаёт свои зависимости сам, их создаёт и связывает контейнер. <b>Dependency Injection</b> — самая частая форма IoC (CDI, Spring).</li>
+<li><b>Front Controller</b> — один входной сервлет принимает все запросы и распределяет их: <code>FacesServlet</code>, <code>DispatcherServlet</code>.</li>
+<li><b>Proxy</b> — контейнер оборачивает бин прокси и добавляет транзакции, безопасность, кэш (интерцепторы CDI, Spring AOP).</li></ul></div>
+<div class="zh"><ul>
+<li><b>控制反转（IoC）</b>：对象不自己创建依赖，由容器创建并装配。<b>依赖注入（DI）</b>是 IoC 最常见的形式（CDI、Spring）。</li>
+<li><b>前端控制器</b>：一个入口 Servlet 接收所有请求再分发：<code>FacesServlet</code>、<code>DispatcherServlet</code>。</li>
+<li><b>代理</b>：容器用代理包装 Bean，加入事务、安全、缓存（CDI 拦截器、Spring AOP）。</li></ul></div>
+
+<h3>Вопросы преподавателя / 老师追问</h3>
+<details><summary>MVC — это шаблон проектирования или архитектурный шаблон?<span class="sq-zh">MVC 是设计模式还是架构模式？</span></summary><div class="ans">
+<div class="ru">Обычно MVC считают <b>архитектурным шаблоном</b> для слоя представления: он делит приложение на три роли. Внутри он сам построен из шаблонов GoF: <b>Observer</b> (View следит за Model), <b>Strategy</b> (View может менять Controller), <b>Composite</b> (вложенные элементы View). Поэтому ответ зависит от уровня, на котором мы смотрим.</div>
+<div class="zh">通常把 MVC 视为表示层的<b>架构模式</b>：它把应用分成三种角色。但它内部由 GoF 模式组成：<b>Observer</b>（视图观察模型）、<b>Strategy</b>（视图可更换控制器）、<b>Composite</b>（嵌套视图组件）。所以答案取决于观察的层次。</div></div></details>
+
+<details><summary>Чем Proxy отличается от Decorator, если структура похожа?<span class="sq-zh">Proxy 和 Decorator 结构相似，区别是什么？</span></summary><div class="ans">
+<div class="ru">Структура одинаковая: обёртка реализует тот же интерфейс и держит ссылку на объект. Разница в <b>цели</b>. <b>Proxy</b> управляет <b>доступом</b>: ленивое создание, проверка прав, транзакция, удалённый вызов; клиент обычно не знает о нём, прокси часто создаёт контейнер. <b>Decorator</b> <b>добавляет новые обязанности</b>; декораторы можно собирать в цепочку, и их выбирает разработчик.</div>
+<div class="zh">结构相同：包装类实现同一接口并持有目标引用。区别在<b>目的</b>。<b>Proxy</b> 控制<b>访问</b>：延迟创建、权限检查、事务、远程调用；客户端通常不知道它，代理常由容器生成。<b>Decorator</b> 是<b>增加新职责</b>，可以多层叠加，由开发者有意组合。</div></div></details>
+
+<details><summary>Чем DAO отличается от Repository?<span class="sq-zh">DAO 和 Repository 有什么区别？</span></summary><div class="ans">
+<div class="ru"><b>DAO</b> ближе к хранилищу: обычно один DAO на таблицу, методы повторяют операции БД (insert, update, select). <b>Repository</b> ближе к предметной области: ведёт себя как коллекция объектов (агрегатов) и говорит на языке бизнеса. На практике репозитории Spring Data и Jakarta Data часто похожи на DAO, но идея — работать с объектами, а не с таблицами.</div>
+<div class="zh"><b>DAO</b> 更贴近存储：通常一张表一个 DAO，方法对应数据库操作（insert、update、select）。<b>Repository</b> 更贴近领域：像一个对象（聚合）集合，用业务语言表达。实际中 Spring Data/Jakarta Data 的仓库常与 DAO 相似，但理念是操作对象而不是表。</div></div></details>
+
+<details><summary>Какие проблемы у Singleton и как их решают контейнеры?<span class="sq-zh">Singleton 有什么问题？容器怎样解决？</span></summary><div class="ans">
+<div class="ru">Классический Singleton со статическим <code>getInstance()</code> создаёт глобальное состояние, скрытые зависимости, его трудно подменить в тестах, нужно думать о потокобезопасности. В контейнере «один экземпляр» — это <b>область видимости</b> бина (<code>@ApplicationScoped</code>, singleton в Spring): контейнер сам создаёт объект и внедряет его, поэтому зависимость видна и легко заменяется mock-объектом. Но потокобезопасность всё равно на разработчике. Важно: это один экземпляр <b>на контейнер</b>, а не на кластер.</div>
+<div class="zh">经典的静态 <code>getInstance()</code> 单例带来全局状态、隐藏依赖、测试难替换，还要考虑线程安全。在容器中，“单一实例”只是 Bean 的<b>作用域</b>（<code>@ApplicationScoped</code>、Spring singleton）：对象由容器创建并注入，依赖显式、易于用 mock 替换。但线程安全仍由开发者负责。注意：是<b>每个容器</b>一个实例，不是整个集群一个。</div></div></details>
+
+<details><summary>IoC и DI — это одно и то же?<span class="sq-zh">IoC 和 DI 是同一回事吗？</span></summary><div class="ans">
+<div class="ru">Нет. <b>IoC</b> — общий принцип: управление передаётся фреймворку («не вы вызываете фреймворк, а он вас»). <b>DI</b> — один из способов реализовать IoC: зависимости передаются объекту извне через конструктор, сеттер или поле. Другие формы IoC: Service Locator, Template Method, обработчики событий.</div>
+<div class="zh">不是。<b>IoC</b> 是总原则：控制权交给框架（“不是你调用框架，而是框架调用你”）。<b>DI</b> 是实现 IoC 的一种方式：依赖通过构造器、setter 或字段从外部传入。IoC 的其他形式还有服务定位器、模板方法、事件回调。</div></div></details>
+
+<details><summary>Что такое антипаттерн? Приведите пример.<span class="sq-zh">什么是反模式？举例。</span></summary><div class="ans">
+<div class="ru">Антипаттерн — популярное, но плохое решение, которое создаёт больше проблем, чем решает. Примеры: <b>God Object</b> (один класс делает всё), <b>Spaghetti Code</b>, <b>проблема N+1</b> в ORM (один запрос за списком и ещё по одному запросу на каждый элемент).</div>
+<div class="zh">反模式是流行但糟糕的方案，带来的问题比解决的更多。例如：<b>上帝对象</b>（一个类包揽一切）、<b>意大利面代码</b>、ORM 中的 <b>N+1 问题</b>（查列表一次，再对每个元素各查一次）。</div></div></details>
+<p class="links">Ссылки / 参考：<a href="https://martinfowler.com/eaaCatalog/" target="_blank">Fowler — Catalog of PoEAA</a></p>
+</section>
+
+<!-- ===================== Q2 ===================== -->
+<section id="q2">
+<h2>2. Платформа Jakarta EE. Виды компонентов<span class="zh-t">Jakarta EE 平台；组件类型</span></h2>
+<div class="task"><b>题意：</b> что такое платформа Jakarta EE, как она устроена (спецификации, профили, контейнеры, уровни) и какие виды компонентов в ней есть. ／ Jakarta EE 是什么、如何组成（规范、Profile、容器、分层），有哪些组件类型。</div>
+
+<h3>Главный ответ / 主回答</h3>
+
+<h4>2.1 Что такое Jakarta EE / Jakarta EE 是什么</h4>
+<div class="ru"><p><b>Jakarta EE</b> — это платформа для корпоративных приложений на Java. По сути это <b>набор спецификаций</b>: каждая описывает API и правила поведения (например, Servlet, CDI, Persistence, REST). Сама платформа — это не программа, а стандарт.</p><p>Раньше платформа называлась Java EE и принадлежала Oracle. В 2017 году её передали Eclipse Foundation, и она стала Jakarta EE. Начиная с Jakarta EE 9 пакеты <code>javax.*</code> переименованы в <code>jakarta.*</code>. Актуальная версия — <b>Jakarta EE 11</b> (2025): минимум Java 17, поддержка Java 21 (records, виртуальные потоки), новая спецификация Jakarta Data.</p><p>Каждая спецификация состоит из <b>API</b>, текста спецификации и <b>TCK</b> (набора тестов совместимости). Реализацию дают <b>серверы приложений</b>: GlassFish, Payara, WildFly, Open Liberty, TomEE. Код, написанный по стандарту, можно перенести с одного совместимого сервера на другой.</p></div>
+<div class="zh"><p><b>Jakarta EE</b> 是 Java 企业级应用平台，本质上是<b>一组规范</b>：每个规范定义 API 和行为规则（如 Servlet、CDI、Persistence、REST）。平台本身不是程序，而是标准。</p><p>它原名 Java EE，属于 Oracle，2017 年移交 Eclipse 基金会后改名 Jakarta EE。从 Jakarta EE 9 起包名由 <code>javax.*</code> 改为 <code>jakarta.*</code>。当前版本为 <b>Jakarta EE 11</b>（2025）：最低 Java 17，支持 Java 21（record、虚拟线程），新增 Jakarta Data 规范。</p><p>每个规范包括 <b>API</b>、规范文本和 <b>TCK</b>（兼容性测试套件）。实现由<b>应用服务器</b>提供：GlassFish、Payara、WildFly、Open Liberty、TomEE。按标准编写的代码可在兼容服务器之间迁移。</p></div>
+
+<h4>2.2 Профили платформы / 平台 Profile</h4>
+<div class="ru">Профиль — это официальный поднабор спецификаций для определённого типа приложений. Сервер может быть совместим с одним профилем, а не со всей платформой.</div>
+<div class="zh">Profile 是面向某类应用的官方规范子集。服务器可以只兼容某个 Profile，而不是整个平台。</div>
+<table>
+<tr><th>Профиль<span class="t">Profile</span></th><th>Для чего<span class="t">用途</span></th><th>Что входит (примеры)<span class="t">包含（举例）</span></th></tr>
+<tr><td><b>Core Profile</b></td><td>Микросервисы, облако, небольшой рантайм<span class="t">微服务、云、轻量运行时</span></td><td>CDI Lite, REST, JSON-P, JSON-B, Interceptors, Annotations, Dependency Injection</td></tr>
+<tr><td><b>Web Profile</b></td><td>Типичные веб-приложения<span class="t">一般 Web 应用</span></td><td>Core + Servlet, Faces, CDI (Full), Persistence, Transactions, Validation, Enterprise Beans Lite, Security, Data</td></tr>
+<tr><td><b>Platform</b> (полная)<span class="t">完整平台</span></td><td>Крупные корпоративные системы<span class="t">大型企业系统</span></td><td>Web Profile + полные Enterprise Beans, Messaging, Batch, Connectors, Mail, Concurrency и др.</td></tr>
+</table>
+
+<h4>2.3 Многоуровневая модель и контейнеры / 分层模型与容器</h4>
+<div class="ru"><p>Приложение Jakarta EE делится на <b>уровни</b> (tiers): <b>клиентский</b> (браузер, клиентское приложение), <b>веб-уровень</b> (сервлеты, страницы, REST), <b>бизнес-уровень</b> (бизнес-логика, EJB, CDI-бины), <b>уровень EIS</b> (БД, внешние системы).</p><p>Компоненты работают внутри <b>контейнера</b> — среды выполнения на сервере. Есть <b>веб-контейнер</b>, <b>EJB-контейнер</b> и <b>контейнер клиентских приложений</b>. Контейнер управляет жизненным циклом компонентов и даёт им сервисы: внедрение зависимостей, транзакции (JTA), безопасность, многопоточность, пул объектов, поиск ресурсов через <b>JNDI</b>. Разработчик пишет бизнес-логику, а технические задачи решает контейнер.</p></div>
+<div class="zh"><p>Jakarta EE 应用分为若干<b>层</b>：<b>客户端层</b>（浏览器、客户端程序）、<b>Web 层</b>（Servlet、页面、REST）、<b>业务层</b>（业务逻辑、EJB、CDI Bean）、<b>EIS 层</b>（数据库、外部系统）。</p><p>组件运行在<b>容器</b>中——服务器上的运行环境。有 <b>Web 容器</b>、<b>EJB 容器</b>和<b>应用客户端容器</b>。容器管理组件生命周期并提供服务：依赖注入、事务（JTA）、安全、并发、对象池、通过 <b>JNDI</b> 查找资源。开发者写业务逻辑，技术性工作交给容器。</p></div>
+
+<h4>2.4 Виды компонентов / 组件类型</h4>
+<div class="ru"><p><b>Компонент</b> — это самостоятельная программная единица, которая собирается в приложение и работает под управлением контейнера. Основные виды:</p></div>
+<div class="zh"><p><b>组件</b>是可独立装配进应用、在容器管理下运行的软件单元。主要类型如下：</p></div>
+<table>
+<tr><th>Вид<span class="t">类型</span></th><th>Компоненты<span class="t">组件</span></th><th>Где работают / назначение<span class="t">运行位置 / 作用</span></th></tr>
+<tr><td><b>Клиентские</b><span class="t">客户端组件</span></td><td>Application client (Java SE-программа), веб-клиент (браузер, HTML/JS)</td><td>На машине пользователя; клиентское приложение — в контейнере клиента<span class="t">在用户端；客户端程序运行于应用客户端容器</span></td></tr>
+<tr><td><b>Веб-компоненты</b><span class="t">Web 组件</span></td><td><code>Servlet</code>, <code>Filter</code>, listener, страницы Faces (Facelets), REST-ресурсы (<code>@Path</code>), WebSocket endpoint</td><td>Веб-контейнер; принимают HTTP-запросы и формируют ответ<span class="t">Web 容器；处理 HTTP 请求并生成响应</span></td></tr>
+<tr><td><b>Enterprise Beans (EJB)</b></td><td>Session beans: <code>@Stateless</code>, <code>@Stateful</code>, <code>@Singleton</code>; <b>Message-Driven Bean</b> (<code>@MessageDriven</code>)</td><td>EJB-контейнер; бизнес-логика с транзакциями, безопасностью, пулом, асинхронной обработкой сообщений<span class="t">EJB 容器；带事务、安全、池化的业务逻辑，MDB 异步处理消息</span></td></tr>
+<tr><td><b>CDI-бины</b><span class="t">CDI Bean</span></td><td>Любой подходящий класс с областью видимости (<code>@RequestScoped</code> и др.)</td><td>Общая компонентная модель платформы, связывает все слои<span class="t">平台的通用组件模型，贯穿各层</span></td></tr>
+<tr><td><b>Resource adapters</b></td><td>Коннекторы Jakarta Connectors (RAR)</td><td>Подключение к внешним системам (EIS)<span class="t">连接外部企业信息系统</span></td></tr>
+</table>
+<div class="ru">Кроме того, есть <b>сущности JPA</b> (<code>@Entity</code>). Это не компоненты контейнера в строгом смысле, а объекты данных, которыми управляет <code>EntityManager</code>.</div>
+<div class="zh">另外还有 <b>JPA 实体</b>（<code>@Entity</code>）。严格说它们不是容器组件，而是由 <code>EntityManager</code> 管理的数据对象。</div>
+
+<h4>2.5 Сборка и развёртывание / 打包与部署</h4>
+<div class="ru"><ul>
+<li><b>WAR</b> — веб-модуль (сервлеты, страницы, CDI-бины, можно и EJB Lite).</li>
+<li><b>JAR</b> (EJB-JAR) — модуль с enterprise beans.</li>
+<li><b>EAR</b> — корпоративный архив, объединяет несколько WAR и JAR.</li>
+<li><b>RAR</b> — модуль адаптера ресурсов.</li></ul>
+<p>Настройки задают <b>аннотациями</b> или <b>дескрипторами</b>: <code>web.xml</code>, <code>beans.xml</code>, <code>persistence.xml</code>, <code>ejb-jar.xml</code>. Если есть оба, XML обычно переопределяет аннотации.</p></div>
+<div class="zh"><ul>
+<li><b>WAR</b>：Web 模块（Servlet、页面、CDI Bean，也可含 EJB Lite）。</li>
+<li><b>JAR</b>（EJB-JAR）：企业 Bean 模块。</li>
+<li><b>EAR</b>：企业归档，组合多个 WAR 和 JAR。</li>
+<li><b>RAR</b>：资源适配器模块。</li></ul>
+<p>配置通过<b>注解</b>或<b>部署描述符</b>：<code>web.xml</code>、<code>beans.xml</code>、<code>persistence.xml</code>、<code>ejb-jar.xml</code>。两者同时存在时，XML 通常覆盖注解。</p></div>
+
+<h3>Вопросы преподавателя / 老师追问</h3>
+<details><summary>Чем отличаются Stateless, Stateful и Singleton session beans?<span class="sq-zh">Stateless、Stateful、Singleton 会话 Bean 有什么区别？</span></summary><div class="ans">
+<table>
+<tr><th></th><th>Stateless</th><th>Stateful</th><th>Singleton</th></tr>
+<tr><td>Состояние<span class="t">状态</span></td><td>Нет состояния клиента<span class="t">不保存客户状态</span></td><td>Хранит состояние одного клиента<span class="t">保存某一客户的会话状态</span></td><td>Общее состояние для всех<span class="t">所有客户共享状态</span></td></tr>
+<tr><td>Экземпляры<span class="t">实例</span></td><td>Пул; любой экземпляр обслуживает любой вызов<span class="t">实例池，任一实例可服务任一调用</span></td><td>Один экземпляр на клиента; может пассивироваться<span class="t">每客户一个，可钝化</span></td><td>Один на приложение<span class="t">整个应用一个</span></td></tr>
+<tr><td>Параллельность<span class="t">并发</span></td><td>Один поток на экземпляр<span class="t">一个实例同时只服务一个线程</span></td><td>Вызовы сериализуются<span class="t">调用串行</span></td><td>По умолчанию <code>@Lock(WRITE)</code>; можно <code>READ</code> или <code>BEAN</code>-управление<span class="t">默认写锁，可改读锁或自行管理</span></td></tr>
+<tr><td>Пример<span class="t">例子</span></td><td>Сервис расчёта<span class="t">计算服务</span></td><td>Корзина покупок<span class="t">购物车</span></td><td>Кэш, счётчик, <code>@Startup</code>-инициализация</td></tr>
+</table></div></details>
+
+<details><summary>Чем Web Profile отличается от полной платформы?<span class="sq-zh">Web Profile 与完整平台有何不同？</span></summary><div class="ans">
+<div class="ru">Web Profile содержит то, что нужно обычному веб-приложению: Servlet, Faces, REST, CDI, Persistence, Transactions, Validation, Security, <b>Enterprise Beans Lite</b>. В нём нет, например, Message-Driven Beans и Jakarta Messaging, Batch, Connectors, Mail, удалённых EJB-интерфейсов. Сервер Web Profile легче и быстрее запускается.</div>
+<div class="zh">Web Profile 包含普通 Web 应用所需：Servlet、Faces、REST、CDI、Persistence、事务、校验、安全、<b>EJB Lite</b>。不包含例如消息驱动 Bean 与 Jakarta Messaging、Batch、Connectors、Mail、远程 EJB 接口等。Web Profile 服务器更轻、启动更快。</div></div></details>
+
+<details><summary>Как веб-контейнер обрабатывает сервлет? Сколько экземпляров создаётся?<span class="sq-zh">Web 容器如何处理 Servlet？创建几个实例？</span></summary><div class="ans">
+<div class="ru">Обычно контейнер создаёт <b>один экземпляр</b> сервлета. Жизненный цикл: <code>init()</code> один раз → <code>service()</code> на каждый запрос (вызывает <code>doGet()</code>/<code>doPost()</code>) → <code>destroy()</code> при остановке. Каждый запрос обрабатывается в отдельном потоке, поэтому один экземпляр используют много потоков сразу. Значит, нельзя хранить данные запроса в полях сервлета — это не потокобезопасно.</div>
+<div class="zh">容器通常只创建<b>一个</b> Servlet 实例。生命周期：<code>init()</code> 一次 → 每个请求调用 <code>service()</code>（再分派到 <code>doGet()</code>/<code>doPost()</code>）→ 停止时 <code>destroy()</code>。每个请求在独立线程中处理，多个线程同时使用同一实例，所以不能把请求数据放在 Servlet 字段里——线程不安全。</div></div></details>
+
+<details><summary>Что такое JNDI и зачем он нужен?<span class="sq-zh">JNDI 是什么，有什么用？</span></summary><div class="ans">
+<div class="ru">JNDI (Java Naming and Directory Interface) — служба имён: ресурсы сервера (DataSource, очереди, EJB) регистрируются под именем, например <code>java:comp/env/jdbc/MyDB</code>. Компонент получает ресурс по имени, а не создаёт его сам. Сегодня чаще используют внедрение (<code>@Resource</code>, <code>@Inject</code>), но внутри контейнер всё равно ищет ресурс через JNDI.</div>
+<div class="zh">JNDI（Java 命名与目录接口）是命名服务：服务器资源（数据源、队列、EJB）以名字注册，例如 <code>java:comp/env/jdbc/MyDB</code>。组件按名字获取资源，而不是自己创建。现在多用注入（<code>@Resource</code>、<code>@Inject</code>），但容器内部仍通过 JNDI 查找。</div></div></details>
+
+<details><summary>Что изменилось в Jakarta EE 11 по сравнению с предыдущими версиями?<span class="sq-zh">Jakarta EE 11 相比之前有哪些变化？</span></summary><div class="ans">
+<div class="ru">Минимум Java 17, поддержка Java 21 (records, виртуальные потоки). Появилась новая спецификация <b>Jakarta Data 1.0</b>. Спецификация <b>Managed Beans удалена</b>, единой компонентной моделью стал CDI. Удалены ссылки на SecurityManager, из платформы убраны SOAP with Attachments, XML Binding, XML Web Services. Тесты совместимости (TCK) переведены на JUnit 5 и Maven.</div>
+<div class="zh">最低 Java 17，支持 Java 21（record、虚拟线程）。新增 <b>Jakarta Data 1.0</b>。<b>移除了 Managed Beans 规范</b>，CDI 成为统一组件模型。去掉了对 SecurityManager 的引用，平台中移除了 SOAP with Attachments、XML Binding、XML Web Services。TCK 改用 JUnit 5 和 Maven。</div></div></details>
+<p class="links">Ссылки / 参考：<a href="https://jakarta.ee/specifications/platform/11/" target="_blank">Jakarta EE Platform 11</a> · <a href="https://jakarta.ee/specifications/webprofile/11/" target="_blank">Web Profile 11</a> · <a href="https://jakarta.ee/specifications/coreprofile/11/" target="_blank">Core Profile 11</a></p>
+</section>
+
+<!-- ===================== Q3 ===================== -->
+<section id="q3">
+<h2>3. Jakarta EE. Управляемые бины. CDI-бины<span class="zh-t">Jakarta EE：托管 Bean 与 CDI Bean</span></h2>
+<div class="task"><b>题意：</b> что такое управляемый бин, какие модели управляемых бинов были в платформе, что такое CDI-бин, как он обнаруживается, какие у него области видимости, как работает внедрение и какие ещё возможности даёт CDI. ／ 什么是托管 Bean、平台中有过哪些托管 Bean 模型，什么是 CDI Bean，如何被发现、有哪些作用域、注入如何工作以及 CDI 的其他功能。</div>
+
+<h3>Главный ответ / 主回答</h3>
+
+<h4>3.1 Общая идея управляемого бина / 托管 Bean 的基本思想</h4>
+<div class="ru"><b>Управляемый бин</b> (managed bean) — это объект, жизненным циклом которого управляет <b>контейнер</b>. Разработчик не вызывает <code>new</code>: контейнер сам создаёт объект, внедряет зависимости, вызывает методы <code>@PostConstruct</code> после создания и <code>@PreDestroy</code> перед уничтожением, может оборачивать вызовы интерцепторами. Благодаря этому компоненты слабо связаны, а техническая логика вынесена в контейнер.</div>
+<div class="zh"><b>托管 Bean</b> 是由<b>容器</b>管理生命周期的对象。开发者不调用 <code>new</code>：容器负责创建对象、注入依赖、创建后调用 <code>@PostConstruct</code>、销毁前调用 <code>@PreDestroy</code>，还可以用拦截器包装调用。这样组件松耦合，技术性逻辑交给容器。</div>
+
+<h4>3.2 Модели управляемых бинов в истории платформы / 平台中托管 Bean 的几种模型</h4>
+<div class="ru"><ul>
+<li><b>Jakarta Managed Beans</b> — отдельная минимальная спецификация: аннотация <code>@jakarta.annotation.ManagedBean</code>, колбэки жизненного цикла, внедрение ресурсов (<code>@Resource</code>), интерцепторы. Она была общей основой для EJB и CDI. В Jakarta EE 10 её объявили устаревшей, в <b>Jakarta EE 11 удалили</b>.</li>
+<li><b>Управляемые бины JSF/Faces</b> — <code>@jakarta.faces.bean.ManagedBean</code>, свои области (<code>@RequestScoped</code>, <code>@SessionScoped</code>, <code>@ViewScoped</code> из пакета <code>faces.bean</code>), внедрение через <code>@ManagedProperty</code>. Удалены в <b>Faces 4.0</b> (Jakarta EE 10).</li>
+<li><b>CDI-бины</b> — современная и единственная общая модель. Вместо старых аннотаций используют <code>@Named</code> + область видимости CDI.</li></ul></div>
+<div class="zh"><ul>
+<li><b>Jakarta Managed Beans</b>：一个独立的最小规范，注解 <code>@jakarta.annotation.ManagedBean</code>，有生命周期回调、资源注入（<code>@Resource</code>）、拦截器，曾是 EJB 和 CDI 的公共基础。Jakarta EE 10 标记为过时，<b>Jakarta EE 11 中已移除</b>。</li>
+<li><b>JSF/Faces 托管 Bean</b>：<code>@jakarta.faces.bean.ManagedBean</code>，有自己的作用域（<code>faces.bean</code> 包中的 <code>@RequestScoped</code>、<code>@SessionScoped</code>、<code>@ViewScoped</code>），用 <code>@ManagedProperty</code> 注入。在 <b>Faces 4.0</b>（Jakarta EE 10）中移除。</li>
+<li><b>CDI Bean</b>：现代且唯一的通用模型。旧注解改用 <code>@Named</code> + CDI 作用域替代。</li></ul></div>
+
+<h4>3.3 Что такое CDI / CDI 是什么</h4>
+<div class="ru"><b>CDI</b> (Contexts and Dependency Injection, в Jakarta EE 11 — версия 4.1) состоит из двух частей. <b>Contexts</b> — контейнер связывает жизнь объекта с контекстом (запрос, сессия, приложение) и сам создаёт и уничтожает его. <b>Dependency Injection</b> — зависимости внедряются <b>типобезопасно</b>: по типу и квалификаторам, а не по строковому имени. Реализации: <b>Weld</b> (GlassFish, WildFly, Payara), Apache OpenWebBeans.</div>
+<div class="zh"><b>CDI</b>（上下文与依赖注入，Jakarta EE 11 中为 4.1 版）包含两部分。<b>上下文</b>：容器把对象寿命与上下文（请求、会话、应用）绑定，并负责创建和销毁。<b>依赖注入</b>：按<b>类型安全</b>方式注入——依据类型和限定符，而不是字符串名字。实现有 <b>Weld</b>（GlassFish、WildFly、Payara）和 Apache OpenWebBeans。</div>
+
+<h4>3.4 Что считается CDI-бином и как он обнаруживается / 什么算 CDI Bean，如何被发现</h4>
+<div class="ru"><p>Класс может быть бином, если он: конкретный (не абстрактный), не нестатический внутренний класс, имеет конструктор без параметров или конструктор с <code>@Inject</code>. Бинами также являются результаты <b>producer-методов и полей</b>.</p><p>Контейнер находит бины при развёртывании (<b>bean discovery</b>). Режим задаётся в <code>beans.xml</code>:</p><ul>
+<li><code>annotated</code> — <b>по умолчанию</b> (с CDI 4.0 и пустой <code>beans.xml</code> тоже значит annotated): бином становится только класс с <b>bean-defining аннотацией</b> — областью видимости (<code>@RequestScoped</code>, <code>@ApplicationScoped</code>, <code>@Dependent</code> …), <code>@Stereotype</code>, <code>@Interceptor</code>, <code>@Decorator</code>.</li>
+<li><code>all</code> — бином считается каждый подходящий класс архива.</li>
+<li><code>none</code> — архив не сканируется.</li></ul>
+<p>Отсюда частая ошибка: класс без аннотации области видимости в режиме annotated <b>не будет бином</b>, и внедрение не сработает.</p></div>
+<div class="zh"><p>类满足以下条件即可成为 Bean：是具体类（非抽象）、不是非静态内部类、有无参构造器或带 <code>@Inject</code> 的构造器。<b>生产者方法/字段</b>的结果也是 Bean。</p><p>容器在部署时进行 <b>Bean 发现</b>，模式在 <code>beans.xml</code> 中设置：</p><ul>
+<li><code>annotated</code>：<b>默认</b>（自 CDI 4.0 起空 <code>beans.xml</code> 也表示 annotated），只有带 <b>Bean 定义注解</b>的类才是 Bean——作用域注解（<code>@RequestScoped</code>、<code>@ApplicationScoped</code>、<code>@Dependent</code> 等）、<code>@Stereotype</code>、<code>@Interceptor</code>、<code>@Decorator</code>。</li>
+<li><code>all</code>：归档中所有符合条件的类都是 Bean。</li>
+<li><code>none</code>：不扫描该归档。</li></ul>
+<p>常见错误由此而来：annotated 模式下没有作用域注解的类<b>不是 Bean</b>，注入会失败。</p></div>
+
+<h4>3.5 Области видимости / 作用域</h4>
+<table>
+<tr><th>Область<span class="t">作用域</span></th><th>Сколько живёт<span class="t">生存期</span></th><th>Особенности<span class="t">特点</span></th></tr>
+<tr><td><code>@Dependent</code></td><td>Как объект, в который внедрён<span class="t">与被注入的宿主对象相同</span></td><td><b>По умолчанию</b>; псевдо-область, <b>без прокси</b>, новый экземпляр на каждую точку внедрения<span class="t"><b>默认</b>；伪作用域、<b>无代理</b>，每个注入点一个新实例</span></td></tr>
+<tr><td><code>@RequestScoped</code></td><td>Один HTTP-запрос<span class="t">一次 HTTP 请求</span></td><td>Данные формы, обработка запроса<span class="t">表单数据、请求处理</span></td></tr>
+<tr><td><code>@SessionScoped</code></td><td>HTTP-сессия пользователя<span class="t">用户 HTTP 会话</span></td><td>Должен быть <code>Serializable</code> (пассивация)<span class="t">必须可序列化（钝化）</span></td></tr>
+<tr><td><code>@ApplicationScoped</code></td><td>Всё время работы приложения<span class="t">整个应用运行期间</span></td><td>Один экземпляр, доступ из многих потоков<span class="t">单实例，多线程共享</span></td></tr>
+<tr><td><code>@ConversationScoped</code></td><td>«Разговор» из нескольких запросов<span class="t">跨多个请求的“会话片段”</span></td><td>Начало и конец задаются явно: <code>Conversation.begin()/end()</code><span class="t">显式开始/结束</span></td></tr>
+</table>
+<div class="ru">Все области, кроме <code>@Dependent</code>, — <b>нормальные</b>: клиент получает не сам объект, а <b>клиентский прокси</b>. При каждом вызове прокси находит экземпляр в текущем контексте. Поэтому класс должен быть <b>проксируемым</b>: не <code>final</code>, без <code>final</code>-методов, с не-private конструктором без параметров. Так можно безопасно внедрить бин запроса в бин приложения.</div>
+<div class="zh">除 <code>@Dependent</code> 外都是<b>普通作用域</b>：客户端拿到的不是对象本身，而是<b>客户端代理</b>，每次调用时代理到当前上下文中找到实例。因此类必须<b>可被代理</b>：不能是 <code>final</code>、不能有 <code>final</code> 方法、要有非 private 的无参构造器。这样才能安全地把请求作用域 Bean 注入应用作用域 Bean。</div>
+
+<h4>3.6 Внедрение и разрешение зависимостей / 注入与依赖解析</h4>
+<div class="ru"><p>Точки внедрения: поле, конструктор или метод-инициализатор с <code>@Inject</code>. Контейнер выбирает бин по <b>типу</b> и <b>квалификаторам</b> (typesafe resolution). Если квалификатор не указан, подразумевается <code>@Default</code>. Свой квалификатор — аннотация с <code>@Qualifier</code>. <code>@Named</code> даёт бину имя для языка выражений (EL), например <code>#{userBean.name}</code> на странице Faces.</p><p>Проверка идёт <b>при развёртывании</b>: если подходящего бина нет — ошибка <i>unsatisfied dependency</i>, если их несколько — <i>ambiguous dependency</i>. Приложение просто не запустится, ошибка не появится случайно во время работы. Для выбора во время выполнения используют <code>Instance&lt;T&gt;</code>.</p></div>
+<div class="zh"><p>注入点：字段、构造器或带 <code>@Inject</code> 的初始化方法。容器根据<b>类型</b>和<b>限定符</b>选择 Bean（类型安全解析）。未写限定符时默认是 <code>@Default</code>。自定义限定符用 <code>@Qualifier</code> 元注解。<code>@Named</code> 给 Bean 一个可在 EL 中使用的名字，如 Faces 页面上的 <code>#{userBean.name}</code>。</p><p>检查在<b>部署时</b>完成：找不到 Bean 报 <i>unsatisfied dependency</i>，找到多个报 <i>ambiguous dependency</i>。应用直接无法启动，而不是运行中偶然出错。运行时动态选择可用 <code>Instance&lt;T&gt;</code>。</p></div>
+
+<h4>3.7 Дополнительные возможности CDI / CDI 的其他功能</h4>
+<div class="ru"><ul>
+<li><b>Producer</b>: <code>@Produces</code> создаёт бин из метода или поля (например, объект сторонней библиотеки); <code>@Disposes</code> — его очистка.</li>
+<li><b>Альтернативы</b>: <code>@Alternative</code> + <code>@Priority</code> — подменить реализацию (например, для тестов) без изменения кода клиента.</li>
+<li><b>Интерцепторы</b>: аннотация-связка с <code>@InterceptorBinding</code>, класс с <code>@Interceptor</code> и методом <code>@AroundInvoke</code>; включается через <code>@Priority</code>. Так добавляют логирование, транзакции (<code>@Transactional</code> из JTA работает именно так).</li>
+<li><b>Декораторы</b>: <code>@Decorator</code> + <code>@Delegate</code> — добавить бизнес-поведение к конкретному интерфейсу.</li>
+<li><b>События</b>: <code>Event&lt;T&gt;.fire()</code> и наблюдатель <code>@Observes</code>; асинхронно — <code>fireAsync()</code> и <code>@ObservesAsync</code>. Отправитель не знает получателей.</li>
+<li><b>CDI Lite и CDI Full</b> (с CDI 4.0): Lite (входит в Core Profile) рассчитан на обработку во время сборки; в нём нет, например, декораторов, <code>@SessionScoped</code>/<code>@ConversationScoped</code> и portable extensions.</li></ul></div>
+<div class="zh"><ul>
+<li><b>生产者</b>：<code>@Produces</code> 用方法或字段生成 Bean（如第三方库对象）；<code>@Disposes</code> 负责清理。</li>
+<li><b>备选实现</b>：<code>@Alternative</code> + <code>@Priority</code>，在不改客户端代码的情况下替换实现（如测试）。</li>
+<li><b>拦截器</b>：用 <code>@InterceptorBinding</code> 定义绑定注解，<code>@Interceptor</code> 类中写 <code>@AroundInvoke</code> 方法，用 <code>@Priority</code> 启用。可加入日志、事务（JTA 的 <code>@Transactional</code> 就是这样实现的）。</li>
+<li><b>装饰器</b>：<code>@Decorator</code> + <code>@Delegate</code>，为特定接口增加业务行为。</li>
+<li><b>事件</b>：<code>Event&lt;T&gt;.fire()</code> 与观察者 <code>@Observes</code>；异步用 <code>fireAsync()</code> 与 <code>@ObservesAsync</code>。发送方不知道接收方。</li>
+<li><b>CDI Lite 与 CDI Full</b>（自 CDI 4.0）：Lite（属于 Core Profile）面向构建期处理，例如不包含装饰器、<code>@SessionScoped</code>/<code>@ConversationScoped</code> 和可移植扩展。</li></ul></div>
+
+<pre><code>@ApplicationScoped
+public class OrderService {
+    @Inject @Fast PaymentGateway gateway;   // тип + квалификатор
+    @Inject Event&lt;OrderCreated&gt; events;
+
+    public void create(Order o) { gateway.pay(o); events.fire(new OrderCreated(o)); }
+}</code></pre>
+
+<h3>Вопросы преподавателя / 老师追问</h3>
+<details><summary>Чем <code>@Dependent</code> отличается от <code>@ApplicationScoped</code>?<span class="sq-zh"><code>@Dependent</code> 和 <code>@ApplicationScoped</code> 有什么区别？</span></summary><div class="ans">
+<div class="ru"><code>@Dependent</code> — новый экземпляр для каждой точки внедрения, живёт и умирает вместе с владельцем, прокси нет. <code>@ApplicationScoped</code> — один экземпляр на приложение, клиенты получают прокси, объект создаётся лениво при первом вызове метода. Значит, у <code>@ApplicationScoped</code>-бина состояние общее для всех потоков, и его надо делать потокобезопасным.</div>
+<div class="zh"><code>@Dependent</code>：每个注入点一个新实例，随宿主创建和销毁，没有代理。<code>@ApplicationScoped</code>：全应用一个实例，客户端拿到代理，首次调用方法时才懒创建。因此 <code>@ApplicationScoped</code> Bean 的状态被所有线程共享，必须保证线程安全。</div></div></details>
+
+<details><summary>Что будет, если внедрить <code>@RequestScoped</code>-бин в <code>@ApplicationScoped</code>-бин?<span class="sq-zh">把 <code>@RequestScoped</code> Bean 注入 <code>@ApplicationScoped</code> Bean 会怎样？</span></summary><div class="ans">
+<div class="ru">Всё работает правильно благодаря <b>клиентскому прокси</b>. В поле лежит прокси, а не реальный объект. При каждом вызове прокси берёт экземпляр из <b>текущего</b> запроса. Если вызвать метод вне активного контекста запроса, будет <code>ContextNotActiveException</code>. С <code>@Dependent</code>-бином так нельзя: он «застрянет» внутри владельца.</div>
+<div class="zh">得益于<b>客户端代理</b>，可以正常工作。字段里放的是代理而不是真实对象，每次调用时代理取<b>当前</b>请求的实例。若在没有活动请求上下文时调用，会抛 <code>ContextNotActiveException</code>。<code>@Dependent</code> Bean 则不行，它会“固定”在宿主里。</div></div></details>
+
+<details><summary>Как решить неоднозначность, если есть две реализации интерфейса?<span class="sq-zh">接口有两个实现导致歧义，怎么解决？</span></summary><div class="ans">
+<div class="ru">Варианты: 1) добавить <b>квалификатор</b> на реализацию и в точку внедрения; 2) пометить одну реализацию <code>@Alternative</code> и включить её через <code>@Priority</code>; 3) исключить лишний класс (<code>@Vetoed</code>) или внедрять <code>Instance&lt;T&gt;</code> и выбирать в коде. Без этого развёртывание упадёт с ambiguous dependency.</div>
+<div class="zh">方法：1）在实现类和注入点加<b>限定符</b>；2）把其中一个标为 <code>@Alternative</code> 并用 <code>@Priority</code> 启用；3）用 <code>@Vetoed</code> 排除多余的类，或注入 <code>Instance&lt;T&gt;</code> 在代码中选择。否则部署会因 ambiguous dependency 失败。</div></div></details>
+
+<details><summary>Чем отличаются <code>@Inject</code>, <code>@EJB</code> и <code>@Resource</code>?<span class="sq-zh"><code>@Inject</code>、<code>@EJB</code>、<code>@Resource</code> 有何不同？</span></summary><div class="ans">
+<div class="ru"><code>@Inject</code> — внедрение CDI по типу и квалификаторам, работает для любых бинов, включая EJB. <code>@EJB</code> — внедрение именно enterprise bean (можно указать имя, lookup). <code>@Resource</code> — внедрение ресурсов сервера из JNDI: <code>DataSource</code>, очереди, <code>SessionContext</code>, по имени. Рекомендуется <code>@Inject</code>, а <code>@Resource</code> — для ресурсов, которые не являются бинами.</div>
+<div class="zh"><code>@Inject</code>：CDI 按类型和限定符注入，适用于所有 Bean（包括 EJB）。<code>@EJB</code>：专门注入企业 Bean（可指定名称、lookup）。<code>@Resource</code>：按名字从 JNDI 注入服务器资源，如 <code>DataSource</code>、队列、<code>SessionContext</code>。推荐 <code>@Inject</code>，非 Bean 的资源用 <code>@Resource</code>。</div></div></details>
+
+<details><summary>Чем CDI-бин отличается от EJB?<span class="sq-zh">CDI Bean 与 EJB 有什么区别？</span></summary><div class="ans">
+<div class="ru">CDI-бин — лёгкий объект, сервисы подключаются по необходимости (интерцепторы, <code>@Transactional</code>). EJB получает «из коробки» транзакции по умолчанию (<code>REQUIRED</code>), безопасность (<code>@RolesAllowed</code>), пул (Stateless), блокировки (Singleton), асинхронность, таймеры, удалённый доступ, MDB. Сегодня большую часть этого делают CDI-бины плюс отдельные спецификации, поэтому платформа движется к CDI как единой модели.</div>
+<div class="zh">CDI Bean 是轻量对象，服务按需添加（拦截器、<code>@Transactional</code>）。EJB 开箱即有：默认事务（<code>REQUIRED</code>）、安全（<code>@RolesAllowed</code>）、实例池（Stateless）、锁（Singleton）、异步、定时器、远程访问、MDB。如今大部分功能可由 CDI Bean 加独立规范实现，平台正朝 CDI 统一模型演进。</div></div></details>
+
+<details><summary>Почему внедрение через конструктор часто лучше, чем через поле?<span class="sq-zh">为什么构造器注入通常优于字段注入？</span></summary><div class="ans">
+<div class="ru">Зависимости видны в сигнатуре, поля можно сделать <code>final</code>, объект нельзя создать без зависимостей, его легко создать в unit-тесте без контейнера. Минус в CDI: для нормальных областей всё равно нужен не-private конструктор без параметров для прокси.</div>
+<div class="zh">依赖在签名中一目了然，字段可设为 <code>final</code>，对象不能缺少依赖被创建，单元测试中不用容器也能直接 new。CDI 中的缺点：普通作用域仍需要一个非 private 无参构造器供代理使用。</div></div></details>
+<p class="links">Ссылки / 参考：<a href="https://jakarta.ee/specifications/cdi/4.1/" target="_blank">Jakarta CDI 4.1</a> · <a href="https://jakarta.ee/specifications/managedbeans/" target="_blank">Jakarta Managed Beans</a></p>
+</section>
+
+<!-- ===================== Q4 ===================== -->
+<section id="q4">
+<h2>4. Концепция ORM. Библиотеки ORM Hibernate и EclipseLink<span class="zh-t">ORM 概念；Hibernate 与 EclipseLink：特点、API、异同</span></h2>
+<div class="task"><b>题意：</b> что такое ORM и какую проблему она решает; особенности Hibernate и EclipseLink; их собственные API; что у них общего и чем они отличаются. ／ ORM 是什么、解决什么问题；Hibernate 与 EclipseLink 的特点、各自原生 API、相同点与不同点。</div>
+
+<h3>Главный ответ / 主回答</h3>
+
+<h4>4.1 Что такое ORM / ORM 是什么</h4>
+<div class="ru"><p><b>ORM</b> (Object-Relational Mapping, объектно-реляционное отображение) — это технология, которая автоматически связывает <b>объекты Java</b> с <b>таблицами реляционной БД</b>. Класс соответствует таблице, поле — столбцу, объект — строке, ссылка на другой объект — внешнему ключу.</p><p>Программист работает с объектами, а ORM сама генерирует SQL, выполняет его через JDBC и превращает результат обратно в объекты.</p></div>
+<div class="zh"><p><b>ORM</b>（对象关系映射）是自动把 <b>Java 对象</b>与<b>关系数据库表</b>对应起来的技术：类对应表，字段对应列，对象对应行，对其他对象的引用对应外键。</p><p>程序员操作对象，ORM 自动生成 SQL、通过 JDBC 执行，并把结果转换回对象。</p></div>
+
+<h4>4.2 Какую проблему решает: object-relational impedance mismatch / 解决的问题：对象-关系阻抗失配</h4>
+<div class="ru"><p>Объектная и реляционная модели устроены по-разному:</p><ul>
+<li><b>Наследование</b> — в классах есть, в таблицах нет.</li>
+<li><b>Идентичность</b> — в Java <code>==</code> и <code>equals()</code>, в БД — первичный ключ.</li>
+<li><b>Связи</b> — в Java ссылки и коллекции, направленные; в БД — внешние ключи и JOIN; связь «многие-ко-многим» требует отдельной таблицы.</li>
+<li><b>Навигация</b> — в Java идём по графу объектов <code>order.getCustomer().getName()</code>, в БД нужно сразу написать нужный запрос.</li>
+<li><b>Типы данных</b> — разные типы и правила NULL.</li></ul>
+<p>Без ORM этот перевод пишут вручную через JDBC: много однообразного кода, ошибки, зависимость от диалекта SQL.</p></div>
+<div class="zh"><p>对象模型和关系模型的结构不同：</p><ul>
+<li><b>继承</b>：类有，表没有。</li>
+<li><b>标识</b>：Java 用 <code>==</code> 和 <code>equals()</code>，数据库用主键。</li>
+<li><b>关联</b>：Java 用有方向的引用和集合；数据库用外键和 JOIN；多对多需要中间表。</li>
+<li><b>导航</b>：Java 沿对象图访问 <code>order.getCustomer().getName()</code>，数据库则需要事先写好查询。</li>
+<li><b>数据类型</b>：类型和 NULL 规则不同。</li></ul>
+<p>没有 ORM 时要用 JDBC 手写这种转换：大量重复代码、易错、依赖特定 SQL 方言。</p></div>
+
+<h4>4.3 Что даёт ORM / ORM 提供什么</h4>
+<div class="ru"><ul>
+<li><b>Отображение (mapping)</b> через аннотации или XML: таблицы, столбцы, связи, наследование.</li>
+<li><b>Генерация SQL</b> с учётом диалекта конкретной СУБД.</li>
+<li><b>Контекст / сессия</b> — кэш первого уровня, одна строка = один объект, <b>автоматическое отслеживание изменений</b> (dirty checking) и запись при flush.</li>
+<li><b>Ленивая загрузка</b> связей через прокси.</li>
+<li><b>Объектный язык запросов</b> (JPQL/HQL) и программные запросы (Criteria).</li>
+<li><b>Кэш второго уровня</b>, оптимистическая блокировка через версию, генерация схемы.</li></ul>
+<p><b>Минусы</b>: дополнительный слой и накладные расходы, сложно оптимизировать сложные запросы, риск проблем <b>N+1</b> и <code>LazyInitializationException</code>, нужно понимать, какой SQL реально выполняется.</p></div>
+<div class="zh"><ul>
+<li>通过注解或 XML 进行<b>映射</b>：表、列、关联、继承。</li>
+<li>按具体数据库方言<b>生成 SQL</b>。</li>
+<li><b>上下文/会话</b>：一级缓存，一行对应一个对象，<b>自动脏检查</b>，flush 时写入。</li>
+<li>通过代理实现关联的<b>延迟加载</b>。</li>
+<li><b>面向对象的查询语言</b>（JPQL/HQL）和编程式查询（Criteria）。</li>
+<li><b>二级缓存</b>、基于版本的乐观锁、生成表结构。</li></ul>
+<p><b>缺点</b>：多一层、有额外开销；复杂查询难优化；容易出现 <b>N+1</b> 和 <code>LazyInitializationException</code>；需要清楚实际执行了什么 SQL。</p></div>
+
+<h4>4.4 Hibernate</h4>
+<div class="ru"><p><b>Hibernate ORM</b> — самая популярная ORM-библиотека для Java (проект Red Hat / IBM, с 2001 г.). Это <b>реализация Jakarta Persistence</b>; в WildFly и Spring Boot (по умолчанию) используется именно она. Актуальная ветка 7.x реализует Jakarta Persistence 3.2.</p><p><b>Собственное API</b>: <code>SessionFactory</code> (аналог <code>EntityManagerFactory</code>), <code>Session</code> (расширяет <code>EntityManager</code>), <code>Transaction</code>, <code>StatelessSession</code> (работа без контекста и кэша — для пакетной обработки), язык <b>HQL</b> (надмножество JPQL). Переход от JPA к нативному API: <code>em.unwrap(Session.class)</code>.</p><p><b>Особенности</b>: <code>@Filter</code> (динамические фильтры), <code>@Formula</code> (вычисляемые поля), <code>@NaturalId</code>, <code>@BatchSize</code> и <code>@Fetch</code>, <code>@SoftDelete</code>, мультиарендность, кэш второго уровня через JCache (Ehcache, Infinispan), <b>Envers</b> (аудит истории изменений), Hibernate Validator (отдельный проект — эталонная реализация Bean Validation), генерация статической метамодели, <b>Hibernate Data Repositories</b> (реализация Jakarta Data, Hibernate 6.6+). Ленивая загрузка — через прокси (ByteBuddy) или bytecode enhancement.</p></div>
+<div class="zh"><p><b>Hibernate ORM</b> 是 Java 最流行的 ORM 库（Red Hat/IBM 项目，始于 2001 年），是 <b>Jakarta Persistence 的实现</b>；WildFly 和 Spring Boot（默认）都用它。当前 7.x 实现 Jakarta Persistence 3.2。</p><p><b>原生 API</b>：<code>SessionFactory</code>（对应 <code>EntityManagerFactory</code>）、<code>Session</code>（扩展了 <code>EntityManager</code>）、<code>Transaction</code>、<code>StatelessSession</code>（无上下文和缓存，用于批处理）、<b>HQL</b> 语言（JPQL 的超集）。从 JPA 转到原生 API：<code>em.unwrap(Session.class)</code>。</p><p><b>特点</b>：<code>@Filter</code>（动态过滤）、<code>@Formula</code>（计算字段）、<code>@NaturalId</code>、<code>@BatchSize</code> 与 <code>@Fetch</code>、<code>@SoftDelete</code>、多租户、通过 JCache 的二级缓存（Ehcache、Infinispan）、<b>Envers</b>（变更历史审计）、Hibernate Validator（独立项目，Bean Validation 参考实现）、静态元模型生成、<b>Hibernate Data Repositories</b>（Jakarta Data 实现，6.6+）。延迟加载通过代理（ByteBuddy）或字节码增强。</p></div>
+
+<h4>4.5 EclipseLink</h4>
+<div class="ru"><p><b>EclipseLink</b> — ORM от Eclipse Foundation, выросла из Oracle <b>TopLink</b>. Это <b>эталонная (reference) реализация</b> JPA с версии 2.0 и до сих пор основная реализация в GlassFish и Payara. Версия 5.0 реализует Jakarta Persistence 3.2.</p><p><b>Собственное API</b>: <code>JpaEntityManager</code> (<code>em.unwrap(JpaEntityManager.class)</code>), под ним внутренний слой TopLink — <code>Session</code>, <code>UnitOfWork</code>, <code>ClassDescriptor</code>, <code>DescriptorCustomizer</code>, <code>SessionCustomizer</code>. Запросы: JPQL с расширениями (EQL), <code>@NamedStoredProcedureQuery</code>, расширения через <b>query hints</b> (<code>eclipselink.*</code>).</p><p><b>Особенности</b>: <b>общий кэш (shared cache) включён по умолчанию</b>, развитые настройки кэша (<code>@Cache</code>, координация кэша в кластере), <b>weaving</b> — изменение байткода для ленивой загрузки и отслеживания изменений (статический или динамический через агент), мультиарендность (<code>@Multitenant</code>), <code>@Customizer</code>, отображение не только на БД: модули <b>MOXy</b> (XML/JSON-биндинг) и раньше — NoSQL, DBWS.</p></div>
+<div class="zh"><p><b>EclipseLink</b> 是 Eclipse 基金会的 ORM，源自 Oracle <b>TopLink</b>。自 JPA 2.0 起是<b>参考实现</b>，至今仍是 GlassFish 与 Payara 的主实现。5.0 版实现 Jakarta Persistence 3.2。</p><p><b>原生 API</b>：<code>JpaEntityManager</code>（<code>em.unwrap(JpaEntityManager.class)</code>），底层是 TopLink 内核：<code>Session</code>、<code>UnitOfWork</code>、<code>ClassDescriptor</code>、<code>DescriptorCustomizer</code>、<code>SessionCustomizer</code>。查询：带扩展的 JPQL（EQL）、存储过程查询，通过 <b>query hint</b>（<code>eclipselink.*</code>）扩展。</p><p><b>特点</b>：<b>共享缓存默认开启</b>，缓存配置丰富（<code>@Cache</code>、集群缓存协调）；<b>weaving</b>：修改字节码实现延迟加载和变更跟踪（静态或通过 agent 动态）；多租户（<code>@Multitenant</code>）、<code>@Customizer</code>；不仅映射数据库：<b>MOXy</b>（XML/JSON 绑定），以前还有 NoSQL、DBWS 模块。</p></div>
+
+<h4>4.6 Сходства / 相同点</h4>
+<div class="ru"><ul>
+<li>Обе — полноценные ORM и <b>реализации Jakarta Persistence</b>: если писать только на стандартном API (<code>jakarta.persistence.*</code>), провайдера можно поменять в <code>persistence.xml</code>.</li>
+<li>Одинаковые базовые механизмы: контекст персистентности, dirty checking, ленивая загрузка, JPQL, Criteria, оптимистическая и пессимистическая блокировка, кэш второго уровня, генерация схемы.</li>
+<li>Обе работают в Java SE и в контейнере (Jakarta EE, Spring), поддерживают много СУБД через диалекты/платформы.</li>
+<li>Обе дают собственные расширения сверх стандарта.</li></ul></div>
+<div class="zh"><ul>
+<li>两者都是完整 ORM，都是 <b>Jakarta Persistence 实现</b>：只用标准 API（<code>jakarta.persistence.*</code>）时，可在 <code>persistence.xml</code> 中更换提供者。</li>
+<li>基础机制相同：持久化上下文、脏检查、延迟加载、JPQL、Criteria、乐观/悲观锁、二级缓存、生成表结构。</li>
+<li>都能在 Java SE 和容器中（Jakarta EE、Spring）运行，通过方言/平台支持多种数据库。</li>
+<li>都在标准之外提供自有扩展。</li></ul></div>
+
+<h4>4.7 Отличия / 不同点</h4>
+<table>
+<tr><th>Критерий<span class="t">维度</span></th><th>Hibernate</th><th>EclipseLink</th></tr>
+<tr><td>Происхождение<span class="t">来源</span></td><td>Открытый проект (Gavin King), JBoss/Red Hat<span class="t">开源项目，JBoss/Red Hat</span></td><td>Oracle TopLink → Eclipse Foundation</td></tr>
+<tr><td>Роль в стандарте<span class="t">与标准的关系</span></td><td>Повлиял на дизайн JPA 1.0; самая распространённая реализация<span class="t">深刻影响 JPA 1.0 设计；使用最广</span></td><td>Эталонная реализация (JPA 2.0+)<span class="t">参考实现</span></td></tr>
+<tr><td>Где по умолчанию<span class="t">默认用于</span></td><td>WildFly, Quarkus, Spring Boot</td><td>GlassFish, Payara</td></tr>
+<tr><td>Нативное API<span class="t">原生 API</span></td><td><code>Session</code>, <code>SessionFactory</code>, <code>StatelessSession</code>, HQL</td><td><code>JpaEntityManager</code>, <code>UnitOfWork</code>, <code>ClassDescriptor</code>, customizers, hints</td></tr>
+<tr><td>Кэш L2<span class="t">二级缓存</span></td><td><b>Выключен</b> по умолчанию, нужен внешний провайдер (JCache)<span class="t">默认<b>关闭</b>，需外部提供者</span></td><td><b>Включён</b> по умолчанию, встроенный<span class="t">默认<b>开启</b>，内置</span></td></tr>
+<tr><td>Ленивая загрузка<span class="t">延迟加载</span></td><td>Прокси во время выполнения; enhancement — опционально<span class="t">运行时代理；字节码增强可选</span></td><td>Weaving; в Java SE без weaving ленивость <code>@OneToOne</code>/<code>@ManyToOne</code> не работает<span class="t">依赖 weaving；Java SE 无 weaving 时单值关联不能懒加载</span></td></tr>
+<tr><td>Ленивость вне контекста<span class="t">上下文外访问懒属性</span></td><td><code>LazyInitializationException</code></td><td>Обычно догружает через новое соединение, если EMF открыт<span class="t">若 EMF 仍开启，通常会自动另取连接加载</span></td></tr>
+<tr><td>Особые функции<span class="t">特色功能</span></td><td>Envers, <code>@Filter</code>, <code>@Formula</code>, <code>@SoftDelete</code>, Jakarta Data<span class="t"></span></td><td>MOXy, координация кэша, <code>@Multitenant</code>, гибкие customizers</td></tr>
+<tr><td>Сообщество<span class="t">社区</span></td><td>Очень большое, много материалов<span class="t">非常大，资料多</span></td><td>Меньше<span class="t">较小</span></td></tr>
+</table>
+
+<h3>Вопросы преподавателя / 老师追问</h3>
+<details><summary>Что такое проблема N+1 и как её решить?<span class="sq-zh">什么是 N+1 问题，如何解决？</span></summary><div class="ans">
+<div class="ru">Один запрос загружает N родительских объектов, а потом при обращении к ленивой связи каждого объекта выполняется ещё по одному запросу — всего N+1. Решения: <code>JOIN FETCH</code> в JPQL, <b>Entity Graph</b> (<code>@NamedEntityGraph</code>, hint <code>jakarta.persistence.fetchgraph</code>), пакетная загрузка (<code>@BatchSize</code> в Hibernate, <code>@BatchFetch</code> в EclipseLink), DTO-проекции. Ставить везде <code>EAGER</code> — плохое решение: проблема часто остаётся, а данных грузится больше.</div>
+<div class="zh">一个查询加载 N 个父对象，之后访问每个对象的懒关联时各执行一次查询——共 N+1 次。解决：JPQL 中 <code>JOIN FETCH</code>、<b>实体图</b>（<code>@NamedEntityGraph</code>、提示 <code>jakarta.persistence.fetchgraph</code>）、批量加载（Hibernate <code>@BatchSize</code>、EclipseLink <code>@BatchFetch</code>）、DTO 投影。到处改成 <code>EAGER</code> 不是好办法：问题常常仍在，还会多加载数据。</div></div></details>
+
+<details><summary>Какие стратегии отображения наследования существуют?<span class="sq-zh">继承映射有哪些策略？</span></summary><div class="ans">
+<table>
+<tr><th>Стратегия<span class="t">策略</span></th><th>Как хранится<span class="t">存储方式</span></th><th>Плюсы / минусы<span class="t">优缺点</span></th></tr>
+<tr><td><code>SINGLE_TABLE</code> (по умолч.)<span class="t">默认</span></td><td>Одна таблица + столбец-дискриминатор<span class="t">一张表 + 区分列</span></td><td>Быстро, без JOIN; много NULL, нельзя NOT NULL для полей подклассов<span class="t">快、无 JOIN；空值多，子类字段不能非空</span></td></tr>
+<tr><td><code>JOINED</code></td><td>Таблица на каждый класс, связь по PK<span class="t">每个类一张表，主键关联</span></td><td>Нормализовано; запросы с JOIN медленнее<span class="t">规范化；需 JOIN，较慢</span></td></tr>
+<tr><td><code>TABLE_PER_CLASS</code></td><td>Таблица на каждый конкретный класс со всеми полями<span class="t">每个具体类一张含全部字段的表</span></td><td>Полиморфный запрос через UNION; поддержка в спецификации необязательна<span class="t">多态查询需 UNION；规范中为可选支持</span></td></tr>
+</table>
+<div class="ru">Ещё есть <code>@MappedSuperclass</code> — общие поля без отдельной сущности и без полиморфных запросов.</div>
+<div class="zh">另有 <code>@MappedSuperclass</code>：只共享字段，本身不是实体，不能多态查询。</div></div></details>
+
+<details><summary>Что такое dirty checking и когда изменения попадают в БД?<span class="sq-zh">什么是脏检查？修改何时写入数据库？</span></summary><div class="ans">
+<div class="ru">Для управляемой (managed) сущности провайдер помнит исходное состояние (или следит через weaving). При <b>flush</b> он сравнивает и сам генерирует <code>UPDATE</code> — вызывать <code>save</code> не нужно. Flush происходит при коммите транзакции, перед запросом, если изменения могут повлиять на результат (режим <code>FlushModeType.AUTO</code> по умолчанию), или при явном <code>em.flush()</code>. Важно: flush отправляет SQL, но окончательно данные фиксирует только <b>commit</b>.</div>
+<div class="zh">对托管实体，提供者记住初始状态（或通过 weaving 跟踪）。在 <b>flush</b> 时比较并自动生成 <code>UPDATE</code>，无需调用 save。flush 发生在事务提交时、在可能受影响的查询之前（默认 <code>FlushModeType.AUTO</code>）或显式调用 <code>em.flush()</code> 时。注意：flush 只是发送 SQL，真正持久化要靠 <b>commit</b>。</div></div></details>
+
+<details><summary>Чем Hibernate <code>Session</code> отличается от <code>StatelessSession</code>?<span class="sq-zh">Hibernate 的 <code>Session</code> 与 <code>StatelessSession</code> 有什么区别？</span></summary><div class="ans">
+<div class="ru"><code>Session</code> имеет контекст персистентности: кэш первого уровня, dirty checking, каскады, ленивую загрузку, отложенную запись при flush. <code>StatelessSession</code> ничего этого не делает: каждая операция (<code>insert</code>, <code>update</code>, <code>delete</code>) сразу выполняет SQL, объекты после операции не отслеживаются. Он экономит память и удобен для пакетной обработки больших объёмов. Jakarta Data в Hibernate построена именно на <code>StatelessSession</code>.</div>
+<div class="zh"><code>Session</code> 有持久化上下文：一级缓存、脏检查、级联、延迟加载、flush 时延迟写入。<code>StatelessSession</code> 这些都没有：每个操作（<code>insert</code>、<code>update</code>、<code>delete</code>）立即执行 SQL，之后不跟踪对象。它省内存，适合大批量处理。Hibernate 的 Jakarta Data 实现正是基于 <code>StatelessSession</code>。</div></div></details>
+
+<details><summary>Когда ORM лучше не использовать?<span class="sq-zh">什么时候最好不用 ORM？</span></summary><div class="ans">
+<div class="ru">Когда основная работа — сложные аналитические отчёты, массовые обновления, специфичные функции СУБД, или когда нужен полный контроль над SQL. Тогда выбирают JDBC, Spring <code>JdbcTemplate</code>/<code>JdbcClient</code>, jOOQ или MyBatis. Часто их совмещают: ORM для обычных CRUD-операций, нативный SQL для отчётов.</div>
+<div class="zh">当主要工作是复杂分析报表、批量更新、使用数据库特有功能，或需要完全掌控 SQL 时。这时可选 JDBC、Spring <code>JdbcTemplate</code>/<code>JdbcClient</code>、jOOQ 或 MyBatis。也常混用：普通 CRUD 用 ORM，报表用原生 SQL。</div></div></details>
+<p class="links">Ссылки / 参考：<a href="https://hibernate.org/orm/documentation/" target="_blank">Hibernate ORM docs</a> · <a href="https://eclipse.dev/eclipselink/documentation/" target="_blank">EclipseLink docs</a></p>
+</section>
+
+<!-- ===================== Q5 ===================== -->
+<section id="q5">
+<h2>5. Технология Jakarta Persistence<span class="zh-t">Jakarta Persistence：特点、API、与 ORM 提供者的集成</span></h2>
+<div class="task"><b>题意：</b> что такое Jakarta Persistence; её особенности (сущности, контекст, жизненный цикл, связи, запросы); основное API; как она интегрируется с ORM-провайдерами (Hibernate, EclipseLink). ／ Jakarta Persistence 是什么；特点（实体、上下文、生命周期、关联、查询）；主要 API；如何与 ORM 提供者集成。</div>
+
+<h3>Главный ответ / 主回答</h3>
+
+<h4>5.1 Что это / 是什么</h4>
+<div class="ru"><p><b>Jakarta Persistence</b> (раньше JPA — Java Persistence API) — это <b>стандартная спецификация ORM</b> для Java. Она описывает, как отображать классы на таблицы, как управлять жизненным циклом объектов и как писать запросы. Пакет — <code>jakarta.persistence</code>. В Jakarta EE 11 — версия <b>3.2</b>.</p><p>Важно: Jakarta Persistence — <b>это только API и правила</b>, своей логики работы с БД в ней нет. Реальную работу делает <b>провайдер</b> — Hibernate, EclipseLink и др. Её можно использовать и на сервере Jakarta EE, и в обычном Java SE, и в Spring.</p></div>
+<div class="zh"><p><b>Jakarta Persistence</b>（原 JPA）是 Java 的<b>标准 ORM 规范</b>，规定如何把类映射到表、如何管理对象生命周期、如何写查询。包名 <code>jakarta.persistence</code>，Jakarta EE 11 中为 <b>3.2</b> 版。</p><p>重点：Jakarta Persistence <b>只是 API 和规则</b>，本身不包含数据库操作逻辑，实际工作由<b>提供者</b>完成——Hibernate、EclipseLink 等。可用于 Jakarta EE 服务器、普通 Java SE 以及 Spring。</p></div>
+
+<h4>5.2 Сущность и отображение / 实体与映射</h4>
+<div class="ru"><p><b>Сущность</b> (entity) — класс с <code>@Entity</code>, у которого есть первичный ключ <code>@Id</code>, конструктор без параметров (public или protected), класс не <code>final</code>. Основные аннотации:</p><ul>
+<li><code>@Table</code>, <code>@Column</code> — имя таблицы и столбца, длина, nullable, unique.</li>
+<li><code>@Id</code>, <code>@GeneratedValue(strategy = IDENTITY | SEQUENCE | TABLE | UUID | AUTO)</code>, составной ключ — <code>@EmbeddedId</code> или <code>@IdClass</code>.</li>
+<li>Связи: <code>@OneToOne</code>, <code>@OneToMany</code>, <code>@ManyToOne</code>, <code>@ManyToMany</code>; <code>@JoinColumn</code>, <code>@JoinTable</code>; <code>mappedBy</code> — обратная сторона двунаправленной связи (владелец связи — сторона с внешним ключом).</li>
+<li><code>cascade</code> (<code>PERSIST</code>, <code>MERGE</code>, <code>REMOVE</code>, <code>ALL</code>…), <code>orphanRemoval</code>, <code>fetch</code> (<code>LAZY</code>/<code>EAGER</code>).</li>
+<li><code>@Embeddable</code>/<code>@Embedded</code> (с 3.2 можно использовать <b>record</b>), <code>@Enumerated</code>, <code>@Convert</code> (свой конвертер), <code>@Version</code>, <code>@Transient</code>, <code>@Inheritance</code>.</li></ul>
+<p><b>Тип загрузки по умолчанию</b>: <code>@ManyToOne</code> и <code>@OneToOne</code> — <b>EAGER</b>; <code>@OneToMany</code> и <code>@ManyToMany</code> — <b>LAZY</b>. <code>LAZY</code> — это только подсказка провайдеру, а <code>EAGER</code> — обязательное требование.</p></div>
+<div class="zh"><p><b>实体</b>是带 <code>@Entity</code> 的类，有主键 <code>@Id</code>、有 public 或 protected 无参构造器、类不能是 <code>final</code>。主要注解：</p><ul>
+<li><code>@Table</code>、<code>@Column</code>：表名、列名、长度、可空、唯一。</li>
+<li><code>@Id</code>、<code>@GeneratedValue(strategy = IDENTITY | SEQUENCE | TABLE | UUID | AUTO)</code>；复合主键用 <code>@EmbeddedId</code> 或 <code>@IdClass</code>。</li>
+<li>关联：<code>@OneToOne</code>、<code>@OneToMany</code>、<code>@ManyToOne</code>、<code>@ManyToMany</code>；<code>@JoinColumn</code>、<code>@JoinTable</code>；<code>mappedBy</code> 表示双向关联的反向端（拥有方是持有外键的一端）。</li>
+<li><code>cascade</code>（<code>PERSIST</code>、<code>MERGE</code>、<code>REMOVE</code>、<code>ALL</code>…）、<code>orphanRemoval</code>、<code>fetch</code>（<code>LAZY</code>/<code>EAGER</code>）。</li>
+<li><code>@Embeddable</code>/<code>@Embedded</code>（3.2 起可用 <b>record</b>）、<code>@Enumerated</code>、<code>@Convert</code>（自定义转换器）、<code>@Version</code>、<code>@Transient</code>、<code>@Inheritance</code>。</li></ul>
+<p><b>默认加载方式</b>：<code>@ManyToOne</code> 和 <code>@OneToOne</code> 为 <b>EAGER</b>；<code>@OneToMany</code> 和 <code>@ManyToMany</code> 为 <b>LAZY</b>。<code>LAZY</code> 只是给提供者的提示，<code>EAGER</code> 则是强制要求。</p></div>
+
+<h4>5.3 Основное API / 主要 API</h4>
+<table>
+<tr><th>Интерфейс<span class="t">接口</span></th><th>Назначение<span class="t">作用</span></th></tr>
+<tr><td><code>Persistence</code></td><td>Точка входа в Java SE: <code>Persistence.createEntityManagerFactory("unit")</code><span class="t">Java SE 入口</span></td></tr>
+<tr><td><code>EntityManagerFactory</code></td><td>Тяжёлый, потокобезопасный, один на единицу персистентности; создаёт <code>EntityManager</code>; с 3.2 — <code>runInTransaction()</code>, <code>callInTransaction()</code>, <code>getSchemaManager()</code><span class="t">重量级、线程安全，每个持久化单元一个；创建 EM；3.2 新增事务便捷方法与 SchemaManager</span></td></tr>
+<tr><td><code>EntityManager</code></td><td>Лёгкий, <b>не потокобезопасный</b>; управляет контекстом персистентности: <code>persist</code>, <code>find</code>, <code>getReference</code>, <code>merge</code>, <code>remove</code>, <code>refresh</code>, <code>detach</code>, <code>flush</code>, <code>clear</code>, <code>lock</code>, <code>createQuery</code><span class="t">轻量、<b>非线程安全</b>；管理持久化上下文</span></td></tr>
+<tr><td><code>EntityTransaction</code></td><td>Локальная транзакция (<code>RESOURCE_LOCAL</code>): <code>begin/commit/rollback</code><span class="t">本地事务</span></td></tr>
+<tr><td><code>Query</code>, <code>TypedQuery&lt;T&gt;</code></td><td>JPQL, именованные (<code>@NamedQuery</code>) и нативные (<code>createNativeQuery</code>) запросы; параметры, пагинация <code>setFirstResult/setMaxResults</code><span class="t">JPQL、命名查询、原生 SQL；参数、分页</span></td></tr>
+<tr><td><code>CriteriaBuilder</code>, <code>CriteriaQuery</code></td><td>Типобезопасные запросы в виде кода, вместе со статической метамоделью (<code>Book_</code>)<span class="t">类型安全的编程式查询，配合静态元模型</span></td></tr>
+<tr><td><code>EntityGraph</code></td><td>Какие связи загрузить в конкретном запросе<span class="t">指定本次查询加载哪些关联</span></td></tr>
+<tr><td><code>PersistenceUnitUtil</code>, <code>Cache</code></td><td>Проверка загруженности, доступ к кэшу L2<span class="t">检查是否已加载、访问二级缓存</span></td></tr>
+</table>
+
+<h4>5.4 Контекст персистентности и жизненный цикл сущности / 持久化上下文与实体生命周期</h4>
+<div class="ru"><p><b>Контекст персистентности</b> (persistence context) — набор управляемых экземпляров сущностей, в котором для каждого первичного ключа есть <b>не больше одного объекта</b>. Это кэш первого уровня и Unit of Work: провайдер отслеживает изменения и записывает их при flush.</p><p>Состояния сущности:</p><ul>
+<li><b>New / transient</b> — объект создан через <code>new</code>, с контекстом не связан.</li>
+<li><b>Managed</b> — объект в контексте: после <code>persist()</code>, <code>find()</code>, результата запроса или <code>merge()</code>. Изменения сохраняются автоматически.</li>
+<li><b>Detached</b> — был управляемым, но контекст закрыт или вызван <code>detach()</code>/<code>clear()</code>. Изменения не отслеживаются; вернуть — <code>merge()</code> (возвращает <b>новую</b> управляемую копию).</li>
+<li><b>Removed</b> — после <code>remove()</code>; строка удалится при flush/commit.</li></ul>
+<p>Колбэки жизненного цикла: <code>@PrePersist</code>, <code>@PostPersist</code>, <code>@PreUpdate</code>, <code>@PostUpdate</code>, <code>@PreRemove</code>, <code>@PostRemove</code>, <code>@PostLoad</code>; можно вынести в <code>@EntityListeners</code>.</p></div>
+<div class="zh"><p><b>持久化上下文</b>是一组托管实体实例，每个主键<b>最多只对应一个对象</b>。它是一级缓存，也是 Unit of Work：提供者跟踪变化并在 flush 时写入。</p><p>实体状态：</p><ul>
+<li><b>New / 瞬时</b>：用 <code>new</code> 创建，未与上下文关联。</li>
+<li><b>Managed / 托管</b>：在上下文中——<code>persist()</code>、<code>find()</code>、查询结果或 <code>merge()</code> 之后。修改自动保存。</li>
+<li><b>Detached / 游离</b>：曾经托管，但上下文已关闭或调用了 <code>detach()</code>/<code>clear()</code>。修改不再跟踪；用 <code>merge()</code> 恢复（返回一个<b>新的</b>托管副本）。</li>
+<li><b>Removed / 删除</b>：<code>remove()</code> 之后，flush/提交时删除行。</li></ul>
+<p>生命周期回调：<code>@PrePersist</code>、<code>@PostPersist</code>、<code>@PreUpdate</code>、<code>@PostUpdate</code>、<code>@PreRemove</code>、<code>@PostRemove</code>、<code>@PostLoad</code>；可放在 <code>@EntityListeners</code> 中。</p></div>
+
+<h4>5.5 Запросы / 查询</h4>
+<div class="ru"><ul>
+<li><b>JPQL</b> — объектный язык запросов: работает с <b>сущностями и полями</b>, а не с таблицами и столбцами: <code>SELECT b FROM Book b WHERE b.author.name = :name</code>. Провайдер переводит его в SQL нужной СУБД. Поддерживает <code>JOIN FETCH</code>, агрегаты, <code>UPDATE</code>/<code>DELETE</code> (массовые операции идут в обход контекста). В 3.2 добавлены <code>UNION</code>, <code>INTERSECT</code>, <code>EXCEPT</code>, <code>CAST</code>, <code>||</code> и др.</li>
+<li><b>Criteria API</b> — тот же запрос, собранный кодом; удобен для динамических фильтров, ошибки видны при компиляции.</li>
+<li><b>Нативный SQL</b> — <code>createNativeQuery()</code>, когда нужны функции конкретной СУБД; результат можно отобразить через <code>@SqlResultSetMapping</code>.</li></ul></div>
+<div class="zh"><ul>
+<li><b>JPQL</b>：面向对象的查询语言，操作<b>实体和属性</b>而不是表和列：<code>SELECT b FROM Book b WHERE b.author.name = :name</code>。提供者将其翻译成相应数据库的 SQL。支持 <code>JOIN FETCH</code>、聚合、<code>UPDATE</code>/<code>DELETE</code>（批量操作绕过上下文）。3.2 新增 <code>UNION</code>、<code>INTERSECT</code>、<code>EXCEPT</code>、<code>CAST</code>、<code>||</code> 等。</li>
+<li><b>Criteria API</b>：用代码构建同样的查询，适合动态过滤，错误在编译期即可发现。</li>
+<li><b>原生 SQL</b>：<code>createNativeQuery()</code>，需要数据库特有功能时使用，结果可用 <code>@SqlResultSetMapping</code> 映射。</li></ul></div>
+
+<h4>5.6 Единица персистентности и транзакции / 持久化单元与事务</h4>
+<div class="ru"><p><b>Единица персистентности</b> (persistence unit) описывается в <code>META-INF/persistence.xml</code> (с 3.2 можно и программно — <code>PersistenceConfiguration</code>): имя, провайдер, источник данных, список сущностей, тип транзакций, свойства.</p><ul>
+<li><code>transaction-type="JTA"</code> — транзакциями управляет сервер (JTA); обычный вариант в Jakarta EE.</li>
+<li><code>transaction-type="RESOURCE_LOCAL"</code> — транзакции через <code>EntityTransaction</code>; обычный вариант в Java SE.</li></ul>
+<p>Способы получить <code>EntityManager</code>:</p><ul>
+<li><b>Container-managed</b>: <code>@PersistenceContext EntityManager em;</code> — контейнер создаёт и закрывает его, связывает с текущей JTA-транзакцией. Внедряется прокси, поэтому его можно безопасно использовать в бине из многих потоков. Тип контекста: <b>TRANSACTION</b> (по умолчанию, живёт одну транзакцию) или <b>EXTENDED</b> (живёт как stateful-бин).</li>
+<li><b>Application-managed</b>: <code>@PersistenceUnit EntityManagerFactory emf;</code> или <code>Persistence.create...</code>, затем <code>emf.createEntityManager()</code> — приложение само открывает, закрывает и управляет транзакцией.</li></ul></div>
+<div class="zh"><p><b>持久化单元</b>在 <code>META-INF/persistence.xml</code> 中描述（3.2 起也可编程配置——<code>PersistenceConfiguration</code>）：名称、提供者、数据源、实体列表、事务类型、属性。</p><ul>
+<li><code>transaction-type="JTA"</code>：由服务器（JTA）管理事务，Jakarta EE 中常用。</li>
+<li><code>transaction-type="RESOURCE_LOCAL"</code>：通过 <code>EntityTransaction</code> 管理，Java SE 中常用。</li></ul>
+<p>获取 <code>EntityManager</code> 的方式：</p><ul>
+<li><b>容器管理</b>：<code>@PersistenceContext EntityManager em;</code>——由容器创建和关闭，并绑定当前 JTA 事务。注入的是代理，所以在多线程 Bean 中也能安全使用。上下文类型：<b>TRANSACTION</b>（默认，存活一个事务）或 <b>EXTENDED</b>（与 stateful Bean 同寿命）。</li>
+<li><b>应用管理</b>：<code>@PersistenceUnit EntityManagerFactory emf;</code> 或 <code>Persistence.create...</code>，再 <code>emf.createEntityManager()</code>——应用自己打开、关闭并管理事务。</li></ul></div>
+
+<h4>5.7 Интеграция с ORM-провайдерами / 与 ORM 提供者的集成</h4>
+<div class="ru"><ul>
+<li>Связь через <b>SPI</b>: каждый провайдер реализует интерфейс <code>jakarta.persistence.spi.PersistenceProvider</code> (Hibernate — <code>org.hibernate.jpa.HibernatePersistenceProvider</code>, EclipseLink — <code>org.eclipse.persistence.jpa.PersistenceProvider</code>).</li>
+<li><b>В Java SE</b> класс <code>Persistence</code> находит провайдеров через <code>ServiceLoader</code> (файл <code>META-INF/services/...PersistenceProvider</code> в jar провайдера) и вызывает <code>createEntityManagerFactory()</code>.</li>
+<li><b>В контейнере</b> сервер читает <code>persistence.xml</code> и вызывает <code>createContainerEntityManagerFactory(PersistenceUnitInfo, map)</code>, передаёт DataSource, JTA и загрузчик классов (для weaving/enhancement).</li>
+<li>Провайдер выбирают элементом <code>&lt;provider&gt;</code>; если не указан — берётся провайдер сервера по умолчанию.</li>
+<li>Стандартные настройки задают свойствами <code>jakarta.persistence.*</code> (например, <code>jakarta.persistence.schema-generation.database.action</code>), специфичные — <code>hibernate.*</code> или <code>eclipselink.*</code>.</li>
+<li>До нативного API провайдера можно добраться через <code>em.unwrap(...)</code> / <code>emf.unwrap(...)</code>. Но тогда код станет зависимым от провайдера.</li></ul></div>
+<div class="zh"><ul>
+<li>通过 <b>SPI</b> 连接：每个提供者实现 <code>jakarta.persistence.spi.PersistenceProvider</code>（Hibernate 为 <code>org.hibernate.jpa.HibernatePersistenceProvider</code>，EclipseLink 为 <code>org.eclipse.persistence.jpa.PersistenceProvider</code>）。</li>
+<li><b>Java SE 中</b>，<code>Persistence</code> 类通过 <code>ServiceLoader</code>（提供者 jar 中的 <code>META-INF/services/...PersistenceProvider</code>）找到提供者并调用 <code>createEntityManagerFactory()</code>。</li>
+<li><b>容器中</b>，服务器读取 <code>persistence.xml</code>，调用 <code>createContainerEntityManagerFactory(PersistenceUnitInfo, map)</code>，传入数据源、JTA 和类加载器（用于 weaving/增强）。</li>
+<li>用 <code>&lt;provider&gt;</code> 元素选择提供者；未指定则用服务器默认提供者。</li>
+<li>标准配置用 <code>jakarta.persistence.*</code> 属性（如 <code>jakarta.persistence.schema-generation.database.action</code>），专有配置用 <code>hibernate.*</code> 或 <code>eclipselink.*</code>。</li>
+<li>可通过 <code>em.unwrap(...)</code>/<code>emf.unwrap(...)</code> 访问提供者原生 API，但代码就会依赖该提供者。</li></ul></div>
+<pre><code>&lt;persistence-unit name="labPU" transaction-type="JTA"&gt;
+  &lt;provider&gt;org.hibernate.jpa.HibernatePersistenceProvider&lt;/provider&gt;
+  &lt;jta-data-source&gt;jdbc/LabDS&lt;/jta-data-source&gt;
+  &lt;properties&gt;
+    &lt;property name="jakarta.persistence.schema-generation.database.action" value="create"/&gt;
+  &lt;/properties&gt;
+&lt;/persistence-unit&gt;</code></pre>
+
+<h3>Вопросы преподавателя / 老师追问</h3>
+<details><summary>Чем <code>persist()</code> отличается от <code>merge()</code>?<span class="sq-zh"><code>persist()</code> 和 <code>merge()</code> 有什么区别？</span></summary><div class="ans">
+<div class="ru"><code>persist(e)</code> делает <b>новый</b> объект управляемым — именно этот экземпляр; для detached-объекта бросает исключение (<code>EntityExistsException</code> или при flush). Возвращает <code>void</code>. <code>merge(e)</code> копирует состояние переданного объекта в управляемый экземпляр (загружает его или создаёт новый) и <b>возвращает управляемую копию</b>; сам переданный объект остаётся detached. Частая ошибка — продолжать менять старый объект после <code>merge</code>.</div>
+<div class="zh"><code>persist(e)</code> 让<b>新</b>对象（就是这个实例）变为托管；对游离对象会抛异常（<code>EntityExistsException</code> 或在 flush 时）。返回 <code>void</code>。<code>merge(e)</code> 把传入对象的状态复制到一个托管实例（加载或新建）并<b>返回该托管副本</b>，传入的对象仍是游离的。常见错误：merge 之后还在修改旧对象。</div></div></details>
+
+<details><summary>Чем <code>find()</code> отличается от <code>getReference()</code>?<span class="sq-zh"><code>find()</code> 与 <code>getReference()</code> 的区别？</span></summary><div class="ans">
+<div class="ru"><code>find()</code> сразу ищет объект (сначала в контексте, потом в БД) и возвращает его или <code>null</code>. <code>getReference()</code> может вернуть <b>ленивый прокси</b> без запроса к БД; запрос будет при первом обращении к полю, а если строки нет — <code>EntityNotFoundException</code>. Удобно, когда нужен только объект для связи (установить внешний ключ), без загрузки данных.</div>
+<div class="zh"><code>find()</code> 立即查找（先上下文、后数据库），返回对象或 <code>null</code>。<code>getReference()</code> 可能返回一个<b>延迟代理</b>而不访问数据库；首次访问字段时才查询，若不存在则抛 <code>EntityNotFoundException</code>。适合只需对象来建立关联（设置外键）而不加载数据的场景。</div></div></details>
+
+<details><summary>Что такое оптимистическая и пессимистическая блокировка в JPA?<span class="sq-zh">JPA 中的乐观锁和悲观锁是什么？</span></summary><div class="ans">
+<div class="ru"><b>Оптимистическая</b>: предполагаем, что конфликты редки, и не блокируем строки. В сущность добавляют поле <code>@Version</code>. При <code>UPDATE</code> провайдер пишет <code>... WHERE id=? AND version=?</code> и увеличивает версию. Если строка уже изменена другой транзакцией, обновлено 0 строк → <code>OptimisticLockException</code>, транзакция откатывается. Режимы: <code>LockModeType.OPTIMISTIC</code>, <code>OPTIMISTIC_FORCE_INCREMENT</code>.<br><b>Пессимистическая</b>: блокируем строку в БД заранее, обычно <code>SELECT ... FOR UPDATE</code>. Режимы <code>PESSIMISTIC_READ</code>, <code>PESSIMISTIC_WRITE</code>, <code>PESSIMISTIC_FORCE_INCREMENT</code> через <code>em.find(cls, id, mode)</code>, <code>em.lock()</code> или <code>query.setLockMode()</code>. Другие транзакции ждут; при тайм-ауте — <code>PessimisticLockException</code> или <code>LockTimeoutException</code>. Выбор: оптимистическая — при редких конфликтах и длинных пользовательских сценариях; пессимистическая — при частых конфликтах и коротких критичных операциях.</div>
+<div class="zh"><b>乐观锁</b>：假设冲突很少，不锁行。实体加 <code>@Version</code> 字段。更新时提供者执行 <code>... WHERE id=? AND version=?</code> 并递增版本。若行已被其他事务修改，更新 0 行 → <code>OptimisticLockException</code>，事务回滚。模式：<code>LockModeType.OPTIMISTIC</code>、<code>OPTIMISTIC_FORCE_INCREMENT</code>。<br><b>悲观锁</b>：事先在数据库中锁定行，通常是 <code>SELECT ... FOR UPDATE</code>。模式 <code>PESSIMISTIC_READ</code>、<code>PESSIMISTIC_WRITE</code>、<code>PESSIMISTIC_FORCE_INCREMENT</code>，通过 <code>em.find(cls, id, mode)</code>、<code>em.lock()</code> 或 <code>query.setLockMode()</code> 使用。其他事务等待；超时抛 <code>PessimisticLockException</code> 或 <code>LockTimeoutException</code>。选择：冲突少、用户流程长 → 乐观；冲突多、操作短而关键 → 悲观。</div></div></details>
+
+<details><summary>Что произойдёт при обращении к ленивой коллекции после закрытия контекста?<span class="sq-zh">上下文关闭后访问懒加载集合会怎样？</span></summary><div class="ans">
+<div class="ru">Поведение <b>не определено спецификацией</b> и зависит от провайдера. Hibernate бросает <code>LazyInitializationException</code>. EclipseLink обычно может догрузить данные, пока открыт <code>EntityManagerFactory</code>. Правильное решение — загрузить нужные данные заранее: <code>JOIN FETCH</code>, Entity Graph или DTO, а не держать контекст открытым до отрисовки страницы (антипаттерн Open Session in View).</div>
+<div class="zh">规范<b>未定义</b>此行为，取决于提供者。Hibernate 抛 <code>LazyInitializationException</code>；EclipseLink 在 <code>EntityManagerFactory</code> 未关闭时通常能补加载。正确做法是事先加载所需数据：<code>JOIN FETCH</code>、实体图或 DTO，而不是让上下文一直开到页面渲染（Open Session in View 反模式）。</div></div></details>
+
+<details><summary>Зачем нужен кэш второго уровня и чем он отличается от первого?<span class="sq-zh">为什么需要二级缓存？与一级缓存有何不同？</span></summary><div class="ans">
+<div class="ru">Кэш <b>первого уровня</b> — это контекст персистентности: он обязателен, живёт в одном <code>EntityManager</code> и не разделяется между потоками. Кэш <b>второго уровня</b> общий для <code>EntityManagerFactory</code>, переживает транзакции и уменьшает число запросов к БД при частом чтении редко меняющихся данных. Включается элементом <code>&lt;shared-cache-mode&gt;</code> (<code>ALL</code>, <code>NONE</code>, <code>ENABLE_SELECTIVE</code>, <code>DISABLE_SELECTIVE</code>) и аннотацией <code>@Cacheable</code>. Риск — устаревшие данные, если БД меняют в обход приложения.</div>
+<div class="zh"><b>一级缓存</b>就是持久化上下文：必然存在，属于单个 <code>EntityManager</code>，不在线程间共享。<b>二级缓存</b>由整个 <code>EntityManagerFactory</code> 共享，跨事务存在，对读多改少的数据可减少数据库访问。通过 <code>&lt;shared-cache-mode&gt;</code>（<code>ALL</code>、<code>NONE</code>、<code>ENABLE_SELECTIVE</code>、<code>DISABLE_SELECTIVE</code>）和 <code>@Cacheable</code> 启用。风险：如果有人绕过应用修改数据库，缓存会过期。</div></div></details>
+
+<details><summary>Что значит «владелец связи» и почему важен <code>mappedBy</code>?<span class="sq-zh">什么是“关联拥有方”，为什么 <code>mappedBy</code> 重要？</span></summary><div class="ans">
+<div class="ru">В двунаправленной связи только одна сторона — <b>владелец</b> — управляет внешним ключом; обычно это сторона <code>@ManyToOne</code>. Обратная сторона помечается <code>mappedBy</code>. Провайдер записывает в БД только изменения стороны-владельца: если добавить объект только в коллекцию <code>@OneToMany(mappedBy=...)</code> и не установить ссылку на родителя, внешний ключ не сохранится. Поэтому обе стороны синхронизируют в helper-методе (<code>addItem()</code>). Без <code>mappedBy</code> провайдер создаст две независимые связи (например, лишнюю join-таблицу).</div>
+<div class="zh">双向关联中只有一端——<b>拥有方</b>——管理外键，一般是 <code>@ManyToOne</code> 端；反向端用 <code>mappedBy</code> 标注。提供者只把拥有方的变化写入数据库：如果只往 <code>@OneToMany(mappedBy=...)</code> 集合里添加，而不设置指向父对象的引用，外键不会保存。所以通常在辅助方法（<code>addItem()</code>）中同步两端。缺少 <code>mappedBy</code> 时，提供者会当作两个独立关联（如多出一张连接表）。</div></div></details>
+<p class="links">Ссылки / 参考：<a href="https://jakarta.ee/specifications/persistence/3.2/" target="_blank">Jakarta Persistence 3.2</a></p>
+</section>
+
+<!-- ===================== Q6 ===================== -->
+<section id="q6">
+<h2>6. Технология Jakarta Data<span class="zh-t">Jakarta Data 技术</span></h2>
+<div class="task"><b>题意：</b> что такое Jakarta Data, зачем она нужна, как устроены репозитории, какие способы описания запросов есть, как работают пагинация и сортировка, кто её реализует и чем она отличается от Jakarta Persistence. ／ Jakarta Data 是什么、为什么需要、仓库如何组成、有哪些定义查询的方式、分页排序如何工作、谁实现它，以及与 Jakarta Persistence 的区别。</div>
+
+<h3>Главный ответ / 主回答</h3>
+
+<h4>6.1 Что это / 是什么</h4>
+<div class="ru"><p><b>Jakarta Data</b> — новая спецификация Jakarta EE (версия <b>1.0</b>, вошла в Jakarta EE 11, Web Profile и Platform). Она стандартизирует шаблон <b>Repository</b>: разработчик пишет только <b>интерфейс</b> с методами, а <b>реализацию генерирует провайдер</b> — во время компиляции или при запуске. Пакет — <code>jakarta.data</code>.</p><p>Цель — убрать однообразный код доступа к данным и дать <b>единый API для разных хранилищ</b>: реляционных БД (через Jakarta Persistence или JDBC) и NoSQL (через Jakarta NoSQL). По идее она похожа на Spring Data, но это стандарт платформы и она интегрирована с CDI.</p></div>
+<div class="zh"><p><b>Jakarta Data</b> 是 Jakarta EE 的新规范（<b>1.0</b> 版，纳入 Jakarta EE 11 的 Web Profile 和完整平台）。它把 <b>Repository 模式</b>标准化：开发者只写带方法的<b>接口</b>，<b>实现由提供者生成</b>——在编译期或启动时。包名 <code>jakarta.data</code>。</p><p>目标是消除重复的数据访问代码，为<b>不同存储提供统一 API</b>：关系数据库（通过 Jakarta Persistence 或 JDBC）和 NoSQL（通过 Jakarta NoSQL）。思路与 Spring Data 类似，但它是平台标准并与 CDI 集成。</p></div>
+
+<h4>6.2 Репозиторий и встроенные интерфейсы / 仓库与内置接口</h4>
+<div class="ru"><p>Репозиторий — интерфейс с аннотацией <code>@Repository</code>. Он может наследовать готовые интерфейсы:</p><ul>
+<li><code>DataRepository&lt;T, K&gt;</code> — пустой базовый маркер, задаёт тип сущности и ключа.</li>
+<li><code>BasicRepository&lt;T, K&gt;</code> — основные операции: <code>save</code>, <code>saveAll</code>, <code>findById</code>, <code>findAll</code> (с <code>PageRequest</code>, <code>Order</code>), <code>deleteById</code>, <code>delete</code>, <code>deleteAll</code>.</li>
+<li><code>CrudRepository&lt;T, K&gt;</code> — добавляет <code>insert</code>, <code>insertAll</code>, <code>update</code>, <code>updateAll</code>.</li></ul>
+<p>Можно не наследовать ничего и объявить только нужные методы. Репозиторий — <b>CDI-бин</b>, его внедряют через <code>@Inject</code>.</p></div>
+<div class="zh"><p>仓库是带 <code>@Repository</code> 注解的接口，可继承现成接口：</p><ul>
+<li><code>DataRepository&lt;T, K&gt;</code>：空的基础标记接口，确定实体和主键类型。</li>
+<li><code>BasicRepository&lt;T, K&gt;</code>：基本操作——<code>save</code>、<code>saveAll</code>、<code>findById</code>、<code>findAll</code>（支持 <code>PageRequest</code>、<code>Order</code>）、<code>deleteById</code>、<code>delete</code>、<code>deleteAll</code>。</li>
+<li><code>CrudRepository&lt;T, K&gt;</code>：增加 <code>insert</code>、<code>insertAll</code>、<code>update</code>、<code>updateAll</code>。</li></ul>
+<p>也可以什么都不继承，只声明需要的方法。仓库是 <b>CDI Bean</b>，用 <code>@Inject</code> 注入。</p></div>
+
+<h4>6.3 Способы описания операций / 定义操作的方式</h4>
+<div class="ru"><ol>
+<li><b>Методы жизненного цикла</b> — аннотации <code>@Insert</code>, <code>@Update</code>, <code>@Delete</code>, <code>@Save</code> (вставить или обновить) на методе с параметром-сущностью (или списком).</li>
+<li><b>Автоматические запросы по параметрам</b> — <code>@Find</code>; имена параметров (или <code>@By("author.name")</code>) — это условия равенства. Удаление по условию — <code>@Delete</code> с параметрами.</li>
+<li><b>Аннотированные запросы</b> — <code>@Query</code> на языке <b>JDQL</b> (Jakarta Data Query Language) — это упрощённое подмножество JPQL, которое можно выполнить и на NoSQL. Провайдер для Jakarta Persistence может принимать и полный JPQL.</li>
+<li><b>Запросы по имени метода</b> (Query by Method Name) — <code>findByTitleContainsOrderByYearDesc(...)</code>. В спецификации описаны отдельно, в основном для совместимости с привычным стилем Spring Data; рекомендуемый стиль — аннотации.</li>
+<li><b>Ресурсные методы</b> — метод без параметров, который возвращает нижний ресурс (<code>EntityManager</code>, <code>Connection</code>, <code>DataSource</code>), и <b>default-методы</b> интерфейса для своей логики.</li></ol></div>
+<div class="zh"><ol>
+<li><b>生命周期方法</b>：在参数为实体（或列表）的方法上标注 <code>@Insert</code>、<code>@Update</code>、<code>@Delete</code>、<code>@Save</code>（插入或更新）。</li>
+<li><b>按参数自动生成查询</b>：<code>@Find</code>；参数名（或 <code>@By("author.name")</code>）作为相等条件。按条件删除用带参数的 <code>@Delete</code>。</li>
+<li><b>注解查询</b>：<code>@Query</code>，语言为 <b>JDQL</b>（Jakarta Data 查询语言）——JPQL 的简化子集，也能在 NoSQL 上执行。面向 Jakarta Persistence 的提供者也可以接受完整 JPQL。</li>
+<li><b>方法名查询</b>：如 <code>findByTitleContainsOrderByYearDesc(...)</code>。规范中单独描述，主要为了兼容 Spring Data 风格；推荐使用注解方式。</li>
+<li><b>资源方法</b>：无参数、返回底层资源（<code>EntityManager</code>、<code>Connection</code>、<code>DataSource</code>）的方法；以及接口的 <b>default 方法</b>，写自定义逻辑。</li></ol></div>
+
+<h4>6.4 Сортировка, пагинация, метамодель / 排序、分页、元模型</h4>
+<div class="ru"><ul>
+<li>Сортировка: статически — <code>@OrderBy("year")</code>; динамически — параметры <code>Sort&lt;T&gt;</code> или <code>Order&lt;T&gt;</code>. Ограничение — <code>Limit.of(10)</code>.</li>
+<li><b>Пагинация смещением</b> (offset): параметр <code>PageRequest.ofPage(2).size(20)</code>, результат <code>Page&lt;T&gt;</code> (содержимое, номер, общее количество).</li>
+<li><b>Курсорная пагинация</b> (keyset): результат <code>CursoredPage&lt;T&gt;</code>; следующая страница строится по значениям ключа последней записи (<code>WHERE key &gt; ?</code>). Она стабильна при вставках и быстрее на больших таблицах.</li>
+<li><b>Статическая метамодель</b>: класс <code>_Book</code> с полями <code>_Book.title</code> — типобезопасная сортировка <code>_Book.year.desc()</code> без строк.</li>
+<li>Типы результата: сущность, <code>Optional</code>, <code>List</code>, <code>Stream</code>, массив, <code>Page</code>; для изменений — <code>void</code>, <code>int</code>/<code>long</code> (число строк).</li></ul></div>
+<div class="zh"><ul>
+<li>排序：静态用 <code>@OrderBy("year")</code>；动态用 <code>Sort&lt;T&gt;</code> 或 <code>Order&lt;T&gt;</code> 参数。限制条数用 <code>Limit.of(10)</code>。</li>
+<li><b>偏移分页</b>：参数 <code>PageRequest.ofPage(2).size(20)</code>，返回 <code>Page&lt;T&gt;</code>（内容、页码、总数）。</li>
+<li><b>游标分页</b>（keyset）：返回 <code>CursoredPage&lt;T&gt;</code>，下一页基于上一页最后一条记录的键值（<code>WHERE key &gt; ?</code>）。插入数据时结果稳定，大表上更快。</li>
+<li><b>静态元模型</b>：类 <code>_Book</code> 含 <code>_Book.title</code> 等字段，可类型安全地排序 <code>_Book.year.desc()</code>，无需字符串。</li>
+<li>返回类型：实体、<code>Optional</code>、<code>List</code>、<code>Stream</code>、数组、<code>Page</code>；修改操作返回 <code>void</code> 或 <code>int</code>/<code>long</code>（影响行数）。</li></ul></div>
+<pre><code>@Repository
+public interface Books extends CrudRepository&lt;Book, Long&gt; {
+    @Find List&lt;Book&gt; byAuthor(@By("author.name") String name, Order&lt;Book&gt; order);
+    @Query("where year &gt;= :year") Page&lt;Book&gt; since(int year, PageRequest page);
+    @Delete long removeByYear(int year);
+}</code></pre>
+
+<h4>6.5 Модель работы и реализации / 工作模式与实现</h4>
+<div class="ru"><ul>
+<li>Jakarta Data 1.0 рассчитана на <b>stateless</b>-модель: у репозитория нет долгого контекста персистентности, нет автоматического dirty checking. Изменение сохраняется только явным вызовом <code>update</code>/<code>save</code>. Это проще и предсказуемее.</li>
+<li>Транзакции: метод выполняется в текущей транзакции (JTA, <code>@Transactional</code>); если её нет — провайдер работает в собственном режиме (обычно каждая операция отдельно).</li>
+<li>Ошибки: <code>EntityExistsException</code> (insert дубликата), <code>OptimisticLockingFailureException</code> (update с устаревшей версией), <code>EmptyResultException</code>, <code>NonUniqueResultException</code> — из пакета <code>jakarta.data.exceptions</code>.</li>
+<li>Реализации: <b>Hibernate Data Repositories</b> (Hibernate 6.6+, реализация генерируется annotation processor’ом <b>при компиляции</b>, на базе <code>StatelessSession</code>), <b>Eclipse JNoSQL</b> (NoSQL), <b>Open Liberty</b>, EclipseLink/GlassFish для Jakarta EE 11.</li></ul></div>
+<div class="zh"><ul>
+<li>Jakarta Data 1.0 面向<b>无状态</b>模型：仓库没有长期持久化上下文，也没有自动脏检查。修改只有显式调用 <code>update</code>/<code>save</code> 才会保存，更简单、可预期。</li>
+<li>事务：方法在当前事务（JTA、<code>@Transactional</code>）中执行；若没有事务，由提供者自行处理（通常每个操作单独执行）。</li>
+<li>异常：<code>jakarta.data.exceptions</code> 包中的 <code>EntityExistsException</code>（重复插入）、<code>OptimisticLockingFailureException</code>（用过期版本更新）、<code>EmptyResultException</code>、<code>NonUniqueResultException</code>。</li>
+<li>实现：<b>Hibernate Data Repositories</b>（Hibernate 6.6+，由注解处理器<b>在编译期</b>生成实现，基于 <code>StatelessSession</code>）、<b>Eclipse JNoSQL</b>（NoSQL）、<b>Open Liberty</b>、Jakarta EE 11 的 EclipseLink/GlassFish。</li></ul></div>
+
+<h4>6.6 Отличие от Jakarta Persistence / 与 Jakarta Persistence 的区别</h4>
+<table>
+<tr><th></th><th>Jakarta Persistence</th><th>Jakarta Data</th></tr>
+<tr><td>Уровень<span class="t">层次</span></td><td>ORM: отображение и <code>EntityManager</code><span class="t">ORM：映射与 EntityManager</span></td><td>Абстракция репозитория поверх хранилища<span class="t">存储之上的仓库抽象</span></td></tr>
+<tr><td>Код<span class="t">代码</span></td><td>Пишем DAO и запросы вручную<span class="t">手写 DAO 与查询</span></td><td>Только интерфейс, реализация генерируется<span class="t">只写接口，实现自动生成</span></td></tr>
+<tr><td>Состояние<span class="t">状态</span></td><td>Контекст, managed-объекты, dirty checking<span class="t">有上下文、托管对象、脏检查</span></td><td>Stateless, явные операции<span class="t">无状态，显式操作</span></td></tr>
+<tr><td>Хранилища<span class="t">存储</span></td><td>Реляционные БД<span class="t">关系数据库</span></td><td>Реляционные и NoSQL<span class="t">关系型与 NoSQL</span></td></tr>
+<tr><td>Отношение<span class="t">关系</span></td><td colspan="2">Не заменяет JPA: для реляционных БД Jakarta Data обычно работает поверх Jakarta Persistence и использует её сущности.<span class="t">不替代 JPA：对关系库通常构建在 Jakarta Persistence 之上，复用其实体。</span></td></tr>
+</table>
+
+<h3>Вопросы преподавателя / 老师追问</h3>
+<details><summary>Чем <code>insert</code>, <code>update</code> и <code>save</code> отличаются в Jakarta Data?<span class="sq-zh">Jakarta Data 中 <code>insert</code>、<code>update</code>、<code>save</code> 有何区别？</span></summary><div class="ans">
+<div class="ru"><code>@Insert</code> — только вставка; если запись с таким ключом есть — <code>EntityExistsException</code>. <code>@Update</code> — только обновление существующей записи; если её нет или версия устарела — <code>OptimisticLockingFailureException</code>. <code>@Save</code> — «upsert»: вставляет, если записи нет, иначе обновляет. Явные <code>insert</code>/<code>update</code> лучше показывают намерение и раньше находят ошибки.</div>
+<div class="zh"><code>@Insert</code> 只插入，若该键已存在抛 <code>EntityExistsException</code>。<code>@Update</code> 只更新已有记录，记录不存在或版本过期抛 <code>OptimisticLockingFailureException</code>。<code>@Save</code> 是 “upsert”：不存在则插入，否则更新。显式的 insert/update 意图更清楚，更早发现错误。</div></div></details>
+
+<details><summary>Чем курсорная пагинация лучше пагинации смещением?<span class="sq-zh">游标分页比偏移分页好在哪里？</span></summary><div class="ans">
+<div class="ru">При смещении (<code>OFFSET 10000 LIMIT 20</code>) БД всё равно читает и пропускает 10000 строк — на дальних страницах медленно. Если между запросами добавили или удалили строки, записи сдвигаются: одни повторяются, другие пропадают. Курсорная пагинация продолжает с последнего ключа (<code>WHERE id &gt; :last</code>) и использует индекс — быстро и стабильно. Минус: нельзя сразу перейти на страницу с номером N, сортировка должна быть по уникальному ключу.</div>
+<div class="zh">偏移分页（<code>OFFSET 10000 LIMIT 20</code>）时数据库仍要读取并跳过 10000 行，后面的页很慢；两次查询之间有增删时记录会偏移，出现重复或遗漏。游标分页从上次的键继续（<code>WHERE id &gt; :last</code>），可利用索引，快且稳定。缺点：不能直接跳到第 N 页，排序必须基于唯一键。</div></div></details>
+
+<details><summary>Чем JDQL отличается от JPQL?<span class="sq-zh">JDQL 和 JPQL 有什么区别？</span></summary><div class="ans">
+<div class="ru">JDQL — <b>подмножество</b> JPQL: нет JOIN, подзапросов и сложных функций, можно опускать <code>SELECT</code> и <code>FROM</code> (сущность берётся из типа репозитория): <code>where year &gt; :y order by title</code>. Его можно перевести и для NoSQL. Полный JPQL поддерживают только провайдеры на основе Jakarta Persistence, и тогда код не переносится на NoSQL.</div>
+<div class="zh">JDQL 是 JPQL 的<b>子集</b>：没有 JOIN、子查询和复杂函数，可省略 <code>SELECT</code> 和 <code>FROM</code>（实体由仓库类型决定）：<code>where year &gt; :y order by title</code>。它也能翻译到 NoSQL。完整 JPQL 只有基于 Jakarta Persistence 的提供者支持，那样代码就不能迁移到 NoSQL。</div></div></details>
+
+<details><summary>Чем Jakarta Data отличается от Spring Data?<span class="sq-zh">Jakarta Data 与 Spring Data 有何不同？</span></summary><div class="ans">
+<div class="ru">Идея одна — репозиторий-интерфейс. Различия: Jakarta Data — <b>стандарт</b> с несколькими реализациями, интегрирован с CDI; Spring Data — проект одного фреймворка. Hibernate генерирует реализацию Jakarta Data <b>при компиляции</b> и проверяет запросы заранее; Spring Data создаёт прокси <b>при запуске</b>. Jakarta Data 1.0 — stateless и явные <code>insert/update</code>; в Spring Data JPA <code>save()</code> работает через <code>EntityManager</code> с контекстом и dirty checking. Основной стиль Jakarta Data — аннотации <code>@Find</code>/<code>@Query</code>, у Spring Data — имена методов.</div>
+<div class="zh">思路相同——接口式仓库。区别：Jakarta Data 是有多个实现的<b>标准</b>，与 CDI 集成；Spring Data 是单一框架的项目。Hibernate <b>在编译期</b>生成 Jakarta Data 实现并预先检查查询；Spring Data <b>在启动时</b>生成代理。Jakarta Data 1.0 无状态、显式 insert/update；Spring Data JPA 的 <code>save()</code> 通过带上下文和脏检查的 <code>EntityManager</code> 工作。Jakarta Data 主要用 <code>@Find</code>/<code>@Query</code> 注解，Spring Data 主要用方法名。</div></div></details>
+
+<details><summary>Что будет, если метод <code>@Find</code> с возвращаемым типом сущности не найдёт или найдёт несколько записей?<span class="sq-zh">返回单个实体的 <code>@Find</code> 方法查不到或查到多条会怎样？</span></summary><div class="ans">
+<div class="ru">Если тип результата — сама сущность: нет записей → <code>EmptyResultException</code>, больше одной → <code>NonUniqueResultException</code>. Если тип — <code>Optional&lt;T&gt;</code>: нет записей → <code>Optional.empty()</code>, несколько — всё равно <code>NonUniqueResultException</code>. Для нескольких результатов нужно возвращать <code>List</code>, <code>Stream</code> или <code>Page</code>.</div>
+<div class="zh">返回类型为实体本身时：没有结果 → <code>EmptyResultException</code>，多于一条 → <code>NonUniqueResultException</code>。返回 <code>Optional&lt;T&gt;</code> 时：没有结果 → <code>Optional.empty()</code>，多条仍是 <code>NonUniqueResultException</code>。多结果应返回 <code>List</code>、<code>Stream</code> 或 <code>Page</code>。</div></div></details>
+<p class="links">Ссылки / 参考：<a href="https://jakarta.ee/specifications/data/1.0/" target="_blank">Jakarta Data 1.0</a> · <a href="https://docs.jboss.org/hibernate/orm/6.6/repositories/html_single/Hibernate_Data_Repositories.html" target="_blank">Hibernate Data Repositories</a></p>
+</section>
+
+<!-- ===================== Q7 ===================== -->
+<section id="q7">
+<h2>7. Платформа Spring. Сходства и отличия с Java EE<span class="zh-t">Spring 平台；与 Java EE 的异同</span></h2>
+<div class="task"><b>题意：</b> что такое Spring, из чего он состоит (IoC-контейнер, бины, конфигурация, AOP, транзакции, модули), и сравнение с Java EE / Jakarta EE: что общего и чем отличаются. ／ Spring 是什么、由什么组成（IoC 容器、Bean、配置、AOP、事务、模块），以及与 Java EE/Jakarta EE 的相同点和不同点。</div>
+
+<h3>Главный ответ / 主回答</h3>
+
+<h4>7.1 Что такое Spring / Spring 是什么</h4>
+<div class="ru"><p><b>Spring</b> — это открытый фреймворк и целая экосистема проектов для корпоративных приложений на Java (первая версия — 2003 г., Rod Johnson; сейчас проект Broadcom/VMware). Он появился как <b>лёгкая альтернатива</b> тяжёлому J2EE и EJB 2: обычные Java-объекты (POJO) вместо сложных компонентов, тестирование без сервера приложений.</p><p>Ядро — <b>Spring Framework</b> (актуальная версия <b>7.0</b>, ноябрь 2025: минимум Java 17, база <b>Jakarta EE 11</b>). Вокруг него — Spring Boot, Spring Data, Spring Security, Spring Cloud, Spring Batch и др.</p></div>
+<div class="zh"><p><b>Spring</b> 是一个开源框架及完整的项目生态，用于 Java 企业应用（2003 年 Rod Johnson 发布首版，现属 Broadcom/VMware）。它最初是笨重的 J2EE 和 EJB 2 的<b>轻量替代</b>：用普通 Java 对象（POJO）代替复杂组件，无需应用服务器即可测试。</p><p>核心是 <b>Spring Framework</b>（当前 <b>7.0</b> 版，2025 年 11 月：最低 Java 17，基线 <b>Jakarta EE 11</b>）。周围有 Spring Boot、Spring Data、Spring Security、Spring Cloud、Spring Batch 等。</p></div>
+
+<h4>7.2 IoC-контейнер и бины / IoC 容器与 Bean</h4>
+<div class="ru"><p>Центр Spring — <b>IoC-контейнер</b>. Интерфейсы: <code>BeanFactory</code> (базовый) и <code>ApplicationContext</code> (расширенный: события, i18n, ресурсы, AOP-интеграция). Контейнер читает конфигурацию, создаёт <b>бины</b>, внедряет зависимости и управляет их жизненным циклом.</p><p><b>Способы конфигурации</b>:</p><ul>
+<li><b>XML</b> — <code>&lt;bean id=... class=...&gt;</code> (исторический способ).</li>
+<li><b>Аннотации + сканирование</b> — <code>@Component</code> и его варианты <code>@Service</code>, <code>@Repository</code> (ещё переводит исключения БД в <code>DataAccessException</code>), <code>@Controller</code>/<code>@RestController</code>; включается <code>@ComponentScan</code>.</li>
+<li><b>Java-конфигурация</b> — класс <code>@Configuration</code> с методами <code>@Bean</code>.</li></ul>
+<p><b>Внедрение</b>: <code>@Autowired</code> (по типу), уточнение <code>@Qualifier</code>, <code>@Primary</code>; поддерживается и стандартный <code>@Inject</code>. Рекомендуется внедрение через конструктор (если конструктор один, <code>@Autowired</code> можно не писать).</p><p><b>Области видимости</b>: <code>singleton</code> — <b>по умолчанию</b>, один экземпляр на контейнер, создаётся <b>при запуске</b> (eager); <code>prototype</code> — новый объект при каждом запросе бина, уничтожение контейнер не отслеживает; веб-области — <code>request</code>, <code>session</code>, <code>application</code>, <code>websocket</code>.</p><p><b>Жизненный цикл</b>: создание → внедрение → <code>Aware</code>-интерфейсы → <code>BeanPostProcessor</code> (до) → <code>@PostConstruct</code> / <code>afterPropertiesSet()</code> / <code>initMethod</code> → <code>BeanPostProcessor</code> (после, здесь создаются <b>AOP-прокси</b>) → работа → <code>@PreDestroy</code> / <code>destroy()</code>.</p></div>
+<div class="zh"><p>Spring 的核心是 <b>IoC 容器</b>，接口为 <code>BeanFactory</code>（基础）和 <code>ApplicationContext</code>（增强：事件、国际化、资源、AOP 集成）。容器读取配置、创建 <b>Bean</b>、注入依赖并管理生命周期。</p><p><b>配置方式</b>：</p><ul>
+<li><b>XML</b>：<code>&lt;bean id=... class=...&gt;</code>（早期方式）。</li>
+<li><b>注解 + 扫描</b>：<code>@Component</code> 及其变体 <code>@Service</code>、<code>@Repository</code>（还会把数据库异常转换为 <code>DataAccessException</code>）、<code>@Controller</code>/<code>@RestController</code>；用 <code>@ComponentScan</code> 启用。</li>
+<li><b>Java 配置</b>：<code>@Configuration</code> 类中的 <code>@Bean</code> 方法。</li></ul>
+<p><b>注入</b>：<code>@Autowired</code>（按类型），用 <code>@Qualifier</code>、<code>@Primary</code> 细化；也支持标准 <code>@Inject</code>。推荐构造器注入（只有一个构造器时可省略 <code>@Autowired</code>）。</p><p><b>作用域</b>：<code>singleton</code>——<b>默认</b>，每个容器一个实例，<b>启动时</b>创建（立即加载）；<code>prototype</code>——每次获取都新建，容器不负责其销毁；Web 作用域——<code>request</code>、<code>session</code>、<code>application</code>、<code>websocket</code>。</p><p><b>生命周期</b>：实例化 → 注入 → <code>Aware</code> 接口 → <code>BeanPostProcessor</code>（前）→ <code>@PostConstruct</code>/<code>afterPropertiesSet()</code>/<code>initMethod</code> → <code>BeanPostProcessor</code>（后，此处生成 <b>AOP 代理</b>）→ 使用 → <code>@PreDestroy</code>/<code>destroy()</code>。</p></div>
+
+<h4>7.3 AOP и транзакции / AOP 与事务</h4>
+<div class="ru"><p><b>AOP</b> (аспектно-ориентированное программирование) выносит сквозную логику — транзакции, безопасность, логирование, кэш — из бизнес-кода. Spring AOP работает через <b>прокси</b>: JDK dynamic proxy (если есть интерфейс) или CGLIB-подкласс (по умолчанию в Spring Boot). Термины: аспект (<code>@Aspect</code>), совет (<code>@Before</code>, <code>@Around</code>…), точка среза (pointcut).</p><p><b>Транзакции</b>: декларативно — <code>@Transactional</code> (Spring) поверх абстракции <code>PlatformTransactionManager</code> (реализации: <code>JpaTransactionManager</code>, <code>DataSourceTransactionManager</code>, <code>JtaTransactionManager</code>); программно — <code>TransactionTemplate</code>. По умолчанию: распространение <code>REQUIRED</code>, откат только при <b>unchecked</b>-исключениях (<code>RuntimeException</code>, <code>Error</code>); для checked — <code>rollbackFor</code>.</p></div>
+<div class="zh"><p><b>AOP</b>（面向切面编程）把横切逻辑——事务、安全、日志、缓存——从业务代码中分离出来。Spring AOP 通过<b>代理</b>工作：JDK 动态代理（有接口时）或 CGLIB 子类（Spring Boot 默认）。术语：切面（<code>@Aspect</code>）、通知（<code>@Before</code>、<code>@Around</code>…）、切点。</p><p><b>事务</b>：声明式——Spring 的 <code>@Transactional</code>，基于 <code>PlatformTransactionManager</code> 抽象（实现：<code>JpaTransactionManager</code>、<code>DataSourceTransactionManager</code>、<code>JtaTransactionManager</code>）；编程式——<code>TransactionTemplate</code>。默认：传播 <code>REQUIRED</code>，只在<b>非受检</b>异常（<code>RuntimeException</code>、<code>Error</code>）时回滚；受检异常需 <code>rollbackFor</code>。</p></div>
+
+<h4>7.4 Модули и экосистема / 模块与生态</h4>
+<div class="ru"><ul>
+<li><b>Core Container</b>: Beans, Core, Context, SpEL (язык выражений).</li>
+<li><b>AOP</b>, интеграция с AspectJ.</li>
+<li><b>Data Access</b>: JDBC (<code>JdbcTemplate</code>, <code>JdbcClient</code>), ORM-интеграция (JPA, Hibernate), транзакции.</li>
+<li><b>Web</b>: Spring MVC (сервлеты, <code>DispatcherServlet</code>) и Spring WebFlux (реактивный, неблокирующий).</li>
+<li><b>Test</b>: <code>@SpringJUnitConfig</code>, MockMvc, кэширование контекста.</li>
+<li>Проекты экосистемы: Boot, Data, Security, Cloud, Batch, Integration, AI.</li></ul></div>
+<div class="zh"><ul>
+<li><b>核心容器</b>：Beans、Core、Context、SpEL（表达式语言）。</li>
+<li><b>AOP</b>，与 AspectJ 集成。</li>
+<li><b>数据访问</b>：JDBC（<code>JdbcTemplate</code>、<code>JdbcClient</code>）、ORM 集成（JPA、Hibernate）、事务。</li>
+<li><b>Web</b>：Spring MVC（基于 Servlet、<code>DispatcherServlet</code>）和 Spring WebFlux（响应式、非阻塞）。</li>
+<li><b>测试</b>：<code>@SpringJUnitConfig</code>、MockMvc、上下文缓存。</li>
+<li>生态项目：Boot、Data、Security、Cloud、Batch、Integration、AI。</li></ul></div>
+
+<h4>7.5 Сходства с Java EE / Jakarta EE / 与 Java EE/Jakarta EE 的相同点</h4>
+<div class="ru"><ul>
+<li>Одна цель — корпоративные приложения: DI, транзакции, безопасность, веб, доступ к данным.</li>
+<li>Одинаковые идеи: IoC/DI, управляемые компоненты с областями видимости, декларативные транзакции, прокси и интерцепторы, события.</li>
+<li><b>Spring сам использует много спецификаций Jakarta EE</b>: Servlet (Tomcat), Persistence (JPA), Bean Validation, JTA, <code>@PostConstruct</code>/<code>@PreDestroy</code> (Annotations), поддерживает <code>@Inject</code>. Spring 7 требует пакеты <code>jakarta.*</code> уровня Jakarta EE 11.</li>
+<li>Обе платформы двигаются к лёгким, облачным решениям (Spring Boot ↔ Core Profile, MicroProfile, Quarkus).</li></ul></div>
+<div class="zh"><ul>
+<li>目标相同——企业应用：DI、事务、安全、Web、数据访问。</li>
+<li>思想相同：IoC/DI、带作用域的托管组件、声明式事务、代理与拦截器、事件。</li>
+<li><b>Spring 本身使用大量 Jakarta EE 规范</b>：Servlet（Tomcat）、Persistence（JPA）、Bean Validation、JTA、<code>@PostConstruct</code>/<code>@PreDestroy</code>，也支持 <code>@Inject</code>。Spring 7 要求 Jakarta EE 11 级别的 <code>jakarta.*</code> 包。</li>
+<li>两者都在走向轻量化、云原生（Spring Boot ↔ Core Profile、MicroProfile、Quarkus）。</li></ul></div>
+
+<h4>7.6 Отличия / 不同点</h4>
+<table>
+<tr><th>Критерий<span class="t">维度</span></th><th>Jakarta EE (Java EE)</th><th>Spring</th></tr>
+<tr><td>Что это<span class="t">本质</span></td><td><b>Набор спецификаций</b>, много реализаций от разных вендоров<span class="t">一组<b>规范</b>，多家厂商实现</span></td><td><b>Конкретный фреймворк</b> с одной реализацией<span class="t">一个<b>具体框架</b>，单一实现</span></td></tr>
+<tr><td>Развитие<span class="t">演进方式</span></td><td>Через процесс спецификаций (Eclipse), медленнее, стабильно<span class="t">通过规范流程，较慢但稳定</span></td><td>Решает сама команда Spring, быстрые релизы<span class="t">由 Spring 团队决定，发布快</span></td></tr>
+<tr><td>Среда выполнения<span class="t">运行环境</span></td><td>Традиционно сервер приложений (GlassFish, WildFly); приложение — WAR/EAR<span class="t">传统上运行在应用服务器，部署 WAR/EAR</span></td><td>Библиотеки внутри приложения; с Boot — исполняемый JAR со встроенным сервером<span class="t">库打包在应用内；Boot 下为内嵌服务器的可执行 JAR</span></td></tr>
+<tr><td>Кто даёт зависимости<span class="t">依赖由谁提供</span></td><td>Сервер (scope <code>provided</code>)<span class="t">服务器提供</span></td><td>Приложение несёт их с собой<span class="t">应用自带</span></td></tr>
+<tr><td>DI<span class="t">依赖注入</span></td><td>CDI: <code>@Inject</code>, область по умолчанию <code>@Dependent</code>, typesafe-квалификаторы, проверка при развёртывании<span class="t">CDI：默认 @Dependent，类型安全限定符</span></td><td><code>@Autowired</code>, область по умолчанию <b>singleton</b>, <code>@Qualifier</code> по имени, <code>@Primary</code><span class="t">默认 singleton，按名字限定</span></td></tr>
+<tr><td>Транзакции<span class="t">事务</span></td><td>JTA (<code>jakarta.transaction.Transactional</code>, EJB) — сервер<span class="t">JTA，由服务器管理</span></td><td>Абстракция <code>PlatformTransactionManager</code>: локальные или JTA<span class="t">事务管理器抽象：本地或 JTA</span></td></tr>
+<tr><td>Конфигурация<span class="t">配置</span></td><td>Аннотации + дескрипторы, ресурсы настраиваются на сервере (JNDI)<span class="t">注解+描述符，资源在服务器上配置</span></td><td>Аннотации, Java-конфиг, <code>application.properties</code>, автоконфигурация Boot<span class="t">注解、Java 配置、属性文件、自动配置</span></td></tr>
+<tr><td>Переносимость<span class="t">可移植性</span></td><td>Между серверами разных вендоров<span class="t">在不同厂商服务器间移植</span></td><td>Между любыми средами, но привязка к Spring<span class="t">可在任意环境运行，但绑定 Spring</span></td></tr>
+<tr><td>Экосистема<span class="t">生态</span></td><td>Спецификации + MicroProfile<span class="t">规范 + MicroProfile</span></td><td>Очень широкая: Security, Cloud, Batch, Data, AI…<span class="t">非常广</span></td></tr>
+</table>
+
+<h3>Вопросы преподавателя / 老师追问</h3>
+<details><summary>Сравните способы распространения транзакций: REQUIRED, REQUIRES_NEW, SUPPORTS, MANDATORY, NOT_SUPPORTED, NEVER, NESTED.<span class="sq-zh">比较事务传播方式：REQUIRED、REQUIRES_NEW、SUPPORTS、MANDATORY、NOT_SUPPORTED、NEVER、NESTED。</span></summary><div class="ans">
+<table>
+<tr><th>Propagation</th><th>У вызывающего <b>есть</b> транзакция<span class="t">调用方<b>已有</b>事务</span></th><th>У вызывающего <b>нет</b> транзакции<span class="t">调用方<b>没有</b>事务</span></th></tr>
+<tr><td><code>REQUIRED</code> (по умолч.)<span class="t">默认</span></td><td>Присоединяется к ней<span class="t">加入该事务</span></td><td>Создаёт новую<span class="t">新建事务</span></td></tr>
+<tr><td><code>REQUIRES_NEW</code></td><td>Приостанавливает её и создаёт новую, независимую<span class="t">挂起原事务，新建独立事务</span></td><td>Создаёт новую<span class="t">新建事务</span></td></tr>
+<tr><td><code>SUPPORTS</code></td><td>Присоединяется<span class="t">加入</span></td><td>Работает без транзакции<span class="t">无事务执行</span></td></tr>
+<tr><td><code>MANDATORY</code></td><td>Присоединяется<span class="t">加入</span></td><td>Исключение (<code>IllegalTransactionStateException</code>)<span class="t">抛异常</span></td></tr>
+<tr><td><code>NOT_SUPPORTED</code></td><td>Приостанавливает её, работает без транзакции<span class="t">挂起原事务，无事务执行</span></td><td>Без транзакции<span class="t">无事务执行</span></td></tr>
+<tr><td><code>NEVER</code></td><td>Исключение<span class="t">抛异常</span></td><td>Без транзакции<span class="t">无事务执行</span></td></tr>
+<tr><td><code>NESTED</code> (только Spring)<span class="t">仅 Spring</span></td><td>Вложенная транзакция через <b>savepoint</b>: откат внутренней не откатывает внешнюю, но откат внешней откатывает всё<span class="t">基于<b>保存点</b>的嵌套事务：内层回滚不影响外层，外层回滚则全部回滚</span></td><td>Как <code>REQUIRED</code><span class="t">同 REQUIRED</span></td></tr>
+</table>
+<div class="ru">Важная разница <code>REQUIRES_NEW</code> и <code>NESTED</code>: при <code>REQUIRES_NEW</code> внутренняя транзакция фиксируется сама и <b>не откатится</b>, если потом упадёт внешняя; при <code>NESTED</code> внутренняя часть фиксируется только вместе с внешней. При <code>REQUIRED</code> исключение во внутреннем методе помечает общую транзакцию rollback-only, и внешний commit даст <code>UnexpectedRollbackException</code>. В JTA/Jakarta EE (<code>TxType</code>, EJB <code>TransactionAttributeType</code>) первые шесть режимов такие же, <code>NESTED</code> нет.</div>
+<div class="zh"><code>REQUIRES_NEW</code> 与 <code>NESTED</code> 的关键区别：<code>REQUIRES_NEW</code> 的内层事务独立提交，外层之后失败也<b>不会回滚</b>它；<code>NESTED</code> 的内层只随外层一起提交。<code>REQUIRED</code> 下内层方法抛异常会把共享事务标记为 rollback-only，外层提交时报 <code>UnexpectedRollbackException</code>。JTA/Jakarta EE（<code>TxType</code>、EJB <code>TransactionAttributeType</code>）前六种语义相同，没有 <code>NESTED</code>。</div></div></details>
+
+<details><summary>Почему <code>@Transactional</code> не срабатывает при вызове метода из того же класса?<span class="sq-zh">为什么同一类内部调用时 <code>@Transactional</code> 不生效？</span></summary><div class="ans">
+<div class="ru">Транзакцию добавляет <b>прокси</b> вокруг бина. Вызов <code>this.method()</code> идёт напрямую к объекту, мимо прокси, поэтому совет не применяется (self-invocation). Так же не работают <code>private</code>-методы (прокси их не перехватывает). Решения: вынести метод в другой бин, внедрить самого себя через прокси, использовать <code>TransactionTemplate</code> или AspectJ-weaving. То же правило верно для интерцепторов CDI.</div>
+<div class="zh">事务由包在 Bean 外的<b>代理</b>添加。<code>this.method()</code> 直接调用对象本身，绕过了代理，所以通知不生效（自调用）。<code>private</code> 方法同样不生效（代理拦截不到）。解决：把方法移到另一个 Bean、注入自身代理、用 <code>TransactionTemplate</code> 或 AspectJ 织入。CDI 拦截器也有同样规则。</div></div></details>
+
+<details><summary>Что будет, если внедрить prototype-бин в singleton?<span class="sq-zh">把 prototype Bean 注入 singleton 会怎样？</span></summary><div class="ans">
+<div class="ru">Внедрение происходит <b>один раз</b> при создании singleton, поэтому он всегда будет использовать один и тот же экземпляр prototype — «новый объект на каждый вызов» не получится. Решения: <code>ObjectProvider&lt;T&gt;</code>/<code>Provider&lt;T&gt;</code> и вызов <code>getObject()</code>, метод <code>@Lookup</code> или scoped proxy (<code>proxyMode = TARGET_CLASS</code>). В CDI нормальные области решают это автоматически через клиентский прокси.</div>
+<div class="zh">注入只在创建 singleton 时发生<b>一次</b>，所以它会一直使用同一个 prototype 实例，达不到“每次新建”的效果。解决：用 <code>ObjectProvider&lt;T&gt;</code>/<code>Provider&lt;T&gt;</code> 调用 <code>getObject()</code>、<code>@Lookup</code> 方法或作用域代理（<code>proxyMode = TARGET_CLASS</code>）。CDI 普通作用域通过客户端代理自动解决这一问题。</div></div></details>
+
+<details><summary>При каких исключениях происходит откат в Spring и в Jakarta EE?<span class="sq-zh">Spring 与 Jakarta EE 中哪些异常会导致回滚？</span></summary><div class="ans">
+<div class="ru">По умолчанию одинаково: <b>unchecked</b> (<code>RuntimeException</code>, <code>Error</code>) → откат; <b>checked</b> → commit. Настройка: в Spring — <code>rollbackFor</code>/<code>noRollbackFor</code>; в <code>jakarta.transaction.Transactional</code> — <code>rollbackOn</code>/<code>dontRollbackOn</code>; в EJB — <code>@ApplicationException(rollback = true)</code> или <code>setRollbackOnly()</code>. Если исключение перехватили внутри метода и не выбросили дальше, прокси о нём не узнает и откатывать не будет.</div>
+<div class="zh">默认相同：<b>非受检</b>异常（<code>RuntimeException</code>、<code>Error</code>）→ 回滚；<b>受检</b>异常 → 提交。配置：Spring 用 <code>rollbackFor</code>/<code>noRollbackFor</code>；<code>jakarta.transaction.Transactional</code> 用 <code>rollbackOn</code>/<code>dontRollbackOn</code>；EJB 用 <code>@ApplicationException(rollback = true)</code> 或 <code>setRollbackOnly()</code>。如果异常在方法内部被捕获而未再抛出，代理不知道它，也就不会回滚。</div></div></details>
+
+<details><summary>Чем <code>BeanFactory</code> отличается от <code>ApplicationContext</code>?<span class="sq-zh"><code>BeanFactory</code> 与 <code>ApplicationContext</code> 有何区别？</span></summary><div class="ans">
+<div class="ru"><code>BeanFactory</code> — минимальный контейнер: создаёт бины лениво по запросу и внедряет зависимости. <code>ApplicationContext</code> расширяет его: заранее создаёт singleton-бины при старте (ошибки видны сразу), автоматически регистрирует <code>BeanPostProcessor</code>, поддерживает события, i18n, загрузку ресурсов, профили и окружение. На практике всегда используют <code>ApplicationContext</code>.</div>
+<div class="zh"><code>BeanFactory</code> 是最小容器：按需懒创建 Bean 并注入依赖。<code>ApplicationContext</code> 在其上扩展：启动时预先创建 singleton（错误立即暴露），自动注册 <code>BeanPostProcessor</code>，支持事件、国际化、资源加载、Profile 与环境。实践中都用 <code>ApplicationContext</code>。</div></div></details>
+<p class="links">Ссылки / 参考：<a href="https://docs.spring.io/spring-framework/reference/" target="_blank">Spring Framework Reference</a> · <a href="https://docs.spring.io/spring-framework/reference/data-access/transaction/declarative/tx-propagation.html" target="_blank">Transaction Propagation</a></p>
+</section>
+
+<!-- ===================== Q8 ===================== -->
+<section id="q8">
+<h2>8. Spring Boot<span class="zh-t">Spring Boot</span></h2>
+<div class="task"><b>题意：</b> что такое Spring Boot, какие задачи решает и как работают его основные механизмы: стартеры, автоконфигурация, встроенный сервер, внешняя конфигурация, Actuator. ／ Spring Boot 是什么、解决什么问题，以及其主要机制如何工作：starter、自动配置、内嵌服务器、外部化配置、Actuator。</div>
+
+<h3>Главный ответ / 主回答</h3>
+
+<h4>8.1 Что это / 是什么</h4>
+<div class="ru"><p><b>Spring Boot</b> — проект поверх Spring Framework, который позволяет быстро создать <b>готовое к запуску</b> приложение с минимальной настройкой. Принцип — <b>convention over configuration</b> («соглашения вместо конфигурации») и <b>opinionated defaults</b>: Boot выбирает разумные настройки по умолчанию, а разработчик меняет только то, что нужно.</p><p>Boot — это <b>не новый фреймворк</b> и не замена Spring: внутри тот же контейнер, MVC, Data. Актуальная версия — <b>Spring Boot 4.0</b> (ноябрь 2025): на базе Spring Framework 7, Java 17+, Jakarta EE 11, Jackson 3, автоконфигурация разделена на модули.</p></div>
+<div class="zh"><p><b>Spring Boot</b> 是 Spring Framework 之上的项目，能以最少配置快速创建<b>可直接运行</b>的应用。原则是<b>约定优于配置</b>和<b>带主见的默认值</b>：Boot 选好合理默认，开发者只改需要改的部分。</p><p>Boot <b>不是新框架</b>，也不替代 Spring：内部仍是同样的容器、MVC、Data。当前版本 <b>Spring Boot 4.0</b>（2025 年 11 月）：基于 Spring Framework 7，Java 17+，Jakarta EE 11，Jackson 3，自动配置拆分为多个模块。</p></div>
+
+<h4>8.2 Стартеры / Starter 依赖</h4>
+<div class="ru"><p><b>Стартер</b> — готовый набор зависимостей для одной задачи: <code>spring-boot-starter-web</code> (Spring MVC + Tomcat + Jackson), <code>spring-boot-starter-data-jpa</code> (Spring Data JPA + Hibernate + HikariCP), <code>spring-boot-starter-security</code>, <code>spring-boot-starter-test</code>. Версии всех библиотек согласованы через BOM (<code>spring-boot-dependencies</code> или родитель <code>spring-boot-starter-parent</code>), поэтому версии вручную не указывают.</p></div>
+<div class="zh"><p><b>Starter</b> 是面向某一任务的依赖组合：<code>spring-boot-starter-web</code>（Spring MVC + Tomcat + Jackson）、<code>spring-boot-starter-data-jpa</code>（Spring Data JPA + Hibernate + HikariCP）、<code>spring-boot-starter-security</code>、<code>spring-boot-starter-test</code>。所有库的版本通过 BOM（<code>spring-boot-dependencies</code> 或父 POM <code>spring-boot-starter-parent</code>）统一管理，无需手写版本号。</p></div>
+
+<h4>8.3 Автоконфигурация / 自动配置</h4>
+<div class="ru"><p><code>@SpringBootApplication</code> = <code>@SpringBootConfiguration</code> + <code>@EnableAutoConfiguration</code> + <code>@ComponentScan</code> (сканируется пакет главного класса и подпакеты).</p><p>Как работает: при запуске Boot читает список классов автоконфигурации из файлов <code>META-INF/spring/org.springframework.boot.autoconfigure.AutoConfiguration.imports</code> во всех jar. Каждый класс — это <code>@AutoConfiguration</code> с <b>условиями</b>:</p><ul>
+<li><code>@ConditionalOnClass</code> — нужный класс есть в classpath (например, Hibernate → настроить JPA);</li>
+<li><code>@ConditionalOnMissingBean</code> — пользователь <b>не объявил свой бин</b> такого типа;</li>
+<li><code>@ConditionalOnProperty</code> — задано свойство; <code>@ConditionalOnWebApplication</code> и др.</li></ul>
+<p>Если условия выполнены, создаются бины по умолчанию (<code>DataSource</code>, <code>EntityManagerFactory</code>, <code>JpaTransactionManager</code>, <code>DispatcherServlet</code>…). Главное правило: <b>свой бин всегда важнее автоконфигурации</b> — Boot «отступает». Отключить конкретную автоконфигурацию: <code>@SpringBootApplication(exclude = ...)</code> или свойство <code>spring.autoconfigure.exclude</code>. Посмотреть, что сработало: запуск с <code>--debug</code> (condition evaluation report) или Actuator <code>/actuator/conditions</code>.</p></div>
+<div class="zh"><p><code>@SpringBootApplication</code> = <code>@SpringBootConfiguration</code> + <code>@EnableAutoConfiguration</code> + <code>@ComponentScan</code>（扫描主类所在包及子包）。</p><p>工作方式：启动时 Boot 从所有 jar 的 <code>META-INF/spring/org.springframework.boot.autoconfigure.AutoConfiguration.imports</code> 文件读取自动配置类列表。每个类是带<b>条件</b>的 <code>@AutoConfiguration</code>：</p><ul>
+<li><code>@ConditionalOnClass</code>：classpath 中存在某类（如有 Hibernate → 配置 JPA）；</li>
+<li><code>@ConditionalOnMissingBean</code>：用户<b>没有自己声明</b>该类型的 Bean；</li>
+<li><code>@ConditionalOnProperty</code>：设置了某属性；还有 <code>@ConditionalOnWebApplication</code> 等。</li></ul>
+<p>条件满足时创建默认 Bean（<code>DataSource</code>、<code>EntityManagerFactory</code>、<code>JpaTransactionManager</code>、<code>DispatcherServlet</code>…）。核心规则：<b>用户自己的 Bean 总是优先于自动配置</b>——Boot 会“让位”。关闭某项自动配置：<code>@SpringBootApplication(exclude = ...)</code> 或属性 <code>spring.autoconfigure.exclude</code>。查看生效情况：用 <code>--debug</code> 启动（条件评估报告）或 Actuator <code>/actuator/conditions</code>。</p></div>
+
+<h4>8.4 Встроенный сервер и запуск / 内嵌服务器与启动</h4>
+<div class="ru"><p>Сервлет-контейнер (<b>Tomcat по умолчанию</b>, можно Jetty; Undertow в Boot 4 пока не поддерживается) встроен в приложение. Сборка — <b>исполняемый «fat» JAR</b> со всеми зависимостями: <code>java -jar app.jar</code>. Сервер приложений не нужен; WAR для внешнего сервера тоже можно собрать.</p><p><code>SpringApplication.run()</code>: определяет тип приложения (servlet / reactive / none) → готовит <code>Environment</code> (свойства, профили) → создаёт <code>ApplicationContext</code> → загружает бины и автоконфигурацию → запускает встроенный сервер → вызывает <code>CommandLineRunner</code>/<code>ApplicationRunner</code>.</p></div>
+<div class="zh"><p>Servlet 容器（<b>默认 Tomcat</b>，也可 Jetty；Boot 4 暂不支持 Undertow）内嵌在应用中。构建产物是包含全部依赖的<b>可执行 fat JAR</b>：<code>java -jar app.jar</code>，不需要应用服务器；也可构建 WAR 部署到外部服务器。</p><p><code>SpringApplication.run()</code>：判断应用类型（servlet/reactive/none）→ 准备 <code>Environment</code>（属性、Profile）→ 创建 <code>ApplicationContext</code> → 加载 Bean 和自动配置 → 启动内嵌服务器 → 调用 <code>CommandLineRunner</code>/<code>ApplicationRunner</code>。</p></div>
+
+<h4>8.5 Внешняя конфигурация / 外部化配置</h4>
+<div class="ru"><ul>
+<li>Файлы <code>application.properties</code> или <code>application.yml</code>; профили — <code>application-dev.yml</code>, активация <code>spring.profiles.active=dev</code>; бины по профилю — <code>@Profile("dev")</code>.</li>
+<li>Порядок приоритета (упрощённо, сверху важнее): аргументы командной строки → переменные окружения → <code>application-{profile}</code> вне jar → внутри jar → <code>application.properties</code> вне jar → внутри jar → значения по умолчанию. Поэтому один и тот же JAR можно запускать в разных средах.</li>
+<li>Чтение: <code>@Value("${app.name}")</code> или типобезопасно — <code>@ConfigurationProperties(prefix = "app")</code> (можно record, с валидацией).</li></ul></div>
+<div class="zh"><ul>
+<li>配置文件 <code>application.properties</code> 或 <code>application.yml</code>；Profile 文件如 <code>application-dev.yml</code>，用 <code>spring.profiles.active=dev</code> 激活；按 Profile 注册 Bean：<code>@Profile("dev")</code>。</li>
+<li>优先级（简化，越上越高）：命令行参数 → 环境变量 → jar 外的 <code>application-{profile}</code> → jar 内的 → jar 外的 <code>application.properties</code> → jar 内的 → 默认值。因此同一个 JAR 可在不同环境运行。</li>
+<li>读取：<code>@Value("${app.name}")</code>，或类型安全的 <code>@ConfigurationProperties(prefix = "app")</code>（可用 record，支持校验）。</li></ul></div>
+
+<h4>8.6 Другие возможности / 其他功能</h4>
+<div class="ru"><ul>
+<li><b>Actuator</b> — эндпоинты для эксплуатации: <code>/actuator/health</code>, <code>/metrics</code>, <code>/info</code>, <code>/env</code>, <code>/beans</code>; метрики через Micrometer, трассировка. По HTTP по умолчанию открыт только <code>health</code>.</li>
+<li><b>DevTools</b> — автоматический перезапуск при изменении кода, LiveReload.</li>
+<li><b>Тестирование</b>: <code>@SpringBootTest</code> (весь контекст), срезы <code>@WebMvcTest</code>, <code>@DataJpaTest</code>; Testcontainers и <code>@ServiceConnection</code>.</li>
+<li><b>Docker Compose</b>-поддержка, сборка образов (Buildpacks), <b>GraalVM native image</b> с AOT-обработкой.</li>
+<li><b>Spring Initializr</b> (start.spring.io) — генератор проекта.</li></ul></div>
+<div class="zh"><ul>
+<li><b>Actuator</b>：运维端点，<code>/actuator/health</code>、<code>/metrics</code>、<code>/info</code>、<code>/env</code>、<code>/beans</code>；通过 Micrometer 提供指标和追踪。默认只通过 HTTP 暴露 <code>health</code>。</li>
+<li><b>DevTools</b>：代码修改后自动重启、LiveReload。</li>
+<li><b>测试</b>：<code>@SpringBootTest</code>（完整上下文）、切片测试 <code>@WebMvcTest</code>、<code>@DataJpaTest</code>；Testcontainers 与 <code>@ServiceConnection</code>。</li>
+<li>支持 <b>Docker Compose</b>、构建镜像（Buildpacks）、带 AOT 处理的 <b>GraalVM 原生镜像</b>。</li>
+<li><b>Spring Initializr</b>（start.spring.io）：项目生成器。</li></ul></div>
+
+<h3>Вопросы преподавателя / 老师追问</h3>
+<details><summary>Чем Spring Boot отличается от Spring Framework?<span class="sq-zh">Spring Boot 与 Spring Framework 有什么区别？</span></summary><div class="ans">
+<div class="ru">Spring Framework даёт механизмы: контейнер, DI, AOP, MVC, транзакции — но всё нужно настроить самому (DataSource, менеджер транзакций, DispatcherServlet, сервер). Spring Boot <b>сам настраивает</b> это по classpath и свойствам, подбирает совместимые версии зависимостей, встраивает сервер и даёт средства эксплуатации. Без Spring Framework Boot работать не может, а Spring без Boot — может.</div>
+<div class="zh">Spring Framework 提供机制：容器、DI、AOP、MVC、事务，但都要自己配置（数据源、事务管理器、DispatcherServlet、服务器）。Spring Boot 根据 classpath 和属性<b>自动配置</b>这些，挑选兼容的依赖版本，内嵌服务器并提供运维工具。Boot 离不开 Spring Framework，而 Spring 不用 Boot 也能工作。</div></div></details>
+
+<details><summary>Как заменить бин, который создаёт автоконфигурация?<span class="sq-zh">如何替换自动配置创建的 Bean？</span></summary><div class="ans">
+<div class="ru">Достаточно объявить свой <code>@Bean</code> того же типа. Автоконфигурация помечена <code>@ConditionalOnMissingBean</code> и обрабатывается <b>после</b> пользовательской конфигурации, поэтому увидит ваш бин и свой не создаст. Часто проще изменить свойство (<code>spring.datasource.url</code>) или использовать customizer-бин, не заменяя всё.</div>
+<div class="zh">只需声明自己的同类型 <code>@Bean</code>。自动配置带 <code>@ConditionalOnMissingBean</code>，并且在用户配置<b>之后</b>处理，所以看到你的 Bean 就不再创建自己的。很多时候改属性（<code>spring.datasource.url</code>）或使用 customizer Bean 更简单，不必整体替换。</div></div></details>
+
+<details><summary>Что будет, если в classpath есть <code>spring-boot-starter-data-jpa</code>, но не настроена БД?<span class="sq-zh">classpath 有 <code>spring-boot-starter-data-jpa</code> 但没有配置数据库会怎样？</span></summary><div class="ans">
+<div class="ru">Если в classpath есть встроенная БД (H2, HSQLDB, Derby), Boot создаст её в памяти автоматически. Если встроенной нет и <code>spring.datasource.url</code> не задан, запуск упадёт с ошибкой «Failed to configure a DataSource». Решение — указать URL или исключить <code>DataSourceAutoConfiguration</code>.</div>
+<div class="zh">若 classpath 中有嵌入式数据库（H2、HSQLDB、Derby），Boot 会自动创建内存数据库。若没有且未设置 <code>spring.datasource.url</code>，启动失败并报 “Failed to configure a DataSource”。解决：配置 URL 或排除 <code>DataSourceAutoConfiguration</code>。</div></div></details>
+
+<details><summary>Как написать свою автоконфигурацию / стартер?<span class="sq-zh">如何编写自己的自动配置/starter？</span></summary><div class="ans">
+<div class="ru">Создать класс с <code>@AutoConfiguration</code>, добавить условия (<code>@ConditionalOnClass</code>, <code>@ConditionalOnMissingBean</code>), свойства через <code>@ConfigurationProperties</code>, и записать имя класса в файл <code>META-INF/spring/org.springframework.boot.autoconfigure.AutoConfiguration.imports</code>. Стартер — отдельный модуль, который просто подтягивает этот модуль и нужные библиотеки. Порядок задают <code>before</code>/<code>after</code> в <code>@AutoConfiguration</code>.</div>
+<div class="zh">创建带 <code>@AutoConfiguration</code> 的类，加上条件（<code>@ConditionalOnClass</code>、<code>@ConditionalOnMissingBean</code>）、用 <code>@ConfigurationProperties</code> 绑定属性，并把类名写入 <code>META-INF/spring/org.springframework.boot.autoconfigure.AutoConfiguration.imports</code>。starter 是一个只负责引入该模块及所需库的独立模块。顺序用 <code>@AutoConfiguration</code> 的 <code>before</code>/<code>after</code> 指定。</div></div></details>
+
+<details><summary>Где по умолчанию начинается сканирование компонентов и какая частая ошибка с этим связана?<span class="sq-zh">组件扫描默认从哪里开始？相关的常见错误是什么？</span></summary><div class="ans">
+<div class="ru">С пакета класса, помеченного <code>@SpringBootApplication</code>, включая подпакеты. Если положить контроллер или сервис в пакет «рядом», а не внутрь, он не будет найден: бин не создаётся, эндпоинт даёт 404 или падает внедрение. Также в этом пакете ищутся сущности JPA и репозитории Spring Data.</div>
+<div class="zh">从标注 <code>@SpringBootApplication</code> 的类所在包及其子包开始。如果把 Controller 或 Service 放在“同级”而不是子包中，就扫描不到：Bean 不会创建，接口返回 404 或注入失败。JPA 实体和 Spring Data 仓库默认也在这个包下查找。</div></div></details>
+<p class="links">Ссылки / 参考：<a href="https://docs.spring.io/spring-boot/reference/" target="_blank">Spring Boot Reference</a> · <a href="https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-4.0-Release-Notes" target="_blank">Spring Boot 4.0 Release Notes</a></p>
+</section>
+
+<!-- ===================== Q9 ===================== -->
+<section id="q9">
+<h2>9. Spring Data<span class="zh-t">Spring Data</span></h2>
+<div class="task"><b>题意：</b> что такое Spring Data, из каких модулей состоит, какие интерфейсы репозиториев есть, как задаются запросы, как поддерживаются пагинация, проекции и динамические запросы, и как это работает внутри. ／ Spring Data 是什么、由哪些模块组成、有哪些仓库接口、如何定义查询、如何支持分页、投影和动态查询，以及内部如何工作。</div>
+
+<h3>Главный ответ / 主回答</h3>
+
+<h4>9.1 Что это / 是什么</h4>
+<div class="ru"><p><b>Spring Data</b> — «зонтичный» проект Spring, который даёт единую модель доступа к разным хранилищам на основе шаблона <b>Repository</b>. Разработчик объявляет интерфейс, а Spring Data <b>при запуске</b> создаёт его реализацию.</p><p>Состав: <b>Spring Data Commons</b> (общие интерфейсы, пагинация, сортировка, аудит, разбор имён методов) и модули для хранилищ: <b>JPA</b>, <b>JDBC</b>, <b>R2DBC</b>, <b>MongoDB</b>, <b>Redis</b>, <b>Elasticsearch</b>, <b>Cassandra</b>, <b>Neo4j</b> и др. Spring Data JPA работает <b>поверх Jakarta Persistence</b> и провайдера (обычно Hibernate) — сама ORM она не является.</p></div>
+<div class="zh"><p><b>Spring Data</b> 是 Spring 的“伞形”项目，基于 <b>Repository 模式</b>为不同存储提供统一访问模型。开发者声明接口，Spring Data <b>在启动时</b>生成其实现。</p><p>组成：<b>Spring Data Commons</b>（通用接口、分页、排序、审计、方法名解析）以及各存储模块：<b>JPA</b>、<b>JDBC</b>、<b>R2DBC</b>、<b>MongoDB</b>、<b>Redis</b>、<b>Elasticsearch</b>、<b>Cassandra</b>、<b>Neo4j</b> 等。Spring Data JPA 构建在 <b>Jakarta Persistence</b> 和提供者（通常是 Hibernate）之上——它本身不是 ORM。</p></div>
+
+<h4>9.2 Иерархия репозиториев / 仓库接口层次</h4>
+<table>
+<tr><th>Интерфейс<span class="t">接口</span></th><th>Что даёт<span class="t">提供的功能</span></th></tr>
+<tr><td><code>Repository&lt;T, ID&gt;</code></td><td>Маркер, методов нет; можно объявить только нужные<span class="t">标记接口，无方法；可只声明需要的方法</span></td></tr>
+<tr><td><code>CrudRepository</code> / <code>ListCrudRepository</code></td><td><code>save</code>, <code>saveAll</code>, <code>findById</code> (<code>Optional</code>), <code>existsById</code>, <code>findAll</code>, <code>count</code>, <code>deleteById</code>, <code>delete</code>…; List-версия возвращает <code>List</code> вместо <code>Iterable</code><span class="t">基本 CRUD；List 版本返回 List</span></td></tr>
+<tr><td><code>PagingAndSortingRepository</code></td><td><code>findAll(Sort)</code>, <code>findAll(Pageable)</code></td></tr>
+<tr><td><code>JpaRepository</code></td><td>Всё выше + JPA-специфика: <code>flush</code>, <code>saveAndFlush</code>, <code>deleteAllInBatch</code>, <code>getReferenceById</code>, <code>findAll(Example)</code><span class="t">以上全部 + JPA 特有方法</span></td></tr>
+<tr><td><code>JpaSpecificationExecutor</code></td><td>Динамические запросы через <code>Specification</code> (Criteria API)<span class="t">通过 Specification 动态查询</span></td></tr>
+</table>
+
+<h4>9.3 Способы задать запрос / 定义查询的方式</h4>
+<div class="ru"><ol>
+<li><b>Производные запросы по имени метода</b> (derived queries): <code>findByLastNameAndAgeGreaterThanOrderByAgeDesc(String n, int a)</code>. Префиксы: <code>find…By</code>, <code>read</code>, <code>get</code>, <code>query</code>, <code>count</code>, <code>exists</code>, <code>delete</code>; ключевые слова: <code>And</code>, <code>Or</code>, <code>Between</code>, <code>LessThan</code>, <code>Like</code>, <code>Containing</code>, <code>In</code>, <code>IsNull</code>, <code>IgnoreCase</code>, <code>OrderBy</code>, <code>Top10</code>/<code>First</code>, <code>Distinct</code>. Имя разбирается <b>при запуске</b>: если свойства нет — приложение не стартует.</li>
+<li><b><code>@Query</code></b> — свой JPQL (<code>@Query("select u from User u where u.email = :email")</code>) или SQL (<code>nativeQuery = true</code>). Для <code>UPDATE</code>/<code>DELETE</code> нужен ещё <code>@Modifying</code> (и транзакция).</li>
+<li><b><code>@NamedQuery</code></b> на сущности с именем <code>Entity.method</code> — подхватывается автоматически.</li>
+<li><b>Динамические запросы</b>: <code>Specification</code> (Criteria API), Querydsl, <b>Query by Example</b> (<code>Example.of(probe)</code>).</li>
+<li><b>Свои реализации</b> (fragments): интерфейс <code>UserRepositoryCustom</code> + класс <code>UserRepositoryCustomImpl</code> с <code>EntityManager</code>; основной репозиторий наследует оба.</li></ol></div>
+<div class="zh"><ol>
+<li><b>方法名派生查询</b>：<code>findByLastNameAndAgeGreaterThanOrderByAgeDesc(String n, int a)</code>。前缀：<code>find…By</code>、<code>read</code>、<code>get</code>、<code>query</code>、<code>count</code>、<code>exists</code>、<code>delete</code>；关键字：<code>And</code>、<code>Or</code>、<code>Between</code>、<code>LessThan</code>、<code>Like</code>、<code>Containing</code>、<code>In</code>、<code>IsNull</code>、<code>IgnoreCase</code>、<code>OrderBy</code>、<code>Top10</code>/<code>First</code>、<code>Distinct</code>。方法名在<b>启动时</b>解析：属性不存在则应用无法启动。</li>
+<li><b><code>@Query</code></b>：自定义 JPQL（<code>@Query("select u from User u where u.email = :email")</code>）或 SQL（<code>nativeQuery = true</code>）。<code>UPDATE</code>/<code>DELETE</code> 还需 <code>@Modifying</code>（以及事务）。</li>
+<li>实体上名为 <code>Entity.method</code> 的 <b><code>@NamedQuery</code></b> 会被自动采用。</li>
+<li><b>动态查询</b>：<code>Specification</code>（Criteria API）、Querydsl、<b>按示例查询</b>（<code>Example.of(probe)</code>）。</li>
+<li><b>自定义实现</b>（片段）：接口 <code>UserRepositoryCustom</code> + 使用 <code>EntityManager</code> 的类 <code>UserRepositoryCustomImpl</code>，主仓库同时继承二者。</li></ol></div>
+
+<h4>9.4 Пагинация, сортировка, проекции / 分页、排序、投影</h4>
+<div class="ru"><ul>
+<li><code>Pageable</code> (<code>PageRequest.of(0, 20, Sort.by("name"))</code>) как параметр; результат — <code>Page&lt;T&gt;</code> (с общим количеством, делает дополнительный <code>count</code>-запрос), <code>Slice&lt;T&gt;</code> (знает только, есть ли следующая страница, без <code>count</code>) или <code>List&lt;T&gt;</code>. Есть и прокрутка по ключу — <code>Window&lt;T&gt;</code> + <code>ScrollPosition</code>.</li>
+<li><b>Проекции</b> — загрузить не всю сущность, а часть полей: интерфейс с геттерами (<code>interface UserView { String getName(); }</code>), класс/record DTO, <b>динамическая</b> проекция с параметром <code>Class&lt;T&gt; type</code>.</li>
+<li><code>@EntityGraph(attributePaths = "orders")</code> на методе — загрузить связи и избежать N+1.</li></ul></div>
+<div class="zh"><ul>
+<li>参数用 <code>Pageable</code>（<code>PageRequest.of(0, 20, Sort.by("name"))</code>）；返回 <code>Page&lt;T&gt;</code>（含总数，会额外执行 <code>count</code> 查询）、<code>Slice&lt;T&gt;</code>（只知道是否有下一页，不查 count）或 <code>List&lt;T&gt;</code>。还有基于键的滚动：<code>Window&lt;T&gt;</code> + <code>ScrollPosition</code>。</li>
+<li><b>投影</b>：只加载部分字段——带 getter 的接口（<code>interface UserView { String getName(); }</code>）、DTO 类/record、带 <code>Class&lt;T&gt; type</code> 参数的<b>动态</b>投影。</li>
+<li>方法上加 <code>@EntityGraph(attributePaths = "orders")</code>：加载关联，避免 N+1。</li></ul></div>
+
+<h4>9.5 Как это работает внутри / 内部工作原理</h4>
+<div class="ru"><ul>
+<li>Репозитории включаются через <code>@EnableJpaRepositories</code> (в Spring Boot — автоматически). При запуске Spring Data находит интерфейсы и с помощью <code>RepositoryFactory</code> создаёт для каждого <b>прокси</b>.</li>
+<li>Вызов метода прокси направляется: CRUD-методы → базовой реализации <b><code>SimpleJpaRepository</code></b> (использует <code>EntityManager</code>); методы запросов → заранее подготовленный запрос (по имени, <code>@Query</code>, named query); свои методы → фрагмент <code>…Impl</code>.</li>
+<li><b>Транзакции по умолчанию</b>: <code>SimpleJpaRepository</code> помечен <code>@Transactional(readOnly = true)</code>, а изменяющие методы (<code>save</code>, <code>delete</code>…) — <code>@Transactional</code>. Свои методы запросов транзакцию сами не открывают (кроме чтения через общую настройку), поэтому бизнес-операцию из нескольких вызовов оборачивают в <code>@Transactional</code> на сервисе.</li>
+<li><code>save(e)</code>: если сущность <b>новая</b> (id = <code>null</code>, или версия <code>null</code>, или <code>Persistable.isNew()</code>) → <code>em.persist(e)</code>, иначе → <code>em.merge(e)</code>; надо использовать <b>возвращённый</b> объект.</li>
+<li>Исключения переводятся в иерархию Spring <code>DataAccessException</code>.</li>
+<li><b>Аудит</b>: <code>@CreatedDate</code>, <code>@LastModifiedDate</code>, <code>@CreatedBy</code> + <code>@EnableJpaAuditing</code> и <code>AuditingEntityListener</code>.</li></ul></div>
+<div class="zh"><ul>
+<li>通过 <code>@EnableJpaRepositories</code> 启用仓库（Spring Boot 中自动）。启动时 Spring Data 找到接口，用 <code>RepositoryFactory</code> 为每个接口生成<b>代理</b>。</li>
+<li>代理方法的分派：CRUD 方法 → 基础实现 <b><code>SimpleJpaRepository</code></b>（使用 <code>EntityManager</code>）；查询方法 → 预先准备好的查询（方法名、<code>@Query</code>、命名查询）；自定义方法 → <code>…Impl</code> 片段。</li>
+<li><b>默认事务</b>：<code>SimpleJpaRepository</code> 类上是 <code>@Transactional(readOnly = true)</code>，写方法（<code>save</code>、<code>delete</code>…）为 <code>@Transactional</code>。由多次调用组成的业务操作应在服务层加 <code>@Transactional</code>。</li>
+<li><code>save(e)</code>：实体为<b>新</b>（id 为 <code>null</code>、或版本为 <code>null</code>、或 <code>Persistable.isNew()</code>）→ <code>em.persist(e)</code>，否则 → <code>em.merge(e)</code>；应使用<b>返回</b>的对象。</li>
+<li>异常被转换为 Spring 的 <code>DataAccessException</code> 体系。</li>
+<li><b>审计</b>：<code>@CreatedDate</code>、<code>@LastModifiedDate</code>、<code>@CreatedBy</code> + <code>@EnableJpaAuditing</code> 和 <code>AuditingEntityListener</code>。</li></ul></div>
+<pre><code>public interface UserRepository extends JpaRepository&lt;User, Long&gt; {
+    Optional&lt;User&gt; findByEmail(String email);
+    Page&lt;User&gt; findByActiveTrue(Pageable pageable);
+    @Modifying @Query("update User u set u.active = false where u.lastLogin &lt; :d")
+    int deactivateBefore(LocalDate d);
+}</code></pre>
+
+<h3>Вопросы преподавателя / 老师追问</h3>
+<details><summary>Чем отличаются JPA, Hibernate и Spring Data JPA?<span class="sq-zh">JPA、Hibernate、Spring Data JPA 有什么区别？</span></summary><div class="ans">
+<div class="ru">Три уровня. <b>Jakarta Persistence (JPA)</b> — спецификация, интерфейсы <code>EntityManager</code> и правила. <b>Hibernate</b> — реализация этой спецификации, реально генерирует SQL. <b>Spring Data JPA</b> — слой над JPA: генерирует репозитории, чтобы не писать DAO с <code>EntityManager</code> вручную. Вызов идёт так: репозиторий → <code>EntityManager</code> → Hibernate → JDBC → БД.</div>
+<div class="zh">三个层次。<b>Jakarta Persistence（JPA）</b>：规范，定义 <code>EntityManager</code> 等接口和规则。<b>Hibernate</b>：该规范的实现，真正生成 SQL。<b>Spring Data JPA</b>：JPA 之上的一层，自动生成仓库，免去手写基于 <code>EntityManager</code> 的 DAO。调用链：仓库 → <code>EntityManager</code> → Hibernate → JDBC → 数据库。</div></div></details>
+
+<details><summary>Нужно ли вызывать <code>save()</code> после изменения загруженной сущности?<span class="sq-zh">修改已加载的实体后需要调用 <code>save()</code> 吗？</span></summary><div class="ans">
+<div class="ru">Если сущность загружена <b>внутри той же транзакции</b>, она managed, и изменения сохранятся при коммите автоматически (dirty checking) — <code>save()</code> не нужен (вызов просто сделает <code>merge</code> управляемого объекта, без вреда). Если сущность detached (транзакция уже закончилась), без <code>save()</code> изменения потеряются. Это отличие от Jakarta Data 1.0, где обновление всегда явное.</div>
+<div class="zh">如果实体是在<b>同一事务中</b>加载的，它处于托管状态，提交时会通过脏检查自动保存——不需要 <code>save()</code>（调用也无害，只是对托管对象做 merge）。若实体已游离（事务已结束），不调用 <code>save()</code> 修改就会丢失。这与 Jakarta Data 1.0 的“总是显式更新”不同。</div></div></details>
+
+<details><summary>Чем <code>Page</code> отличается от <code>Slice</code>?<span class="sq-zh"><code>Page</code> 与 <code>Slice</code> 有什么区别？</span></summary><div class="ans">
+<div class="ru"><code>Page</code> знает общее количество элементов и страниц, поэтому выполняет второй запрос <code>count</code> — на больших таблицах это дорого. <code>Slice</code> запрашивает на один элемент больше, чем размер страницы, и по этому знает только <code>hasNext()</code>. <code>Slice</code> удобен для бесконечной прокрутки, <code>Page</code> — когда нужен номер страницы и «всего N».</div>
+<div class="zh"><code>Page</code> 知道元素总数和总页数，因此要执行第二个 <code>count</code> 查询，大表上开销大。<code>Slice</code> 比页大小多取一条，只据此判断 <code>hasNext()</code>。<code>Slice</code> 适合无限滚动，<code>Page</code> 适合需要页码和“共 N 条”的场景。</div></div></details>
+
+<details><summary>Зачем <code>@Modifying</code> и что за параметр <code>clearAutomatically</code>?<span class="sq-zh">为什么需要 <code>@Modifying</code>？<code>clearAutomatically</code> 是什么？</span></summary><div class="ans">
+<div class="ru"><code>@Modifying</code> говорит, что <code>@Query</code> — это <code>UPDATE</code>/<code>DELETE</code>, и его нужно выполнить через <code>executeUpdate()</code>; без него будет ошибка. Массовый запрос идёт <b>в обход контекста персистентности</b>: уже загруженные объекты останутся со старыми значениями. <code>clearAutomatically = true</code> очищает контекст после запроса, <code>flushAutomatically = true</code> сбрасывает несохранённые изменения до запроса.</div>
+<div class="zh"><code>@Modifying</code> 表示该 <code>@Query</code> 是 <code>UPDATE</code>/<code>DELETE</code>，需要用 <code>executeUpdate()</code> 执行，否则报错。批量语句<b>绕过持久化上下文</b>：已加载的对象仍是旧值。<code>clearAutomatically = true</code> 在执行后清空上下文，<code>flushAutomatically = true</code> 在执行前先 flush 未保存的修改。</div></div></details>
+
+<details><summary>Чем Spring Data JDBC отличается от Spring Data JPA?<span class="sq-zh">Spring Data JDBC 与 Spring Data JPA 有何不同？</span></summary><div class="ans">
+<div class="ru">Spring Data JDBC — без ORM-провайдера и без контекста персистентности: нет ленивой загрузки, кэша и dirty checking. Он работает с <b>агрегатами</b> (в духе DDD): <code>save()</code> всегда записывает весь агрегат, загрузка тоже целиком. Он проще и предсказуемее, SQL понятен. Spring Data JPA даёт всю мощь ORM, но и её сложность (прокси, N+1, состояния сущностей).</div>
+<div class="zh">Spring Data JDBC 没有 ORM 提供者和持久化上下文：无延迟加载、无缓存、无脏检查。它以 <b>聚合</b>（DDD 思想）为单位：<code>save()</code> 总是写整个聚合，加载也是整体加载。更简单、可预期，SQL 清晰。Spring Data JPA 拥有 ORM 的全部能力，也带来其复杂性（代理、N+1、实体状态）。</div></div></details>
+
+<details><summary>Как Spring Data понимает, что сущность новая, если id задаётся вручную?<span class="sq-zh">如果 id 手动赋值，Spring Data 如何判断实体是新的？</span></summary><div class="ans">
+<div class="ru">По умолчанию «новая» = id равен <code>null</code> (или 0 для примитивов), либо поле <code>@Version</code> равно <code>null</code>. При ручном id он не <code>null</code>, поэтому <code>save()</code> вызовет <code>merge()</code> — лишний <code>SELECT</code> перед <code>INSERT</code>. Решения: добавить <code>@Version</code> (объектного типа) или реализовать <code>Persistable&lt;ID&gt;</code> с методом <code>isNew()</code>.</div>
+<div class="zh">默认“新”= id 为 <code>null</code>（基本类型为 0），或 <code>@Version</code> 字段为 <code>null</code>。手动赋 id 时它不为 <code>null</code>，<code>save()</code> 会调用 <code>merge()</code>，在 <code>INSERT</code> 之前多一次 <code>SELECT</code>。解决：加对象类型的 <code>@Version</code>，或实现 <code>Persistable&lt;ID&gt;</code> 的 <code>isNew()</code>。</div></div></details>
+<p class="links">Ссылки / 参考：<a href="https://docs.spring.io/spring-data/jpa/reference/" target="_blank">Spring Data JPA Reference</a> · <a href="https://docs.spring.io/spring-data/commons/reference/" target="_blank">Spring Data Commons</a></p>
+</section>
+
+<hr>
+<p class="note">Версии: Jakarta EE 11 (июнь 2025), Jakarta Persistence 3.2, Jakarta Data 1.0, CDI 4.1, Spring Framework 7.0 / Spring Boot 4.0 (ноябрь 2025). 版本基于以上发布。</p>
+</main>
+<script>
+(function(){
+  var links=[].slice.call(document.querySelectorAll('#toc a'));
+  var secs=links.map(function(a){return document.querySelector(a.getAttribute('href'));});
+  function onScroll(){
+    var y=window.scrollY+80, idx=0;
+    secs.forEach(function(s,i){ if(s && s.offsetTop<=y) idx=i; });
+    links.forEach(function(a,i){ a.classList.toggle('active', i===idx); });
+  }
+  window.addEventListener('scroll',onScroll,{passive:true});
+  onScroll();
+})();
+</script>
+</body>
+</html>

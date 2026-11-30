@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net">
+  <diagram id="postal-locker-components" name="Диаграмма компонентов">
+    <mxGraphModel dx="940" dy="700" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="software" value="Программная подсистема постамата" style="swimlane;startSize=40;horizontal=1;rounded=0;html=1;whiteSpace=wrap;strokeWidth=1.5;strokeColor=#33495E;fillColor=#EAF2F8;swimlaneFillColor=#FFFFFF;fontFamily=Arial;fontColor=#1E3142;fontSize=19;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="22" y="24" width="870" height="395" as="geometry" />
+        </mxCell>
+        <mxCell id="terminal" value="«component»&lt;br&gt;&lt;b&gt;ПО терминала&lt;/b&gt;" style="rounded=0;html=1;whiteSpace=wrap;strokeWidth=1.5;strokeColor=#33495E;fillColor=#F3F7FA;fontFamily=Arial;fontColor=#1E3142;fontSize=17;" vertex="1" parent="software">
+          <mxGeometry x="32" y="180" width="200" height="67" as="geometry" />
+        </mxCell>
+        <mxCell id="staff-interface" value="«component»&lt;br&gt;&lt;b&gt;Служебный интерфейс&lt;/b&gt;" style="rounded=0;html=1;whiteSpace=wrap;strokeWidth=1.5;strokeColor=#33495E;fillColor=#F3F7FA;fontFamily=Arial;fontColor=#1E3142;fontSize=17;" vertex="1" parent="software">
+          <mxGeometry x="32" y="67" width="216" height="67" as="geometry" />
+        </mxCell>
+        <mxCell id="customer-interface" value="«component»&lt;br&gt;&lt;b&gt;Клиентский интерфейс&lt;/b&gt;" style="rounded=0;html=1;whiteSpace=wrap;strokeWidth=1.5;strokeColor=#33495E;fillColor=#F3F7FA;fontFamily=Arial;fontColor=#1E3142;fontSize=17;" vertex="1" parent="software">
+          <mxGeometry x="327" y="67" width="216" height="67" as="geometry" />
+        </mxCell>
+        <mxCell id="issue-service" value="«component»&lt;br&gt;&lt;b&gt;Сервис выдачи&lt;/b&gt;" style="rounded=0;html=1;whiteSpace=wrap;strokeWidth=1.5;strokeColor=#33495E;fillColor=#F3F7FA;fontFamily=Arial;fontColor=#1E3142;fontSize=17;" vertex="1" parent="software">
+          <mxGeometry x="327" y="180" width="216" height="67" as="geometry" />
+        </mxCell>
+        <mxCell id="data-store" value="«component»&lt;br&gt;&lt;b&gt;Хранилище&lt;/b&gt;" style="rounded=0;html=1;whiteSpace=wrap;strokeWidth=1.5;strokeColor=#33495E;fillColor=#F3F7FA;fontFamily=Arial;fontColor=#1E3142;fontSize=17;" vertex="1" parent="software">
+          <mxGeometry x="327" y="291" width="216" height="67" as="geometry" />
+        </mxCell>
+        <mxCell id="integration" value="«component»&lt;br&gt;&lt;b&gt;Интеграционный модуль&lt;/b&gt;" style="rounded=0;html=1;whiteSpace=wrap;strokeWidth=1.5;strokeColor=#33495E;fillColor=#F3F7FA;fontFamily=Arial;fontColor=#1E3142;fontSize=17;" vertex="1" parent="software">
+          <mxGeometry x="641" y="180" width="204" height="67" as="geometry" />
+        </mxCell>
+        <mxCell id="hardware" value="Оборудование постамата" style="swimlane;startSize=39;horizontal=1;rounded=0;html=1;whiteSpace=wrap;strokeWidth=1.5;strokeColor=#33495E;fillColor=#EAF2F8;swimlaneFillColor=#FFFFFF;fontFamily=Arial;fontColor=#1E3142;fontSize=17;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="22" y="456" width="403" height="142" as="geometry" />
+        </mxCell>
+        <mxCell id="lock-controller" value="«device»&lt;br&gt;&lt;b&gt;Контроллер&lt;br&gt;ячеек&lt;/b&gt;" style="rounded=0;html=1;whiteSpace=wrap;strokeWidth=1.5;strokeColor=#33495E;fillColor=#F3F7FA;fontFamily=Arial;fontColor=#1E3142;fontSize=17;" vertex="1" parent="hardware">
+          <mxGeometry x="61" y="52" width="142" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="sensors-locks" value="«device»&lt;br&gt;&lt;b&gt;Датчики&lt;br&gt;и замки&lt;/b&gt;" style="rounded=0;html=1;whiteSpace=wrap;strokeWidth=1.5;strokeColor=#33495E;fillColor=#F3F7FA;fontFamily=Arial;fontColor=#1E3142;fontSize=17;" vertex="1" parent="hardware">
+          <mxGeometry x="240" y="52" width="142" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="logistics" value="«external system»&lt;br&gt;&lt;b&gt;Логистическая&lt;br&gt;система СДЭК&lt;/b&gt;" style="rounded=0;html=1;whiteSpace=wrap;strokeWidth=1.5;strokeColor=#33495E;fillColor=#FFFFFF;fontFamily=Arial;fontColor=#1E3142;fontSize=17;" vertex="1" parent="1">
+          <mxGeometry x="520" y="508" width="157" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="notification-service" value="«external system»&lt;br&gt;&lt;b&gt;Сервис&lt;br&gt;уведомлений&lt;/b&gt;" style="rounded=0;html=1;whiteSpace=wrap;strokeWidth=1.5;strokeColor=#33495E;fillColor=#FFFFFF;fontFamily=Arial;fontColor=#1E3142;fontSize=17;" vertex="1" parent="1">
+          <mxGeometry x="736" y="508" width="155" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="staff-service" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=1.5;strokeColor=#33495E;dashed=1;endArrow=open;endFill=0;exitX=1;exitY=0.5;entryX=0;entryY=0.25;" edge="1" parent="1" source="staff-interface" target="issue-service">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="customer-service" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=1.5;strokeColor=#33495E;dashed=1;endArrow=open;endFill=0;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="customer-interface" target="issue-service">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="terminal-service" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=1.5;strokeColor=#33495E;dashed=1;endArrow=open;endFill=0;exitX=1;exitY=0.66;entryX=0;entryY=0.66;" edge="1" parent="1" source="terminal" target="issue-service">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="integration-service" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=1.5;strokeColor=#33495E;dashed=1;endArrow=open;endFill=0;exitX=0;exitY=0.5;entryX=1;entryY=0.5;" edge="1" parent="1" source="integration" target="issue-service">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="service-storage" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=1.5;strokeColor=#33495E;dashed=1;endArrow=open;endFill=0;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="issue-service" target="data-store">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="terminal-controller" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=1.5;strokeColor=#33495E;dashed=1;endArrow=open;endFill=0;exitX=0.15;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="terminal" target="lock-controller">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="84" y="501" /><mxPoint x="154" y="501" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="terminal-controller-label" value="команды и сигналы" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Arial;fontSize=16;fontColor=#1E3142;" vertex="1" connectable="0" parent="terminal-controller">
+          <mxGeometry x="-0.50" relative="1" as="geometry"><mxPoint x="88" as="offset" /></mxGeometry>
+        </mxCell>
+        <mxCell id="controller-hardware" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=1.5;strokeColor=#33495E;dashed=1;endArrow=open;endFill=0;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="lock-controller" target="sensors-locks">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="integration-logistics" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=1.5;strokeColor=#33495E;dashed=1;endArrow=open;endFill=0;exitX=0.2;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="integration" target="logistics">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="704" y="454" /><mxPoint x="599" y="454" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="integration-logistics-label" value="задания&lt;br&gt;и события" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Arial;fontSize=16;fontColor=#1E3142;" vertex="1" connectable="0" parent="integration-logistics">
+          <mxGeometry x="-0.48" relative="1" as="geometry"><mxPoint x="-49" as="offset" /></mxGeometry>
+        </mxCell>
+        <mxCell id="integration-notifications" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=1.5;strokeColor=#33495E;dashed=1;endArrow=open;endFill=0;exitX=0.737745;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="integration" target="notification-service">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="integration-notifications-label" value="отправка&lt;br&gt;уведомлений" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Arial;fontSize=16;fontColor=#1E3142;" vertex="1" connectable="0" parent="integration-notifications">
+          <mxGeometry x="-0.48" relative="1" as="geometry"><mxPoint x="-56" as="offset" /></mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

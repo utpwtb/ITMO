@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第二阶段答辩讲稿 · 中俄对照</title>
+<style>
+:root {
+  color-scheme: light;
+  --ink: #1e263e; --muted: #535f7b; --line: #dbe1f1;
+  --accent: #374abc; --paper: #fff; --wash: #eff2fc;
+  font-family: "Segoe UI", "Microsoft YaHei", sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; color: var(--ink); background: var(--paper); line-height: 1.7; }
+a { color: var(--accent); text-underline-offset: .2em; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.layout { display: grid; grid-template-columns: minmax(14rem, 18rem) minmax(0, 1fr); min-height: 100vh; }
+nav { position: sticky; top: 0; height: 100dvh; overflow: auto; padding: 2rem 1.2rem; background: var(--wash); border-right: 1px solid var(--line); }
+nav p { font-size: 1.15rem; font-weight: 700; margin: 0 0 .75rem; }
+nav ul { list-style: none; padding-left: 0; margin: 0; }
+nav ul ul { padding-left: .8rem; }
+nav a { display: block; padding: .28rem .45rem; text-decoration: none; font-size: .9rem; border-radius: .35rem; }
+nav a:hover, nav a:focus-visible { background: var(--paper); }
+nav ul ul a { color: var(--muted); }
+main { width: 100%; max-width: 76rem; padding: 2.5rem clamp(1rem, 4vw, 4.5rem) 4rem; }
+h1, h2, h3, h4 { line-height: 1.35; }
+h1 { margin: 0 0 1.7rem; font-size: clamp(1.7rem, 4vw, 2.65rem); }
+h2 { margin: 2rem 0 .8rem; font-size: clamp(1.1rem, 2vw, 1.5rem); }
+h2 span { display: inline-block; font-size: .85em; margin-left: .45em; color: var(--muted); }
+h3 { margin: 1.5rem 0 .6rem; font-size: 1.08rem; }
+h4 { margin: 0 0 .4rem; color: var(--accent); font-size: .82rem; }
+p { margin: .55rem 0 .9rem; }
+:target { scroll-margin-top: 1rem; }
+section:target > h2, article:target > h3, div:target > h2 { color: var(--accent); }
+.part + .part { margin-top: 2.8rem; padding-top: 1.6rem; border-top: 2px solid var(--line); }
+.part-title { color: var(--accent); }
+article + article { border-top: 1px solid var(--line); margin-top: 1.35rem; }
+article > p strong { color: var(--accent); }
+code { font: .89em Consolas, monospace; background: var(--wash); padding: .08em .25em; overflow-wrap: anywhere; }
+.speech { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); margin: .8rem 0; border: 1px solid var(--line); border-radius: .45rem; overflow: hidden; }
+.speech > div { padding: .95rem 1.05rem; }
+.speech > div:first-child { font-family: Georgia, serif; font-size: 1.08rem; background: var(--wash); border-right: 1px solid var(--line); }
+.speech p:last-child { margin-bottom: 0; }
+@media (max-width: 850px) {
+  .layout { display: block; }
+  nav { position: static; height: auto; padding: 1rem; border: 0; border-bottom: 1px solid var(--line); }
+  main { padding-top: 1.5rem; }
+}
+@media (max-width: 560px) {
+  .speech { grid-template-columns: 1fr; }
+  .speech > div:first-child { border-right: 0; border-bottom: 1px solid var(--line); }
+}
+@media print {
+  nav { display: none; }
+  .layout { display: block; }
+  main { padding: 0; }
+  .speech { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<div class="layout">
+<nav aria-label="讲稿目录"><p>目录</p><ul>
+<li><a href="#presentation"><strong>第一部分 · 第 4、6 节讲稿</strong></a><ul><li><a href="#integrity">第 4 节 · 完整性与访问</a><ul><li><a href="#step-1">1. 开场，解释表约束</a></li><li><a href="#step-2">2. 用预约解释联合外键和时间冲突</a></li><li><a href="#step-3">3. 解释触发器，用评价举例</a></li><li><a href="#step-4">4. 讲并发和访问权限</a></li></ul></li><li><a href="#indexes">第 6 节 · 按用例建立索引</a><ul><li><a href="#step-5">5. 开场，说明为什么这样建索引</a></li><li><a href="#step-6">6. 例子一，客户查看最近预约</a></li><li><a href="#step-7">7. 例子二，查询美容师的时间是否被占用</a></li></ul></li></ul></li>
+<li><a href="#testing"><strong>第二部分 · 测试说明</strong></a><ul>
+<li><a href="#coverage">测试了什么</a></li><li><a href="#results">测试结果</a></li>
+</ul></li></ul></nav>
+<main>
+<h1>第二阶段答辩讲稿</h1>
+<div class="part" id="presentation"><h2 class="part-title">第一部分 · 第 4、6 节讲稿</h2><p>下面这份讲稿按报告的实际翻页顺序排好。<strong>上台念俄语，中文用来对照，粗体提示是你要在屏幕上展示的位置。</strong> 按正常语速约 4–5 分钟。</p><p><strong>翻页顺序：第 6 页 → 第 7–8 页 → 第 10 页 → 第 12 页。</strong> 页码以 PDF 阅读器显示的页码为准。第 9 页是照片、评价和审核表，翻过时可以让老师看到表名，具体的评价例子留到第 10 页讲。</p><p>报告：<a href="report/stage2_report.pdf">第二阶段报告 PDF</a></p><section id="integrity"><h2>第 4 节 · Целостность и доступ · 完整性与访问</h2><article id="step-1"><h3>1. 开场，解释表约束</h3><p><strong>展示第 6 页上方</strong>的 <code>4. Целостность и доступ</code> 和 <code>4.1. Создание таблиц</code>。然后把鼠标移到页面中上部的 <code>Пользователь (user_account)</code> 代码块，依次指向 <code>PRIMARY KEY</code> 和 <code>UNIQUE(email)</code>。</p><div class="speech"><div lang="ru"><h4>Русский</h4><p>Сначала я расскажу о четвёртом разделе. В нём мы показываем, как база данных проверяет данные и кто может с ними работать.</p><p>В разделе 4.1 приведён SQL-код для создания четырнадцати таблиц. Посмотрим на таблицу пользователей. У каждого пользователя есть свой <code>user_id</code>. Это первичный ключ. Адрес электронной почты тоже должен быть уникальным. Поэтому два пользователя не могут зарегистрироваться с одним адресом.</p></div><div lang="zh-CN"><h4>中文</h4><p>我先讲第四节。这一节介绍数据库如何检查数据，以及谁可以操作这些数据。
+&gt;
+&gt; 4.1 节给出了创建十四张表的 SQL。我们先看用户表。每个用户都有自己的 <code>user_id</code>，这是主键。邮箱也必须唯一，所以两个用户不能用同一个邮箱注册。</p></div></div></article><article id="step-2"><h3>2. 用预约解释联合外键和时间冲突</h3><p><strong>先展示第 7 页下半部</strong>的 <code>Назначение услуги мастеру (master_service)</code>，指代码块最后的 <code>PRIMARY KEY(master_id, salon_service_id)</code>。<strong>再翻到第 8 页</strong>的 <code>Запись (appointment)</code>，先指大代码块中部的 <code>FOREIGN KEY(master_id, salon_service_id)</code>，再指该代码块最下面的 <code>ex_appointment_overlap</code>。</p><div class="speech"><div lang="ru"><h4>Русский</h4><p>Теперь посмотрим, как мастер связан с услугой. В таблице <code>master_service</code> одна строка связывает одного мастера с одной услугой. При создании записи база проверяет, что такая пара уже есть в таблице.</p><p>Внизу страницы есть ограничение <code>EXCLUDE</code>. Оно проверяет пересечение по времени. Например, у мастера есть запись с десяти до десяти тридцати пяти. Другую запись к тому же мастеру на десять тридцать база отклонит. Если первую запись отменили, она остаётся в истории, а её время можно снова использовать.</p></div><div lang="zh-CN"><h4>中文</h4><p>现在看美容师与服务的关系。<code>master_service</code> 表中的一行把一位美容师和一项服务关联起来。创建预约时，数据库会检查这对编号是否已经在表中。
+&gt;
+&gt; 代码块底部有 <code>EXCLUDE</code> 约束，用来检查时间重叠。例如，一位美容师已有一条从 10:00 到 10:35 的预约，数据库会拒绝给同一位美容师再加一条 10:30 开始的预约。如果第一条预约取消了，它仍留在历史里，原来的时间可以重新使用。</p></div></div></article><article id="step-3"><h3>3. 解释触发器，用评价举例</h3><p><strong>跳到第 10 页中部</strong>的 <code>4.2. Контроль бизнес-правил</code>。先指表里的 <code>Запись допустима</code> 和 <code>Отзывы и модерация</code>，然后移到<strong>表格下方的灰底代码块</strong>，依次指 <code>NEW.appointment_id</code>、<code>status = 'COMPLETED'</code> 和 <code>RAISE EXCEPTION</code>。</p><div class="speech"><div lang="ru"><h4>Русский</h4><p>В разделе 4.2 собраны правила работы системы. Например, при записи база проверяет график мастера. Вся услуга должна поместиться в один рабочий интервал. Здесь также описаны правила для отзывов, фотографий и приглашений.</p><p>Ниже показан пример триггера для отзыва. Триггер запускается автоматически. Он берёт номер записи из нового отзыва и ищет эту запись со статусом <code>COMPLETED</code>. Если визит ещё не завершён, база выдаёт ошибку и не сохраняет отзыв.</p></div><div lang="zh-CN"><h4>中文</h4><p>4.2 节汇总了系统的业务规则。例如，预约时数据库会检查美容师的排班，整项服务必须放在同一个工作区间里。这张表也列出了评价、照片和邀请的规则。
+&gt;
+&gt; 下面是评价触发器的例子。触发器会自动运行，从新评价里取出预约编号，再查这条预约是不是 <code>COMPLETED</code>，也就是已完成。如果到店服务还没完成，数据库就会报错，评价不会保存。</p></div></div></article><article id="step-4"><h3>4. 讲并发和访问权限</h3><p><strong>留在第 10 页底部</strong>。先指灰底代码下面以 <code>Все бизнес-записи получают...</code> 开头的一段，再指最后一段 <code>Backend получает только EXECUTE на API</code>。</p><div class="speech"><div lang="ru"><h4>Русский</h4><p>Если два клиента одновременно пытаются записаться к одному мастеру на одно время, база проверяет запросы по очереди. Когда первая запись уже сохранена, вторая проверка видит, что время занято.</p><p>Права сервера приложения ограничены. Он может вызывать разрешённые функции, например функцию записи. Номер пользователя сервер получает из сессии после входа в систему.</p></div><div lang="zh-CN"><h4>中文</h4><p>如果两个客户同时尝试预约同一位美容师的同一个时间，数据库会按顺序处理写入。第一条预约保存后，第二次检查就能发现时间已经被占用。
+&gt;
+&gt; 应用后端的权限是受限制的。它可以调用允许的函数，例如预约函数。用户登录后，后端从他的登录会话中取得用户编号。</p></div></div></article></section><section id="indexes"><h2>第 6 节 · Индексы по прецедентам · 按用例建立索引</h2><article id="step-5"><h3>5. 开场，说明为什么这样建索引</h3><p><strong>翻到第 12 页顶部</strong>，先指 <code>6. Индексы по прецедентам</code> 和介绍 <strong>43</strong> 个索引的第一段，再指下方表格的三列 <code>Индекс</code>、<code>Прецедент</code>、<code>Польза</code>。</p><div class="speech"><div lang="ru"><h4>Русский</h4><p>Теперь перейдём к шестому разделу. Индексы помогают базе быстрее находить нужные строки. В нашей базе всего сорок три индекса. Двадцать три связаны с ограничениями, девятнадцать созданы для запросов, а ещё один следит за тем, чтобы у мастера было не больше одного открытого приглашения.</p><p>В таблице видно, для какой задачи нужен каждый индекс. Например, одни индексы помогают искать салоны по району, другие — смотреть график мастера или историю клиента.</p></div><div lang="zh-CN"><h4>中文</h4><p>接下来看第六节。索引能帮助数据库更快找到需要的行。我们的数据库一共有 43 个索引。23 个与约束有关，19 个用于查询，还有 1 个保证同一位美容师最多只有一条未使用、未撤销的邀请。
+&gt;
+&gt; 表格列出了每条索引对应的任务。例如，有些索引用于按地区搜索沙龙，另一些用于查看美容师的排班或客户的预约历史。</p></div></div></article><article id="step-6"><h3>6. 例子一，客户查看最近预约</h3><p><strong>在第 12 页表格中部</strong>找到 <code>idx_appointment_client_time</code> 这一行。然后移到<strong>页面下方灰底代码框的第一段</strong>，指 <code>(client_user_id, start_at DESC)</code>，再指下一行 <code>INCLUDE</code>。</p><div class="speech"><div lang="ru"><h4>Русский</h4><p>Первый пример — история клиента. Первый столбец в индексе — номер клиента. Он помогает найти записи нужного человека. Второй столбец — время начала. <code>DESC</code> означает, что более поздние записи идут первыми.</p><p>В строке <code>INCLUDE</code> указаны дополнительные данные, например статус записи. Индекс помогает найти записи клиента. В нашем тестовом запросе PostgreSQL использовал этот индекс, а потом отдельно отсортировал результат.</p></div><div lang="zh-CN"><h4>中文</h4><p>第一个例子是客户的预约历史。索引第一列是客户编号，帮助数据库找到这个人的预约。第二列是开始时间，<code>DESC</code> 表示较晚的预约排在前面。
+&gt;
+&gt; <code>INCLUDE</code> 列出索引额外保存的信息，例如预约状态。索引可以帮助找到客户的预约。在我们的实际测试查询中，PostgreSQL 用了这个索引，之后又单独对结果做了排序。</p></div></div><p>这里口头说执行计划的结果即可。第 12 页展示的是索引定义。老师如果要看实测，打开 <a href="verification/explain_plans.json">客户历史执行计划</a>，搜索 <code>idx_appointment_client_time</code>，再往上找 <code>Sort</code>。</p></article><article id="step-7"><h3>7. 例子二，查询美容师的时间是否被占用</h3><p><strong>留在第 12 页下方同一个灰底代码框</strong>，指第二段 <code>CREATE INDEX idx_appointment_busy</code>。依次指 <code>USING gist (master_id, slot)</code> 和最后一行 <code>WHERE status = 'CONFIRMED'</code>。说最后两句时可以继续停在这页，用口头回扣第 8 页的 <code>EXCLUDE</code>。</p><div class="speech"><div lang="ru"><h4>Русский</h4><p>Второй пример — поиск занятого времени. Индекс GiST помогает найти записи по мастеру и по времени. Условие <code>WHERE</code> показывает, что в индексе есть только подтверждённые записи.</p><p>Например, клиент хочет записаться на десять тридцать. База проверяет, есть ли у этого мастера подтверждённая запись, которая пересекается с нужным временем. Этот индекс помогает при поиске свободного времени. Когда клиент подтверждает запись, ограничение <code>EXCLUDE</code> из четвёртого раздела защищает от пересечений.</p></div><div lang="zh-CN"><h4>中文</h4><p>第二个例子是查找被占用的时间。GiST 索引可以按美容师和时间区间查找。<code>WHERE</code> 条件说明这条索引只收录已确认的预约。
+&gt;
+&gt; 例如，客户想约 10:30，数据库就会检查该美容师有没有与这段服务重叠的已确认预约。这条索引帮助系统查询空闲时间。客户确认预约时，第四节的 <code>EXCLUDE</code> 约束会防止时间冲突。</p></div></div><p><strong>上台只记这条指屏路线就够了：</strong> 第 6 页指用户主键和唯一邮箱 → 第 7–8 页指服务组合、联合外键和时间冲突 → 第 10 页指评价触发器和权限 → 第 12 页指客户历史索引和占用索引。</p></article></section></div>
+<div class="part" id="testing"><h2 class="part-title">第二部分 · 测试说明与结果</h2><p>下面这段可以直接用于答辩。俄语句子按 B1 水平写，读完约一分钟。</p><section id="coverage"><h2>测试了什么 <span lang="ru">Что мы проверили</span></h2><div class="speech"><div lang="ru"><h4>Русский</h4><p>Мы запустили автоматические тесты на отдельной базе данных. Сначала проверили, что база создаётся и в неё можно загрузить тестовые данные.</p></div><div lang="zh-CN"><h4>中文</h4><p>我们在一个独立的数据库中运行了自动测试。首先检查数据库能否创建，以及能否导入测试数据。</p></div></div><div class="speech"><div lang="ru"><h4>Русский</h4><p>Потом мы проверили бронирование и отзывы. Например, если два клиента хотят записаться к одному мастеру на одно и то же время, база принимает только одну запись. Мы также проверили, что клиент может оставить отзыв только после завершения посещения.</p></div><div lang="zh-CN"><h4>中文</h4><p>然后我们测试了预约和评价。例如，两位客户同时预约同一位美容师的同一个时段，数据库只接受其中一条预约。我们也检查了客户只有在服务完成后才能留下评价。</p></div></div><div class="speech"><div lang="ru"><h4>Русский</h4><p>Мы также проверили права доступа и работу индексов. Например, в плане запроса видно, что PostgreSQL использовал индекс для поиска записей клиента.</p></div><div lang="zh-CN"><h4>中文</h4><p>我们还测试了访问权限和索引的使用情况。例如，从执行计划可以看到，PostgreSQL 使用了索引来查找客户的预约记录。</p></div></div></section><section id="results"><h2>测试结果 <span lang="ru">Результаты тестов</span></h2><div class="speech"><div lang="ru"><h4>Русский</h4><p>Всего было семьдесят девять проверок. Все они прошли успешно. Например, когда база отклонила вторую запись на то же время, тест прошёл. Именно такого результата мы ожидали.</p></div><div lang="zh-CN"><h4>中文</h4><p>总共有 79 项检查，全部通过。例如，数据库拒绝了同一时段的第二条预约，这项测试就通过了，因为这正是预期结果。</p></div></div><p><strong>展示时</strong>，讲到 <strong>79 项全部通过</strong>，指 <code>test_results.json</code> 里的 <code>passed: 79</code> 和 <code>all_passed: true</code>。讲到 <strong>使用了索引</strong>，指 <code>explain_plans.json</code> 里的 <code>idx_appointment_client_time</code>。</p><p><a href="verification/test_results.json">测试结果</a> · <a href="verification/explain_plans.json">客户历史执行计划</a></p></section></div>
+</main>
+</div>
+</body>
+</html>

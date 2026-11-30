@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net">
+  <diagram id="parcel-locker-domain" name="Диаграмма классов">
+    <mxGraphModel dx="900" dy="700" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="locker" value="Постамат" style="swimlane;startSize=37;horizontal=1;rounded=0;html=1;whiteSpace=wrap;strokeWidth=1.5;strokeColor=#33495E;fillColor=#EAF2F8;swimlaneFillColor=#FFFFFF;fontFamily=Arial;fontColor=#1E3142;fontSize=19;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="24" y="24" width="238" height="102" as="geometry" />
+        </mxCell>
+        <mxCell id="locker-attributes" value="идентификатор: String&lt;br&gt;адрес: String" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=9;fontFamily=Arial;fontSize=17;fontColor=#1E3142;" vertex="1" parent="locker">
+          <mxGeometry x="3" y="38" width="230" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="cell" value="Ячейка" style="swimlane;startSize=37;horizontal=1;rounded=0;html=1;whiteSpace=wrap;strokeWidth=1.5;strokeColor=#33495E;fillColor=#EAF2F8;swimlaneFillColor=#FFFFFF;fontFamily=Arial;fontColor=#1E3142;fontSize=19;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="416" y="24" width="344" height="167" as="geometry" />
+        </mxCell>
+        <mxCell id="cell-attributes" value="номер: Integer&lt;br&gt;размер: String&lt;br&gt;занятость ∈ {Свободна, Занята}&lt;br&gt;доступность ∈ {Доступна,&lt;br&gt;&amp;nbsp;&amp;nbsp;Выведена из эксплуатации}" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=9;fontFamily=Arial;fontSize=17;fontColor=#1E3142;" vertex="1" parent="cell">
+          <mxGeometry x="3" y="38" width="338" height="124" as="geometry" />
+        </mxCell>
+        <mxCell id="shipment" value="Отправление" style="swimlane;startSize=37;horizontal=1;rounded=0;html=1;whiteSpace=wrap;strokeWidth=1.5;strokeColor=#33495E;fillColor=#EAF2F8;swimlaneFillColor=#FFFFFF;fontFamily=Arial;fontColor=#1E3142;fontSize=19;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="416" y="279" width="344" height="180" as="geometry" />
+        </mxCell>
+        <mxCell id="shipment-attributes" value="номерНакладной: String&lt;br&gt;размер: String&lt;br&gt;хранитьДо: DateTime [0..1]&lt;br&gt;статус ∈ {К загрузке,&lt;br&gt;&amp;nbsp;&amp;nbsp;Готово к выдаче, Выдано,&lt;br&gt;&amp;nbsp;&amp;nbsp;Срок истёк, Изъято}" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=9;fontFamily=Arial;fontSize=17;fontColor=#1E3142;" vertex="1" parent="shipment">
+          <mxGeometry x="3" y="38" width="338" height="138" as="geometry" />
+        </mxCell>
+        <mxCell id="receiver" value="Получатель" style="swimlane;startSize=37;horizontal=1;rounded=0;html=1;whiteSpace=wrap;strokeWidth=1.5;strokeColor=#33495E;fillColor=#EAF2F8;swimlaneFillColor=#FFFFFF;fontFamily=Arial;fontColor=#1E3142;fontSize=19;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="24" y="279" width="238" height="82" as="geometry" />
+        </mxCell>
+        <mxCell id="receiver-attributes" value="телефон: String" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=9;fontFamily=Arial;fontSize=17;fontColor=#1E3142;" vertex="1" parent="receiver">
+          <mxGeometry x="3" y="38" width="230" height="39" as="geometry" />
+        </mxCell>
+        <mxCell id="code" value="Код выдачи" style="swimlane;startSize=37;horizontal=1;rounded=0;html=1;whiteSpace=wrap;strokeWidth=1.5;strokeColor=#33495E;fillColor=#EAF2F8;swimlaneFillColor=#FFFFFF;fontFamily=Arial;fontColor=#1E3142;fontSize=19;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="416" y="547" width="344" height="127" as="geometry" />
+        </mxCell>
+        <mxCell id="code-attributes" value="значение: String&lt;br&gt;действуетДо: DateTime&lt;br&gt;использован: Boolean" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=9;fontFamily=Arial;fontSize=17;fontColor=#1E3142;" vertex="1" parent="code">
+          <mxGeometry x="3" y="38" width="338" height="84" as="geometry" />
+        </mxCell>
+        <mxCell id="incident" value="Обращение" style="swimlane;startSize=37;horizontal=1;rounded=0;html=1;whiteSpace=wrap;strokeWidth=1.5;strokeColor=#33495E;fillColor=#EAF2F8;swimlaneFillColor=#FFFFFF;fontFamily=Arial;fontColor=#1E3142;fontSize=19;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="24" y="378" width="238" height="127" as="geometry" />
+        </mxCell>
+        <mxCell id="incident-attributes" value="номер: String&lt;br&gt;категория: String&lt;br&gt;статус ∈ {Открыто, Закрыто}" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;spacingLeft=9;fontFamily=Arial;fontSize=17;fontColor=#1E3142;" vertex="1" parent="incident">
+          <mxGeometry x="3" y="38" width="230" height="84" as="geometry" />
+        </mxCell>
+        <mxCell id="locker-cell" value="" style="edgeStyle=orthogonalEdgeStyle;orthogonalLoop=1;rounded=0;html=1;strokeWidth=1.5;strokeColor=#33495E;startArrow=diamond;startFill=1;startSize=13;endArrow=none;exitX=1;exitY=0.5;exitPerimeter=0;entryX=0;entryY=0.3053892;entryPerimeter=0;" edge="1" parent="1" source="locker" target="cell">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="locker-cell-locker-multiplicity" value="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Arial;fontSize=17;fontColor=#1E3142;" vertex="1" connectable="0" parent="locker-cell">
+          <mxGeometry x="-0.60" relative="1" as="geometry">
+            <mxPoint y="-14" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="locker-cell-cell-multiplicity" value="1..*" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Arial;fontSize=17;fontColor=#1E3142;" vertex="1" connectable="0" parent="locker-cell">
+          <mxGeometry x="0.67" relative="1" as="geometry">
+            <mxPoint y="-14" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="cell-shipment" value="" style="edgeStyle=orthogonalEdgeStyle;orthogonalLoop=1;rounded=0;html=1;strokeWidth=1.5;strokeColor=#33495E;startArrow=none;endArrow=none;exitX=0.5;exitY=1;exitPerimeter=0;entryX=0.5;entryY=0;entryPerimeter=0;" edge="1" parent="1" source="cell" target="shipment">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="cell-shipment-label" value="текущее размещение" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Arial;fontSize=17;fontColor=#1E3142;" vertex="1" connectable="0" parent="cell-shipment">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="-103" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="cell-shipment-cell-multiplicity" value="0..1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Arial;fontSize=17;fontColor=#1E3142;" vertex="1" connectable="0" parent="cell-shipment">
+          <mxGeometry x="-0.60" relative="1" as="geometry">
+            <mxPoint x="28" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="cell-shipment-shipment-multiplicity" value="0..1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Arial;fontSize=17;fontColor=#1E3142;" vertex="1" connectable="0" parent="cell-shipment">
+          <mxGeometry x="0.60" relative="1" as="geometry">
+            <mxPoint x="28" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="receiver-shipment" value="" style="edgeStyle=orthogonalEdgeStyle;orthogonalLoop=1;rounded=0;html=1;strokeWidth=1.5;strokeColor=#33495E;startArrow=none;endArrow=none;exitX=1;exitY=0.5;exitPerimeter=0;entryX=0;entryY=0.2277778;entryPerimeter=0;" edge="1" parent="1" source="receiver" target="shipment">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="incident-shipment" value="" style="edgeStyle=orthogonalEdgeStyle;orthogonalLoop=1;rounded=0;html=1;strokeWidth=1.5;strokeColor=#33495E;startArrow=none;endArrow=none;exitX=1;exitY=0.5;exitPerimeter=0;entryX=0;entryY=0.9027778;entryPerimeter=0;" edge="1" parent="1" source="incident" target="shipment">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="incident-shipment-incident-multiplicity" value="0..*" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Arial;fontSize=17;fontColor=#1E3142;" vertex="1" connectable="0" parent="incident-shipment">
+          <mxGeometry x="-0.67" relative="1" as="geometry">
+            <mxPoint y="-14" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="incident-shipment-shipment-multiplicity" value="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Arial;fontSize=17;fontColor=#1E3142;" vertex="1" connectable="0" parent="incident-shipment">
+          <mxGeometry x="0.67" relative="1" as="geometry">
+            <mxPoint y="-14" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="receiver-shipment-label" value="адресовано" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Arial;fontSize=17;fontColor=#1E3142;" vertex="1" connectable="0" parent="receiver-shipment">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="14" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="receiver-shipment-receiver-multiplicity" value="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Arial;fontSize=17;fontColor=#1E3142;" vertex="1" connectable="0" parent="receiver-shipment">
+          <mxGeometry x="-0.70" relative="1" as="geometry">
+            <mxPoint y="-14" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="receiver-shipment-shipment-multiplicity" value="0..*" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Arial;fontSize=17;fontColor=#1E3142;" vertex="1" connectable="0" parent="receiver-shipment">
+          <mxGeometry x="0.67" relative="1" as="geometry">
+            <mxPoint y="-14" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="shipment-code" value="" style="edgeStyle=orthogonalEdgeStyle;orthogonalLoop=1;rounded=0;html=1;strokeWidth=1.5;strokeColor=#33495E;startArrow=none;endArrow=none;exitX=0.5;exitY=1;exitPerimeter=0;entryX=0.5;entryY=0;entryPerimeter=0;" edge="1" parent="1" source="shipment" target="code">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="shipment-code-label" value="текущий код" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Arial;fontSize=17;fontColor=#1E3142;" vertex="1" connectable="0" parent="shipment-code">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="-64" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="shipment-code-shipment-multiplicity" value="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Arial;fontSize=17;fontColor=#1E3142;" vertex="1" connectable="0" parent="shipment-code">
+          <mxGeometry x="-0.60" relative="1" as="geometry">
+            <mxPoint x="28" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="shipment-code-code-multiplicity" value="0..1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=Arial;fontSize=17;fontColor=#1E3142;" vertex="1" connectable="0" parent="shipment-code">
+          <mxGeometry x="0.60" relative="1" as="geometry">
+            <mxPoint x="28" as="offset" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

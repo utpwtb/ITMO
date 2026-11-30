@@ -1,5 +1,5 @@
 {
-  "utc_finished": "2026-10-20T19:24:42.626460+00:00",
+  "utc_finished": "2026-11-27T14:43:26.411351+00:00",
   "server_version": "psql (PostgreSQL) 17.4",
   "passed": 79,
   "total": 79,
@@ -363,22 +363,22 @@
     {
       "name": "concurrent duplicate booking",
       "passed": true,
-      "detail": "A=0, B=['23P01'], waited=1.812s; tion_snapshot)\n VALUES(p_client,p_master,p_service,p_start,s.name,s.price,s.duration_minutes) RETURNING appointment_id\"\nPL/pgSQL function book_appointment(bigint,bigint,bigint,timestamp without time zone,numeric,integer) line 7 at SQL statement\nSCHEMA NAME:  beauty\nTABLE NAME:  appointment\nCONSTRAINT NAME:  ex_appointment_overlap\nLOCATION:  check_exclusion_or_unique_constraint, execIndexing.c:888\n"
+      "detail": "A=0, B=['23P01'], waited=1.984s; snapshot,price_snapshot,duration_snapshot)\n VALUES(p_client,p_master,p_service,p_start,s.name,s.price,s.duration_minutes) RETURNING appointment_id\"\nPL/pgSQL function book_appointment(bigint,bigint,bigint,timestamp without time zone,numeric,integer) line 7 at SQL statement\n������:  beauty\n����: appointment\nԼ����: ex_appointment_overlap\nλ��:  check_exclusion_or_unique_constraint, execIndexing.c:888\n"
     },
     {
       "name": "booking versus schedule shortening",
       "passed": true,
-      "detail": "A=0, B=['23514'], waited=2.000s; ERROR:  23514: Change would invalidate a future appointment\nCONTEXT:  PL/pgSQL function trg_future_guard() line 15 at RAISE\nLOCATION:  exec_stmt_raise, pl_exec.c:3925\n"
+      "detail": "A=0, B=['23514'], waited=2.000s; ERROR:  23514: Change would invalidate a future appointment\n����:  PL/pgSQL function trg_future_guard() line 15 at RAISE\nλ��:  exec_stmt_raise, pl_exec.c:3925\n"
     },
     {
       "name": "concurrent duplicate review",
       "passed": true,
-      "detail": "A=0, B=['23505'], waited=1.984s; ady exists.\nCONTEXT:  SQL statement \"INSERT INTO beauty.review(appointment_id,target_type,rating,text) VALUES(p_appointment,p_target,p_rating,p_text) RETURNING review_id\"\nPL/pgSQL function add_review(bigint,bigint,text,smallint,text) line 4 at SQL statement\nSCHEMA NAME:  beauty\nTABLE NAME:  review\nCONSTRAINT NAME:  review_appointment_id_target_type_key\nLOCATION:  _bt_check_unique, nbtinsert.c:673\n"
+      "detail": "A=0, B=['23505'], waited=1.890s; rget_type)=(40001, MASTER) already exists.\n����:  SQL statement \"INSERT INTO beauty.review(appointment_id,target_type,rating,text) VALUES(p_appointment,p_target,p_rating,p_text) RETURNING review_id\"\nPL/pgSQL function add_review(bigint,bigint,text,smallint,text) line 4 at SQL statement\n������:  beauty\n����: review\nԼ����: review_appointment_id_target_type_key\nλ��:  _bt_check_unique, nbtinsert.c:673\n"
     },
     {
       "name": "concurrent invitation consumption",
       "passed": true,
-      "detail": "A=0, B=['22023'], waited=2.140s; ERROR:  22023: Invitation is invalid or expired\nCONTEXT:  PL/pgSQL function accept_invitation(text,text) line 5 at RAISE\nLOCATION:  exec_stmt_raise, pl_exec.c:3925\n"
+      "detail": "A=0, B=['22023'], waited=2.203s; ERROR:  22023: Invitation is invalid or expired\n����:  PL/pgSQL function accept_invitation(text,text) line 5 at RAISE\nλ��:  exec_stmt_raise, pl_exec.c:3925\n"
     },
     {
       "name": "EXPLAIN ANALYZE captured for five use-case queries",

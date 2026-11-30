@@ -1,0 +1,1105 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Лабораторная работа № 2 · 实验二答辩稿</title>
+<style>
+  :root {
+    color-scheme: light;
+    --ink: #20242a;
+    --muted: #505c6b;
+    --line: #dce0e5;
+    --sidebar: #f6f8fa;
+    --link: #155397;
+    --focus: #276bb7;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    color: var(--ink);
+    background: #fff;
+    font: 16px/1.6 "Segoe UI", "Microsoft YaHei", system-ui, sans-serif;
+  }
+  .layout {
+    display: grid;
+    grid-template-columns: minmax(218px, 248px) minmax(0, 1fr);
+    min-height: 100vh;
+  }
+  nav {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+    padding: 26px 18px;
+    background: var(--sidebar);
+    border-right: 1px solid var(--line);
+  }
+  nav h2 {
+    margin: 0 0 12px;
+    font-size: 1rem;
+  }
+  nav ol {
+    margin: 0;
+    padding-left: 24px;
+    color: var(--muted);
+  }
+  nav li { padding-left: 3px; }
+  nav a {
+    display: block;
+    padding: 5px 6px;
+    border-radius: 4px;
+    line-height: 1.4;
+    text-decoration: none;
+  }
+  nav a:hover { background: #e8eff8; }
+  nav .zh {
+    display: block;
+    margin-left: 0;
+  }
+  main {
+    width: 100%;
+    max-width: 930px;
+    margin-inline: auto;
+    padding: 27px clamp(22px, 5vw, 64px) 60px;
+    overflow-wrap: anywhere;
+  }
+  a { color: var(--link); }
+  :focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 3px;
+  }
+  h1, h2, h3, h4 { line-height: 1.3; }
+  h1 {
+    margin: 0;
+    font-size: clamp(1.65rem, 3.5vw, 2.15rem);
+  }
+  .page-subtitle {
+    margin: 5px 0 0;
+    color: var(--muted);
+  }
+  .topic {
+    margin-top: 36px;
+    padding-top: 19px;
+    border-top: 1px solid var(--line);
+    scroll-margin-top: 20px;
+  }
+  .topic h2 {
+    margin: 0 0 19px;
+    font-size: 1.45rem;
+  }
+  .topic h2 .zh {
+    display: block;
+    margin: 4px 0 0;
+  }
+  .topic:target h2 { color: var(--link); }
+  h3 { margin: 0 0 10px; font-size: 1.04rem; }
+  h4 { margin: 17px 0 7px; font-size: 1rem; }
+  .zh {
+    margin-left: .55em;
+    color: var(--muted);
+    font-size: .84em;
+    font-weight: 500;
+  }
+  p { margin: 0; }
+  .translation {
+    margin-top: 3px;
+    color: var(--muted);
+    font-size: .9rem;
+  }
+  .points {
+    margin: 8px 0 0;
+    padding-left: 23px;
+  }
+  .points li + li { margin-top: 10px; }
+  .points li::marker { color: #566b85; }
+  code {
+    color: #273645;
+    background: #eef1f5;
+    border-radius: 4px;
+    padding: .1em .25em;
+    font-family: Consolas, "Courier New", monospace;
+    font-size: .88em;
+  }
+  .follow-heading { margin-top: 22px; }
+  details {
+    border-top: 1px solid var(--line);
+    padding: 7px 0;
+  }
+  summary { cursor: pointer; font-weight: 600; }
+  summary::marker { color: var(--link); }
+  summary .zh {
+    display: block;
+    margin-left: 17px;
+  }
+  .follow-answer {
+    margin: 8px 0 4px 17px;
+    padding-left: 12px;
+    border-left: 2px solid var(--line);
+  }
+  .follow-answer .points { margin-top: 0; }
+  h4[id] { scroll-margin-top: 20px; }
+  .table-scroll {
+    margin: 8px 0 12px;
+    overflow-x: auto;
+  }
+  .table-scroll table {
+    width: 100%;
+    min-width: 34rem;
+    border-collapse: collapse;
+    font-size: .94rem;
+    text-align: left;
+  }
+  .table-scroll th, .table-scroll td {
+    padding: 8px 10px;
+    border: 1px solid var(--line);
+    vertical-align: top;
+  }
+  .table-scroll thead { background: var(--sidebar); }
+  .table-scroll .zh {
+    display: block;
+    margin-left: 0;
+  }
+  .sources { margin-top: 32px; }
+  .sources ul { margin: 8px 0 0; padding-left: 23px; }
+  @media (max-width: 690px) {
+    .layout { display: block; }
+    nav {
+      position: static;
+      height: auto;
+      overflow: visible;
+      padding: 17px 20px;
+      border-right: 0;
+      border-bottom: 1px solid var(--line);
+    }
+    nav .zh { display: inline; margin-left: .55em; }
+    main { padding-top: 20px; }
+    .topic { margin-top: 25px; }
+  }
+  @media print {
+    .layout { display: block; }
+    nav { display: none; }
+    main { max-width: none; padding: 0; }
+    h2, h3, h4, summary { break-after: avoid; }
+  }
+</style>
+</head>
+<body>
+<div class="layout">
+<nav aria-labelledby="contents">
+<h2 id="contents">Содержание <span class="zh" lang="zh-CN">目录</span></h2>
+<ol>
+<li><a href="#q1">
+<span lang="ru">Бизнес-логика</span>
+<span class="zh" lang="zh-CN">业务逻辑</span>
+</a></li>
+<li><a href="#q2">
+<span lang="ru">EJB и Spring-бины</span>
+<span class="zh" lang="zh-CN">EJB 与 Spring Bean</span>
+</a></li>
+<li><a href="#q3">
+<span lang="ru">Жизненный цикл EJB</span>
+<span class="zh" lang="zh-CN">EJB 生命周期</span>
+</a></li>
+<li><a href="#q4">
+<span lang="ru">Транзакции и ACID</span>
+<span class="zh" lang="zh-CN">事务与 ACID</span>
+</a></li>
+<li><a href="#q5">
+<span lang="ru">Уровни изоляции</span>
+<span class="zh" lang="zh-CN">并发与隔离</span>
+</a></li>
+<li><a href="#q6">
+<span lang="ru">Бизнес-транзакции</span>
+<span class="zh" lang="zh-CN">业务层事务</span>
+</a></li>
+<li><a href="#q7">
+<span lang="ru">JTA</span>
+<span class="zh" lang="zh-CN">JTA 事务接口</span>
+</a></li>
+<li><a href="#q8">
+<span lang="ru">Jakarta EE</span>
+<span class="zh" lang="zh-CN">Jakarta EE 事务</span>
+</a></li>
+<li><a href="#q9">
+<span lang="ru">Spring @Transactional</span>
+<span class="zh" lang="zh-CN">Spring 事务</span>
+</a></li>
+</ol>
+</nav>
+<main>
+<header>
+<h1>Лабораторная работа № 2. Ответы к защите</h1>
+<p class="page-subtitle" lang="zh-CN">实验二答辩稿 · 中俄对照</p>
+</header>
+
+<section class="topic" id="q1" aria-labelledby="title1">
+<h2 id="title1"><span lang="ru">1. Понятие бизнес-логики и её место в многоуровневой архитектуре</span>
+<span class="zh" lang="zh-CN">业务逻辑的概念及其在多层架构中的位置</span></h2>
+<h3><span lang="ru">Основной ответ</span>
+<span class="zh" lang="zh-CN">主回答</span></h3>
+<div class="lead">
+<p lang="ru"><strong>Бизнес-логика</strong> — это правила, по которым система выполняет операции предметной области. Она определяет, какие действия разрешены, при каких условиях их можно выполнить и в каком порядке.</p>
+<p class="translation" lang="zh-CN"><strong>业务逻辑</strong>是系统执行领域操作所遵循的规则。它决定允许执行哪些操作、执行条件是什么，以及各步骤按什么顺序进行。</p>
+</div>
+<h4><span lang="ru">Три уровня приложения</span>
+<span class="zh" lang="zh-CN">应用的三个层次</span></h4>
+<ul class="points">
+<li>
+<p lang="ru"><strong>Уровень представления</strong> принимает запрос, преобразует входные данные в форму, нужную приложению, и выводит результат.</p>
+<p class="translation" lang="zh-CN"><strong>表现层</strong>接收请求，将输入转换为应用所需的形式，并返回结果。</p>
+</li>
+<li>
+<p lang="ru"><strong>Уровень бизнес-логики</strong> находится между уровнем представления и уровнем доступа к данным. Он проверяет бизнес-правила, координирует шаги операции и определяет границу транзакции.</p>
+<p class="translation" lang="zh-CN"><strong>业务逻辑层</strong>位于表现层和数据访问层之间。它检查业务规则，协调操作步骤，并确定事务边界。</p>
+</li>
+<li>
+<p lang="ru"><strong>Уровень доступа к данным</strong> читает и сохраняет данные. Он скрывает от бизнес-слоя детали работы с хранилищем.</p>
+<p class="translation" lang="zh-CN"><strong>数据访问层</strong>读取和保存数据，并向业务层隐藏存储实现细节。</p>
+</li>
+<li>
+<p lang="ru"><strong>Зачем нужен отдельный бизнес-уровень.</strong> Разные клиентские интерфейсы могут вызывать одни и те же сервисы. Бизнес-правила определяются в одном месте и одинаково действуют для всех входов.</p>
+<p class="translation" lang="zh-CN"><strong>单独设置业务层的作用。</strong> 不同客户端接口可以调用同一套服务。业务规则集中定义，对所有入口一致生效。</p>
+</li>
+</ul>
+<h3 class="follow-heading"><span lang="ru">Дополнительные вопросы</span>
+<span class="zh" lang="zh-CN">老师追问</span></h3>
+<details>
+<summary><span lang="ru">Где проверять входные данные?</span>
+<span class="zh" lang="zh-CN">输入数据应该在哪一层校验？</span></summary>
+<div class="follow-answer">
+<p lang="ru"><strong>На входе</strong> проверяют формат и структуру запроса. <strong>В бизнес-слое</strong> проверяют, разрешена ли операция с учётом текущих данных и правил предметной области. <strong>В БД</strong> проверяют ограничения, заданные для хранимых данных.</p>
+<p class="translation" lang="zh-CN"><strong>入口</strong>检查请求的格式和结构。<strong>业务层</strong>结合当前数据和领域规则，判断操作是否允许。<strong>数据库</strong>检查已定义的存储约束。</p>
+</div>
+</details>
+<details>
+<summary><span lang="ru">Что делают сущность, сервис и репозиторий?</span>
+<span class="zh" lang="zh-CN">实体、服务和 Repository 分别做什么？</span></summary>
+<div class="follow-answer">
+<p lang="ru"><strong>Сущность</strong> хранит состояние объекта и выполняет правила, которые относятся к этому объекту. <strong>Сервис</strong> координирует работу нескольких объектов и задаёт границу операции. <strong>Репозиторий</strong> читает и сохраняет объекты.</p>
+<p class="translation" lang="zh-CN"><strong>实体</strong>保存对象状态并执行该对象自身的规则。<strong>服务</strong>协调多个对象并设定操作边界。<strong>Repository</strong>负责查询和保存对象。</p>
+</div>
+</details>
+<details>
+<summary><span lang="ru">Для каждого слоя нужен свой сервер?</span>
+<span class="zh" lang="zh-CN">每层都需要一台服务器吗？</span></summary>
+<div class="follow-answer">
+<p lang="ru">Все слои могут работать <strong>в одном приложении</strong>. Слои описывают обязанности. Развёртывание показывает, где работает код.</p>
+<p class="translation" lang="zh-CN">所有层都可以在<strong>同一个应用中</strong>运行。分层说明职责，部署说明代码运行在哪里。</p>
+</div>
+</details>
+<details>
+<summary><span lang="ru">Где проверять право пользователя на операцию?</span>
+<span class="zh" lang="zh-CN">在哪里检查用户是否有权执行操作？</span></summary>
+<div class="follow-answer">
+<p lang="ru"><strong>Аутентификация</strong> определяет, кто отправил запрос. <strong>Авторизация</strong> проверяет, разрешена ли операция этому пользователю. Проверку, которая зависит от состояния объекта или правил предметной области, выполняет бизнес-слой.</p>
+<p class="translation" lang="zh-CN"><strong>身份认证</strong>确认发送请求的用户是谁。<strong>授权</strong>检查该用户能否执行操作。依赖对象状态或领域规则的权限检查由业务层执行。</p>
+</div>
+</details>
+</section>
+
+<section class="topic" id="q2" aria-labelledby="title2">
+<h2 id="title2"><span lang="ru">2. Виды бинов в Jakarta EJB и Spring</span>
+<span class="zh" lang="zh-CN">Jakarta EJB 的类型与 Spring Bean 的角色</span></h2>
+<h3><span lang="ru">Основной ответ</span>
+<span class="zh" lang="zh-CN">主回答</span></h3>
+<div class="lead">
+<p lang="ru"><strong>EJB</strong> — это стандарт Jakarta EE для серверных компонентов. Компонентом управляет <strong>EJB-контейнер</strong>. Контейнер создаёт экземпляры, внедряет зависимости и применяет правила транзакций, безопасности и конкурентного доступа.</p>
+<p class="translation" lang="zh-CN"><strong>EJB</strong> 是 Jakarta EE 的服务器端组件标准，由 <strong>EJB 容器</strong>管理。容器负责创建实例、注入依赖，并应用事务、安全与并发访问规则。</p>
+</div>
+<h4><span lang="ru">Сеансовые бины. Клиент вызывает бизнес-метод</span>
+<span class="zh" lang="zh-CN">会话 Bean。客户端调用业务方法</span></h4>
+<ul class="points">
+<li>
+<p lang="ru"><strong><code>@Stateless</code>.</strong> Бин не хранит <strong>состояние конкретного клиента между вызовами</strong>. Контейнер может повторно использовать экземпляры. У бина могут быть поля для настроек и зависимостей. Такой бин подходит для операций, которые можно выполнить с данными текущего вызова.</p>
+<p class="translation" lang="zh-CN"><strong><code>@Stateless</code>（无状态）。</strong> Bean 不在调用之间保存<strong>特定客户端的状态</strong>。容器可以复用实例，实例可以有配置和依赖字段。适合只需要本次调用数据即可完成的操作。</p>
+</li>
+<li>
+<p lang="ru"><strong><code>@Stateful</code>.</strong> Бин хранит <strong>состояние одной сессии между вызовами</strong>. Он подходит для операций, которые клиент выполняет в несколько шагов. Для постоянного хранения данных нужна отдельная запись в хранилище.</p>
+<p class="translation" lang="zh-CN"><strong><code>@Stateful</code>（有状态）。</strong> Bean 在调用之间保留<strong>同一个会话的状态</strong>，适合由客户端分多步完成的操作。长期保存数据需要单独写入持久化存储。</p>
+</li>
+<li>
+<p lang="ru"><strong><code>@Singleton</code>.</strong> Приложение имеет <strong>один общий экземпляр этого бина в каждой JVM</strong>. Он подходит для состояния или сервиса, общего для нескольких клиентов. Если состояние меняется, доступ к нему должен контролировать контейнер или сам бин.</p>
+<p class="translation" lang="zh-CN"><strong><code>@Singleton</code>（单例）。</strong> 一个应用在每个 JVM 中有<strong>该 Bean 的一个共享实例</strong>。适合向多个客户端提供共享状态或服务。状态可变时，由容器或 Bean 自身控制并发访问。</p>
+</li>
+</ul>
+<h4><span lang="ru">Message-Driven Bean. Контейнер получает сообщение</span>
+<span class="zh" lang="zh-CN">消息驱动 Bean。容器接收消息</span></h4>
+<ul class="points">
+<li>
+<p lang="ru"><strong><code>@MessageDriven</code> (MDB).</strong> Бин асинхронно обрабатывает входящие сообщения. Контейнер сам вызывает метод обработки при получении сообщения. Отправитель взаимодействует с системой сообщений.</p>
+<p class="translation" lang="zh-CN"><strong><code>@MessageDriven</code>（MDB）。</strong> Bean 异步处理传入的消息。消息到达时，容器调用处理方法。发送方与消息系统交互。</p>
+</li>
+</ul>
+<h4><span lang="ru">Entity Bean в старых версиях EJB</span>
+<span class="zh" lang="zh-CN">旧版 EJB 的 Entity Bean</span></h4>
+<ul class="points">
+<li>
+<p lang="ru"><strong>Entity Bean</strong> представлял данные, которые хранятся в БД. В EJB 4.0 поддержка этого старого типа <strong>необязательна</strong>. Сейчас для отображения объектов на таблицы обычно используют <strong><code>@Entity</code> в JPA</strong>.</p>
+<p class="translation" lang="zh-CN"><strong>Entity Bean</strong> 用来表示数据库中的持久化数据。EJB 4.0 将这类旧组件列为<strong>可选支持</strong>。现在通常使用 <strong>JPA 的 <code>@Entity</code></strong> 把对象映射到表。</p>
+</li>
+</ul>
+<h4><span lang="ru">Spring-бины и их роли</span>
+<span class="zh" lang="zh-CN">Spring Bean 及其角色</span></h4>
+<p lang="ru"><strong>Spring-бином управляет контейнер Spring.</strong> Аннотации компонентов Spring указывают их роль. У EJB аннотации <code>@Stateless</code> и <code>@Stateful</code> задают тип компонента и его правила работы в контейнере EJB.</p>
+<p class="translation" lang="zh-CN"><strong>Spring Bean 由 Spring 容器管理。</strong>Spring 的组件注解说明组件的角色。EJB 的 <code>@Stateless</code>、<code>@Stateful</code> 等注解决定组件类型及其在 EJB 容器中的运行规则。</p>
+<ul class="points">
+<li>
+<p lang="ru"><strong><code>@Component</code>.</strong> Общая аннотация для компонента Spring. При сканировании Spring может найти класс и зарегистрировать его как бин.</p>
+<p class="translation" lang="zh-CN"><strong><code>@Component</code>。</strong> Spring 的通用组件注解。Spring 可以通过组件扫描发现该类并将其注册为 Bean。</p>
+</li>
+<li>
+<p lang="ru"><strong><code>@Service</code>.</strong> Бин бизнес-слоя. Он выполняет бизнес-правила и координирует шаги операции. Для декларативных транзакций отдельно задают правила через <code>@Transactional</code> или конфигурацию.</p>
+<p class="translation" lang="zh-CN"><strong><code>@Service</code>。</strong> 标识业务层组件。它执行业务规则并协调操作步骤。声明式事务规则由 <code>@Transactional</code> 或配置单独指定。</p>
+</li>
+<li>
+<p lang="ru"><strong><code>@Repository</code>.</strong> Бин слоя доступа к данным. При включённом преобразовании исключений Spring переводит ошибки хранилища в общие исключения доступа к данным.</p>
+<p class="translation" lang="zh-CN"><strong><code>@Repository</code>。</strong> 标识数据访问层组件。启用异常转换时，Spring 将存储层异常转换为统一的数据访问异常。</p>
+</li>
+<li>
+<p lang="ru"><strong><code>@Controller</code> и <code>@RestController</code>.</strong> Оба обрабатывают веб-запросы. <code>@Controller</code> может вернуть представление. У <code>@RestController</code> результат метода по умолчанию записывается в тело ответа.</p>
+<p class="translation" lang="zh-CN"><strong><code>@Controller</code> 和 <code>@RestController</code>。</strong> 两者都处理 Web 请求。<code>@Controller</code> 可以返回视图。<code>@RestController</code> 的方法结果默认写入响应体。</p>
+</li>
+<li>
+<p lang="ru"><strong><code>@Configuration</code> и <code>@Bean</code>.</strong> Класс с <code>@Configuration</code> описывает настройки. Объект, который возвращает метод с <code>@Bean</code>, становится управляемым бином Spring.</p>
+<p class="translation" lang="zh-CN"><strong><code>@Configuration</code> 和 <code>@Bean</code>。</strong> <code>@Configuration</code> 标识配置类。<code>@Bean</code> 方法返回的对象由 Spring 容器注册并管理。</p>
+</li>
+</ul>
+<h3 class="follow-heading"><span lang="ru">Дополнительные вопросы</span>
+<span class="zh" lang="zh-CN">老师追问</span></h3>
+<details>
+<summary><span lang="ru">Что можно хранить в полях Stateless?</span>
+<span class="zh" lang="zh-CN">Stateless 的字段里可以存什么？</span></summary>
+<div class="follow-answer">
+<p lang="ru">Можно хранить <strong>настройки и зависимости</strong>. Данные клиента лучше передавать как параметры. Следующий вызов может попасть в другой экземпляр.</p>
+<p class="translation" lang="zh-CN">可以存<strong>配置和依赖</strong>。客户端数据可以通过参数传入。下一次调用可能用到另一个实例。</p>
+</div>
+</details>
+<details>
+<summary><span lang="ru">Чем MDB отличается от @Asynchronous?</span>
+<span class="zh" lang="zh-CN">MDB 和 @Asynchronous 有什么区别？</span></summary>
+<div class="follow-answer">
+<p lang="ru">С <strong><code>@Asynchronous</code></strong> клиент вызывает метод сеансового бина, а контейнер запускает его асинхронно. С <strong>MDB</strong> отправитель передаёт сообщение системе сообщений, а контейнер вызывает обработчик при доставке. Если система доставит сообщение повторно, обработчик может получить его ещё раз.</p>
+<p class="translation" lang="zh-CN">使用 <strong><code>@Asynchronous</code></strong> 时，客户端调用会话 Bean 的方法，容器异步执行。使用 <strong>MDB</strong> 时，发送方把消息交给消息系统，消息送达后容器调用处理方法。如果系统重新投递，处理方法可能收到同一条消息。</p>
+</div>
+</details>
+<details>
+<summary><span lang="ru">Чем JPA @Entity отличается от старого Entity Bean?</span>
+<span class="zh" lang="zh-CN">JPA 的 @Entity 和旧版 Entity Bean 有什么区别？</span></summary>
+<div class="follow-answer">
+<p lang="ru"><strong>JPA <code>@Entity</code></strong> описывает, как объект хранится в БД. С ним работает <code>EntityManager</code>. <strong>Entity Bean</strong> был отдельным серверным компонентом старого EJB, и его жизненным циклом управлял EJB-контейнер.</p>
+<p class="translation" lang="zh-CN"><strong>JPA 的 <code>@Entity</code></strong> 描述对象如何存入数据库，由 <code>EntityManager</code> 管理。旧版 <strong>Entity Bean</strong> 是独立的 EJB 服务器端组件，由 EJB 容器管理生命周期。</p>
+</div>
+</details>
+<details>
+<summary><span lang="ru">Что будет, если создать EJB через new?</span>
+<span class="zh" lang="zh-CN">自己用 new 创建 EJB 会怎样？</span></summary>
+<div class="follow-answer">
+<p lang="ru">Будет <strong>обычный объект Java</strong>. Для получения ссылки на компонент под управлением контейнера используют <strong><code>@EJB</code></strong> или поиск через JNDI. При вызове через такую ссылку контейнер применяет транзакции и правила доступа.</p>
+<p class="translation" lang="zh-CN">得到的是<strong>普通 Java 对象</strong>。通过 <strong><code>@EJB</code></strong> 注入或通过 JNDI 查找，可以获得容器管理的组件引用。通过该引用调用时，容器应用事务和访问控制规则。</p>
+</div>
+</details>
+<details>
+<summary><span lang="ru">Зачем нужны локальный и удалённый интерфейсы EJB?</span>
+<span class="zh" lang="zh-CN">EJB 为什么有本地接口和远程接口？</span></summary>
+<div class="follow-answer">
+<p lang="ru"><strong>Локальный интерфейс</strong> подходит для вызова компонентов в одном приложении. <strong>Удалённый интерфейс</strong> позволяет клиенту обратиться к бину из другого процесса. Для удалённого вызова важны сеть и передача параметров по значению.</p>
+<p class="translation" lang="zh-CN"><strong>本地接口</strong>适合一个应用内部的调用。<strong>远程接口</strong>允许其他进程中的客户端调用 Bean，需要考虑网络和参数按值传递。</p>
+</div>
+</details>
+<details>
+<summary><span lang="ru">Как понять, сколько экземпляров будет у Spring-бина?</span>
+<span class="zh" lang="zh-CN">怎么判断 Spring Bean 有多少个实例？</span></summary>
+<div class="follow-answer">
+<p lang="ru"><strong>Область действия (scope)</strong> определяет число экземпляров и время их жизни. По умолчанию <code>singleton</code> даёт один экземпляр на одно определение бина в контейнере Spring. <code>prototype</code> даёт новый экземпляр при каждом запросе бина у контейнера. Доступ нескольких потоков к общим данным контролируют отдельно.</p>
+<p class="translation" lang="zh-CN"><strong>作用域（scope）</strong>决定实例数量和生命周期。默认的 <code>singleton</code> 表示每个 Bean 定义在一个 Spring 容器内只有一个实例。<code>prototype</code> 表示每次向容器请求该 Bean 时创建新实例。多线程访问共享数据需要单独控制。</p>
+</div>
+</details>
+</section>
+
+<section class="topic" id="q3" aria-labelledby="title3">
+<h2 id="title3"><span lang="ru">3. EJB Session Beans. Жизненный цикл</span>
+<span class="zh" lang="zh-CN">EJB 会话 Bean 的生命周期</span></h2>
+<h3><span lang="ru">Основной ответ</span>
+<span class="zh" lang="zh-CN">主回答</span></h3>
+<div class="lead">
+<p lang="ru"><strong>Жизненным циклом управляет контейнер.</strong> Он создаёт экземпляр, внедряет зависимости и вызывает <strong><code>@PostConstruct</code></strong>. После этого экземпляр готов к вызовам. Перед штатным уничтожением контейнер вызывает <strong><code>@PreDestroy</code></strong>.</p>
+<p class="translation" lang="zh-CN"><strong>生命周期由容器管理。</strong> 容器创建实例、注入依赖并调用 <strong><code>@PostConstruct</code></strong>。此后实例可以处理调用。正常销毁前，容器调用 <strong><code>@PreDestroy</code></strong>。</p>
+</div>
+<h4><span lang="ru">Как проходит жизненный цикл у каждого типа</span>
+<span class="zh" lang="zh-CN">三类会话 Bean 的生命周期</span></h4>
+<ul class="points">
+<li>
+<p lang="ru"><strong>Stateless.</strong> Создание → готовый экземпляр в пуле → вызов → возврат в пул. Один экземпляр можно использовать много раз. Контейнер может удалить лишние экземпляры. Пассивации у Stateless нет.</p>
+<p class="translation" lang="zh-CN"><strong>Stateless。</strong> 创建 → 进入实例池 → 执行调用 → 回到池中。一个实例可以反复使用。容器可以销毁多余实例。无状态 Bean 没有钝化阶段。</p>
+</li>
+<li>
+<p lang="ru"><strong>Stateful.</strong> Для новой сессии контейнер создаёт отдельный экземпляр. Если пассивация разрешена, контейнер может временно сохранить состояние бездействующего экземпляра. <strong><code>@PrePassivate</code></strong> вызывается перед сохранением, а <strong><code>@PostActivate</code></strong> — после восстановления. При вызове метода <strong><code>@Remove</code></strong> сессия обычно завершается. Контейнер также может удалить бин по тайм-ауту.</p>
+<p class="translation" lang="zh-CN"><strong>Stateful。</strong> 容器为新会话创建独立实例。如果允许钝化，容器可以暂存空闲实例的状态。暂存前调用 <strong><code>@PrePassivate</code></strong>，恢复后调用 <strong><code>@PostActivate</code></strong>。调用 <strong><code>@Remove</code></strong> 方法通常会结束会话，容器也可以因超时移除实例。</p>
+</li>
+<li>
+<p lang="ru"><strong>Singleton.</strong> После создания один экземпляр обслуживает вызовы приложения. <strong><code>@Startup</code></strong> даёт раннюю инициализацию при запуске приложения. При штатном завершении приложения общий экземпляр уничтожается.</p>
+<p class="translation" lang="zh-CN"><strong>Singleton。</strong> 创建后，由同一个实例处理应用的调用。<strong><code>@Startup</code></strong> 让它在应用启动时初始化。应用正常结束时，容器销毁该共享实例。</p>
+</li>
+</ul>
+<h3 class="follow-heading"><span lang="ru">Дополнительные вопросы</span>
+<span class="zh" lang="zh-CN">老师追问</span></h3>
+<details>
+<summary><span lang="ru">Чем пассивация отличается от удаления?</span>
+<span class="zh" lang="zh-CN">钝化和移除有什么区别？</span></summary>
+<div class="follow-answer">
+<p lang="ru">При <strong>пассивации</strong> контейнер временно сохраняет состояние, которое он может восстановить. При следующем вызове клиент продолжает ту же сессию. При <strong>удалении</strong> сессия заканчивается и старую ссылку нельзя использовать для новых вызовов.</p>
+<p class="translation" lang="zh-CN"><strong>钝化</strong>时，容器暂存可恢复的状态。下一次调用仍继续原来的会话。<strong>移除</strong>时，会话结束，原引用不能再用于发起新的调用。</p>
+</div>
+</details>
+<details>
+<summary><span lang="ru">Как Singleton работает с двумя вызовами одновременно?</span>
+<span class="zh" lang="zh-CN">两个请求同时调用 Singleton 时会怎样？</span></summary>
+<div class="follow-answer">
+<p lang="ru">По умолчанию действует <strong><code>@Lock(WRITE)</code></strong>. Пока такой метод работает, другие вызовы ждут. С <strong><code>@Lock(READ)</code></strong> несколько вызовов чтения могут идти вместе. Блокировка действует только для этого экземпляра.</p>
+<p class="translation" lang="zh-CN">容器默认使用 <strong><code>@Lock(WRITE)</code></strong>，这类调用独占实例。使用 <strong><code>@Lock(READ)</code></strong> 时，多个读调用可以并行。这个锁只保护当前实例。</p>
+</div>
+</details>
+<details>
+<summary><span lang="ru">@PostConstruct вызывается каждый раз?</span>
+<span class="zh" lang="zh-CN">每次调用都会执行 @PostConstruct 吗？</span></summary>
+<div class="follow-answer">
+<p lang="ru"><strong>Один раз для каждого нового экземпляра.</strong> Бин из пула уже готов к вызову. При восстановлении Stateful вызывается <strong><code>@PostActivate</code></strong>.</p>
+<p class="translation" lang="zh-CN"><strong>每个新实例只初始化一次。</strong> 从池里取出的 Bean 可以直接执行方法；Stateful 恢复时调用的是 <strong><code>@PostActivate</code></strong>。</p>
+</div>
+</details>
+<details>
+<summary><span lang="ru">Откат транзакции вернёт старые значения полей Stateful?</span>
+<span class="zh" lang="zh-CN">事务回滚会恢复 Stateful 的普通字段吗？</span></summary>
+<div class="follow-answer">
+<p lang="ru"><strong>Откат БД</strong> отменяет изменения в БД. Поля обычного Java-объекта могут сохранить новые значения. Stateful с CMT может узнать результат через метод с <strong><code>@AfterCompletion</code></strong> и при необходимости исправить своё состояние.</p>
+<p class="translation" lang="zh-CN"><strong>数据库回滚</strong>撤销数据库中的修改。普通 Java 对象的字段可能仍是新值。使用 CMT 的 Stateful 可以通过 <strong><code>@AfterCompletion</code></strong> 回调得知事务结果，必要时调整自己的状态。</p>
+</div>
+</details>
+</section>
+
+<section class="topic" id="q4" aria-labelledby="title4">
+<h2 id="title4"><span lang="ru">4. Понятие транзакции. Транзакции в БД. ACID</span>
+<span class="zh" lang="zh-CN">事务的概念、数据库事务与 ACID</span></h2>
+<h3><span lang="ru">Основной ответ</span>
+<span class="zh" lang="zh-CN">主回答</span></h3>
+<div class="lead">
+<p lang="ru"><strong>Транзакция</strong> — это группа операций, которую система завершает как одно целое. В базе данных в одну транзакцию могут входить несколько команд SQL.</p>
+<p class="translation" lang="zh-CN"><strong>事务</strong>是作为一个整体完成的一组操作。一个数据库事务可以包含多条 SQL。</p>
+</div>
+<h4><span lang="ru">Как работает транзакция в БД</span>
+<span class="zh" lang="zh-CN">数据库事务如何执行</span></h4>
+<ul class="points">
+<li>
+<p lang="ru"><strong><code>BEGIN</code></strong> начинает транзакцию. После начала команды SQL выполняются в её пределах до завершения.</p>
+<p class="translation" lang="zh-CN"><strong><code>BEGIN</code></strong> 开启事务。此后的 SQL 语句在该事务内执行，直到事务结束。</p>
+</li>
+<li>
+<p lang="ru"><strong><code>COMMIT</code></strong> фиксирует изменения транзакции. <strong><code>ROLLBACK</code></strong> отменяет изменения, которые эта транзакция ещё не зафиксировала. Обе команды завершают транзакцию.</p>
+<p class="translation" lang="zh-CN"><strong><code>COMMIT</code></strong> 提交事务中的修改。<strong><code>ROLLBACK</code></strong> 撤销该事务尚未提交的修改。两条命令都会结束事务。</p>
+</li>
+</ul>
+<h4><span lang="ru">Четыре свойства ACID</span>
+<span class="zh" lang="zh-CN">ACID 的四个属性</span></h4>
+<ul class="points">
+<li>
+<p lang="ru"><strong>A — атомарность.</strong> Изменения транзакции либо фиксируются все вместе, либо отменяются целиком.</p>
+<p class="translation" lang="zh-CN"><strong>A — 原子性。</strong> 事务中的修改要么全部提交，要么全部撤销。</p>
+</li>
+<li>
+<p lang="ru"><strong>C — согласованность.</strong> Транзакция переводит данные из одного допустимого состояния в другое. После успешной фиксации данные должны соблюдать ограничения и бизнес-правила.</p>
+<p class="translation" lang="zh-CN"><strong>C — 一致性。</strong> 事务使数据从一个合法状态进入另一个合法状态。成功提交后，数据应满足约束和业务规则。</p>
+</li>
+<li>
+<p lang="ru"><strong>I — изолированность.</strong> Уровень изоляции определяет, какие изменения параллельных транзакций видны и какие конфликты допускаются.</p>
+<p class="translation" lang="zh-CN"><strong>I — 隔离性。</strong> 隔离级别规定并发事务的哪些修改可见，以及允许出现哪些冲突。</p>
+</li>
+<li>
+<p lang="ru"><strong>D — долговечность.</strong> После успешного commit изменения сохраняются даже после сбоя и восстановления БД.</p>
+<p class="translation" lang="zh-CN"><strong>D — 持久性。</strong> 成功提交后，即使数据库发生故障并恢复，修改也会保留。</p>
+</li>
+</ul>
+<h3 class="follow-heading"><span lang="ru">Дополнительные вопросы</span>
+<span class="zh" lang="zh-CN">老师追问</span></h3>
+<details>
+<summary><span lang="ru">СУБД гарантирует все бизнес-правила?</span>
+<span class="zh" lang="zh-CN">数据库能保证所有业务规则吗？</span></summary>
+<div class="follow-answer">
+<p lang="ru">СУБД проверяет <strong>ограничения, которые в ней заданы</strong>. Бизнес-логика проверяет остальные доменные правила и определяет, какие шаги должны входить в одну транзакцию.</p>
+<p class="translation" lang="zh-CN">数据库检查<strong>其中已定义的约束</strong>。业务逻辑负责校验其余领域规则，并决定哪些步骤必须纳入同一个事务。</p>
+</div>
+</details>
+<details>
+<summary><span lang="ru">Успешный flush() уже означает commit?</span>
+<span class="zh" lang="zh-CN">flush() 成功等于提交成功吗？</span></summary>
+<div class="follow-answer">
+<p lang="ru"><strong><code>flush()</code></strong> передаёт изменения из JPA в БД. Транзакция ещё открыта, и изменения можно откатить. При <strong><code>commit()</code></strong> тоже может произойти ошибка.</p>
+<p class="translation" lang="zh-CN"><strong><code>flush()</code></strong> 把 JPA 的修改同步到数据库。事务此时仍然打开，修改还可以回滚。<strong><code>commit()</code></strong> 时也可能失败。</p>
+</div>
+</details>
+<details>
+<summary><span lang="ru">При commit все страницы таблицы сразу пишутся на диск?</span>
+<span class="zh" lang="zh-CN">提交时必须立即把所有数据页写盘吗？</span></summary>
+<div class="follow-answer">
+<p lang="ru">Для долговечности СУБД с <strong>WAL</strong> может сначала надёжно записать изменения в журнал. Страницы данных можно записать позже. При восстановлении СУБД использует журнал для восстановления зафиксированных изменений.</p>
+<p class="translation" lang="zh-CN">使用 <strong>WAL</strong> 的数据库可以先将修改可靠地写入日志，再延后写入数据页。故障恢复时，数据库利用日志恢复已提交的修改。</p>
+</div>
+</details>
+<details>
+<summary><span lang="ru">Что будет, если включён autocommit?</span>
+<span class="zh" lang="zh-CN">开启 autocommit 会怎样？</span></summary>
+<div class="follow-answer">
+<p lang="ru">При <strong>autocommit</strong> вне явно открытой транзакции каждая успешная команда фиксируется отдельно. Ошибка следующей команды не откатывает предыдущую. Чтобы несколько команд были атомарными, их выполняют в одной явно заданной транзакции.</p>
+<p class="translation" lang="zh-CN">启用 <strong>autocommit</strong> 后，在显式事务之外，每条成功的语句都会单独提交。后续语句失败不会撤销之前的提交。要让多条语句作为整体生效，需要将它们放在同一个显式事务中。</p>
+</div>
+</details>
+</section>
+
+<section class="topic" id="q5" aria-labelledby="title5">
+<h2 id="title5"><span lang="ru">5. Конфликты при многопользовательской работе. Уровни изоляции</span>
+<span class="zh" lang="zh-CN">多用户并发操作的冲突与事务隔离级别</span></h2>
+<h3><span lang="ru">Основной ответ</span>
+<span class="zh" lang="zh-CN">主回答</span></h3>
+<div class="lead">
+<p lang="ru"><strong>Изоляция</strong> определяет, что могут увидеть параллельные транзакции и какие результаты они могут получить. <strong>Аномалия</strong> — это результат, который может появиться из-за их совместной работы.</p>
+<p class="translation" lang="zh-CN"><strong>隔离性</strong>规定并发事务能看到什么、可能得到什么结果。<strong>并发异常</strong>是事务交错执行时可能出现的结果。</p>
+</div>
+<h4><span lang="ru">Конфликты и аномалии</span>
+<span class="zh" lang="zh-CN">冲突与异常</span></h4>
+<ul class="points">
+<li>
+<p lang="ru"><strong>Грязное чтение.</strong> Транзакция читает изменения другой транзакции до её фиксации.</p>
+<p class="translation" lang="zh-CN"><strong>脏读。</strong> 一个事务读取了另一事务尚未提交的修改。</p>
+</li>
+<li>
+<p lang="ru"><strong>Неповторяемое чтение.</strong> Транзакция дважды читает одну строку и получает разные значения. Другая транзакция успела изменить и зафиксировать строку между чтениями.</p>
+<p class="translation" lang="zh-CN"><strong>不可重复读。</strong> 同一事务两次读取同一行，得到不同的值。原因是另一事务在两次读取之间修改并提交了该行。</p>
+</li>
+<li>
+<p lang="ru"><strong>Фантомное чтение.</strong> При повторе запроса с тем же условием меняется <strong>набор подходящих строк</strong> из-за изменений, которые зафиксировала другая транзакция.</p>
+<p class="translation" lang="zh-CN"><strong>幻读。</strong> 同一事务重复执行相同条件的查询时，另一事务已提交的修改改变了<strong>符合条件的行集合</strong>。</p>
+</li>
+<li>
+<p lang="ru"><strong>Потеря обновления.</strong> Транзакция записывает результат на основе старого значения и тем самым стирает уже зафиксированное обновление другой транзакции. При <strong>грязной записи</strong> перезаписывается изменение, которое другая транзакция ещё не зафиксировала.</p>
+<p class="translation" lang="zh-CN"><strong>丢失更新。</strong> 一个事务根据旧值计算并写入结果，覆盖了另一事务已经提交的更新。<strong>脏写</strong>覆盖的是另一事务尚未提交的修改。</p>
+</li>
+</ul>
+<h4><span lang="ru">Оптимистическая и пессимистическая блокировки</span>
+<span class="zh" lang="zh-CN">乐观锁与悲观锁</span></h4>
+<ul class="points">
+<li>
+<p lang="ru"><strong>Оптимистическая блокировка.</strong> Мы читаем данные и <strong>проверяем версию при записи</strong>. Если версия изменилась, обновление отклоняется. В JPA для этого используют <strong><code>@Version</code></strong>.</p>
+<p class="translation" lang="zh-CN"><strong>乐观锁。</strong> 先读取数据，<strong>更新时检查版本</strong>。如果版本已经变了，就拒绝本次更新，避免覆盖别人的修改。JPA 通常用 <strong><code>@Version</code></strong>。</p>
+</li>
+<li>
+<p lang="ru"><strong>Пессимистическая блокировка.</strong> Мы <strong>сначала блокируем данные</strong>, а потом их меняем. Блокировка действует до конца транзакции. Другие транзакции при конфликте записи ждут освобождения блокировки или получают ошибку. В SQL для блокировки строк используют <strong><code>SELECT … FOR UPDATE</code></strong>. В JPA можно использовать <strong><code>PESSIMISTIC_WRITE</code></strong>.</p>
+<p class="translation" lang="zh-CN"><strong>悲观锁。</strong> <strong>先锁住要修改的数据</strong>，再执行操作。锁持有到事务结束。其他事务的冲突写入需要等待，也可能因无法取得锁而失败。SQL 可以用 <strong><code>SELECT … FOR UPDATE</code></strong> 锁行。JPA 可以用 <strong><code>PESSIMISTIC_WRITE</code></strong>。 <a href="https://jakarta.ee/specifications/persistence/3.1/jakarta-persistence-spec-3.1.html#locking-and-concurrency">Jakarta Persistence 规范 §3.4</a></p>
+</li>
+</ul>
+<h4 id="isolation-levels"><span lang="ru">Какие аномалии исключает каждый уровень SQL</span>
+<span class="zh" lang="zh-CN">SQL 标准下各隔离级别防止哪些读异常</span></h4>
+<div class="table-scroll" role="region" tabindex="0" aria-labelledby="isolation-levels">
+<table>
+<thead>
+<tr>
+<th scope="col">Уровень<span class="zh" lang="zh-CN">隔离级别</span></th>
+<th scope="col">Грязное чтение<span class="zh" lang="zh-CN">脏读</span></th>
+<th scope="col">Неповторяемое чтение<span class="zh" lang="zh-CN">不可重复读</span></th>
+<th scope="col">Фантомы<span class="zh" lang="zh-CN">幻读</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row"><code>READ UNCOMMITTED</code><span class="zh" lang="zh-CN">读未提交</span></th>
+<td>Возможно<span class="zh" lang="zh-CN">可能</span></td>
+<td>Возможно<span class="zh" lang="zh-CN">可能</span></td>
+<td>Возможны<span class="zh" lang="zh-CN">可能</span></td>
+</tr>
+<tr>
+<th scope="row"><code>READ COMMITTED</code><span class="zh" lang="zh-CN">读已提交</span></th>
+<td><strong>Исключено</strong><span class="zh" lang="zh-CN">禁止</span></td>
+<td>Возможно<span class="zh" lang="zh-CN">可能</span></td>
+<td>Возможны<span class="zh" lang="zh-CN">可能</span></td>
+</tr>
+<tr>
+<th scope="row"><code>REPEATABLE READ</code><span class="zh" lang="zh-CN">可重复读</span></th>
+<td>Исключено<span class="zh" lang="zh-CN">禁止</span></td>
+<td><strong>Исключено</strong><span class="zh" lang="zh-CN">禁止</span></td>
+<td>Возможны<span class="zh" lang="zh-CN">可能</span></td>
+</tr>
+<tr>
+<th scope="row"><code>SERIALIZABLE</code><span class="zh" lang="zh-CN">可串行化</span></th>
+<td>Исключено<span class="zh" lang="zh-CN">禁止</span></td>
+<td>Исключено<span class="zh" lang="zh-CN">禁止</span></td>
+<td><strong>Исключены</strong><span class="zh" lang="zh-CN">禁止</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p lang="ru"><strong><code>SERIALIZABLE</code></strong> также гарантирует, что общий результат успешных транзакций возможен при некотором последовательном порядке.</p>
+<p class="translation" lang="zh-CN"><strong><code>SERIALIZABLE</code></strong> 还保证所有成功事务的整体结果等价于某个串行执行顺序。</p>
+<h3 class="follow-heading"><span lang="ru">Дополнительные вопросы</span>
+<span class="zh" lang="zh-CN">老师追问</span></h3>
+<details>
+<summary><span lang="ru">Одинаково ли работают уровни во всех СУБД?</span>
+<span class="zh" lang="zh-CN">同一个隔离级别在不同数据库里都一样吗？</span></summary>
+<div class="follow-answer">
+<p lang="ru">Стандарт SQL задаёт <strong>минимальные гарантии</strong>. В PostgreSQL <strong><code>READ UNCOMMITTED</code></strong> работает как <strong><code>READ COMMITTED</code></strong>. На <code>READ COMMITTED</code> каждый обычный запрос получает новый снимок данных. На <strong><code>REPEATABLE READ</code></strong> обычные запросы используют один снимок, поэтому фантомов в PostgreSQL нет. Перекос записи всё ещё возможен.</p>
+<p class="translation" lang="zh-CN">SQL 标准给出<strong>最低保证</strong>。PostgreSQL 的 <strong><code>READ UNCOMMITTED</code></strong> 相当于 <strong><code>READ COMMITTED</code></strong>。在读已提交级别，每次普通查询获取新快照。在 <strong><code>REPEATABLE READ</code></strong> 下，普通查询共用一个快照，因此不会出现幻读，但仍可能出现写偏差。</p>
+</div>
+</details>
+<details>
+<summary><span lang="ru">Когда атомарный UPDATE защищает от потери обновления?</span>
+<span class="zh" lang="zh-CN">什么时候可以用原子 UPDATE 防止丢失更新？</span></summary>
+<div class="follow-answer">
+<p lang="ru">Он помогает, когда БД может <strong>вычислить и записать новое значение одной командой</strong>. Расчёт выполняется на стороне БД по текущему значению строки.</p>
+<p class="translation" lang="zh-CN">当数据库可以<strong>用一条语句计算并写入新值</strong>时，就可以用原子 <code>UPDATE</code>。计算由数据库根据该行的当前值完成。</p>
+</div>
+</details>
+<details>
+<summary><span lang="ru">Что такое перекос записи?</span>
+<span class="zh" lang="zh-CN">什么是写偏差？</span></summary>
+<div class="follow-answer">
+<p lang="ru"><strong>Перекос записи</strong> возникает, когда транзакции принимают решения по своим снимкам и изменяют разные строки. Каждое изменение по отдельности проходит проверку, но вместе изменения нарушают общее правило. На <strong><code>SERIALIZABLE</code></strong> СУБД может прервать одну из транзакций. При ошибке PostgreSQL <strong><code>40001</code></strong> нужно повторить всю транзакцию.</p>
+<p class="translation" lang="zh-CN"><strong>写偏差</strong>发生在多个事务各自依据快照做决定，并修改不同行时。每个修改单独都符合规则，但合在一起违反了共同约束。在 <strong><code>SERIALIZABLE</code></strong> 下，数据库可以中止其中一个事务。遇到 PostgreSQL 错误 <strong><code>40001</code></strong> 时，需要重试整个事务。</p>
+</div>
+</details>
+<details>
+<summary><span lang="ru">Что такое взаимоблокировка и как уменьшить её риск?</span>
+<span class="zh" lang="zh-CN">什么是死锁？怎样降低死锁概率？</span></summary>
+<div class="follow-answer">
+<p lang="ru"><strong>Взаимоблокировка</strong> возникает, когда транзакции образуют круг ожидания. Каждая ждёт ресурс, который уже держит другая транзакция из этого круга. СУБД может прервать одну из транзакций. Единый порядок получения блокировок уменьшает риск.</p>
+<p class="translation" lang="zh-CN"><strong>死锁</strong>发生在多个事务形成循环等待时。每个事务都在等待循环中另一事务已经锁定的资源。数据库可以中止其中一个事务。统一获取锁的顺序可以降低风险。</p>
+</div>
+</details>
+<details>
+<summary><span lang="ru">SERIALIZABLE запускает транзакции строго по очереди?</span>
+<span class="zh" lang="zh-CN">SERIALIZABLE 会强制事务逐个执行吗？</span></summary>
+<div class="follow-answer">
+<p lang="ru">Транзакции могут идти <strong>параллельно</strong>. СУБД гарантирует, что итог всех успешных транзакций возможен при некотором последовательном порядке. Если такой порядок обеспечить нельзя, СУБД может прервать транзакцию. Код ошибки сериализации в PostgreSQL — <strong><code>40001</code></strong>.</p>
+<p class="translation" lang="zh-CN">事务可以<strong>并行</strong>执行。数据库保证所有成功事务的整体结果能由某个串行顺序得到。如果无法保证这一点，数据库可能中止事务。PostgreSQL 的序列化失败错误代码是 <strong><code>40001</code></strong>。</p>
+</div>
+</details>
+</section>
+
+<section class="topic" id="q6" aria-labelledby="title6">
+<h2 id="title6"><span lang="ru">6. Транзакции на уровне бизнес-логики и на уровне БД</span>
+<span class="zh" lang="zh-CN">业务逻辑层的事务与数据库层事务</span></h2>
+<h3><span lang="ru">Основной ответ</span>
+<span class="zh" lang="zh-CN">主回答</span></h3>
+<div class="lead">
+<p lang="ru"><strong>Сервис задаёт границу по бизнес-операции.</strong> Он объединяет в одной транзакции связанные чтения, проверки и изменения, которые должны завершиться вместе. Методы доступа к данным участвуют в общей транзакции.</p>
+<p class="translation" lang="zh-CN"><strong>服务按业务操作划定边界。</strong> 服务将需要作为整体完成的读取、校验和修改纳入同一个事务。相关的数据访问方法参与这一共同事务。</p>
+</div>
+<h4><span lang="ru">За что отвечает каждый уровень</span>
+<span class="zh" lang="zh-CN">两层各自负责什么</span></h4>
+<ul class="points">
+<li>
+<p lang="ru"><strong>Бизнес-уровень.</strong> Он определяет, какие шаги должны завершиться вместе, когда начинается и заканчивается транзакция и при каких ошибках нужен откат.</p>
+<p class="translation" lang="zh-CN"><strong>业务层。</strong> 决定哪些步骤必须一起完成，在哪里开始和结束事务，以及发生哪些错误时应回滚。</p>
+</li>
+<li>
+<p lang="ru"><strong>Уровень БД.</strong> СУБД выполняет SQL, проверяет ограничения, управляет параллельным доступом и обеспечивает фиксацию, откат и восстановление. Откат одной транзакции действует только на её собственные незафиксированные изменения.</p>
+<p class="translation" lang="zh-CN"><strong>数据库层。</strong> 数据库执行 SQL、检查约束、控制并发访问，并实现提交、回滚和恢复。一个事务的回滚只作用于它自身尚未提交的修改。</p>
+</li>
+</ul>
+<h4><span lang="ru">Как выбирают границу</span>
+<span class="zh" lang="zh-CN">如何选择事务边界</span></h4>
+<ul class="points">
+<li>
+<p lang="ru"><strong>Один ресурс.</strong> Для одной БД обычно достаточно локальной транзакции. Проверка, от которой зависит запись, должна выполняться внутри той же транзакции с нужной изоляцией или блокировкой.</p>
+<p class="translation" lang="zh-CN"><strong>一个资源。</strong> 只访问一个数据库时，通常只需本地事务。会影响写入决策的校验应放在同一事务里，并使用合适的隔离级别或锁。</p>
+</li>
+<li>
+<p lang="ru"><strong>Несколько ресурсов.</strong> Менеджер транзакций может координировать ресурсы, которые участвуют в общей транзакции. Внешние действия за её границей нужно отдельно согласовать с итогом транзакции.</p>
+<p class="translation" lang="zh-CN"><strong>多个资源。</strong> 事务管理器可以协调加入同一事务的多个资源。事务边界之外的外部动作，需要单独与事务结果协调。</p>
+</li>
+</ul>
+<h3 class="follow-heading"><span lang="ru">Дополнительные вопросы</span>
+<span class="zh" lang="zh-CN">老师追问</span></h3>
+<details>
+<summary><span lang="ru">Как согласовать внешнее действие с транзакцией БД?</span>
+<span class="zh" lang="zh-CN">如何协调外部动作与数据库事务？</span></summary>
+<div class="follow-answer">
+<p lang="ru">Откат БД действует только на изменения в её транзакции. При использовании <strong>transactional outbox</strong> приложение в одной транзакции сохраняет бизнес-данные и запись о будущем действии. После commit фоновый процесс обрабатывает эту запись. Для повторной обработки нужна защита от дубликатов или идемпотентность.</p>
+<p class="translation" lang="zh-CN">数据库回滚只作用于该数据库事务中的修改。采用<strong>事务性发件箱</strong>模式时，应用在同一个事务中保存业务数据和待执行动作的记录。提交后由后台进程处理该记录。重复处理需要去重或保证幂等。</p>
+</div>
+</details>
+<details>
+<summary><span lang="ru">Как управлять транзакциями в долгом бизнес-процессе?</span>
+<span class="zh" lang="zh-CN">长时间运行的业务流程如何管理事务？</span></summary>
+<div class="follow-answer">
+<p lang="ru">Долгий процесс делят на <strong>короткие транзакции</strong>. Каждая сохраняет результат шага и состояние процесса. Ожидание следующего шага проходит вне транзакции. Если нужно отменить эффект уже зафиксированного шага, выполняют отдельное <strong>компенсирующее действие</strong>.</p>
+<p class="translation" lang="zh-CN">长流程拆成多个<strong>短事务</strong>。每个事务保存当前步骤的结果和流程状态。等待下一步时无需保持事务开启。如果需要撤销已提交步骤的效果，就执行独立的<strong>补偿操作</strong>。</p>
+</div>
+</details>
+<details>
+<summary><span lang="ru">Достаточно ли сначала проверить уникальность, а потом вставить строку?</span>
+<span class="zh" lang="zh-CN">先查重，再插入就能保证唯一吗？</span></summary>
+<div class="follow-answer">
+<p lang="ru"><strong>Проверка перед вставкой</strong> сама по себе не защищает от двух параллельных вставок. Ограничение <strong><code>UNIQUE</code></strong> обеспечивает проверку в СУБД. Если проверку выполняет сервис, параллельные операции нужно согласовать. Все пути записи могут сначала блокировать одну существующую строку, а затем проверять и вставлять в той же транзакции. На <code>READ COMMITTED</code> в PostgreSQL следующий запрос видит уже зафиксированные изменения.</p>
+<p class="translation" lang="zh-CN"><strong>先检查再插入</strong>本身无法防止并发插入。<strong><code>UNIQUE</code></strong> 约束由数据库保证唯一性。如果由服务检查，则需要协调并发写入。所有写入路径可以先锁住同一条已存在的记录，再在同一个事务中检查和插入。在 PostgreSQL 的 <code>READ COMMITTED</code> 下，后续查询能看到已提交的修改。</p>
+</div>
+</details>
+<details>
+<summary><span lang="ru">Достаточно ли прочитать данные внутри транзакции перед обновлением?</span>
+<span class="zh" lang="zh-CN">更新之前在事务内读取数据就够了吗？</span></summary>
+<div class="follow-answer">
+<p lang="ru">Простое чтение внутри транзакции может дать <strong>старое значение</strong> к моменту записи. Если решение зависит от прочитанного, проверку можно выполнить вместе с изменением в одном <strong><code>UPDATE</code></strong> или защитить отдельные шаги блокировкой либо проверкой версии.</p>
+<p class="translation" lang="zh-CN">仅仅在事务内读取，到写入时仍可能用到<strong>旧值</strong>。如果写入取决于读取结果，可以用一条 <strong><code>UPDATE</code></strong> 同时检查条件并修改，也可以通过锁或版本检查保护分开执行的步骤。</p>
+</div>
+</details>
+</section>
+
+<section class="topic" id="q7" aria-labelledby="title7">
+<h2 id="title7"><span lang="ru">7. Java Transaction API. Принципы и интерфейсы</span>
+<span class="zh" lang="zh-CN">Java Transaction API 的基本原则和接口</span></h2>
+<h3><span lang="ru">Основной ответ</span>
+<span class="zh" lang="zh-CN">主回答</span></h3>
+<div class="lead">
+<p lang="ru"><strong>JTA</strong>, или <strong>Jakarta Transactions</strong>, — стандартный Java API для управления транзакциями. Приложение задаёт границу работы. Менеджер транзакций связывает работу с транзакционным контекстом, подключает ресурсы и координирует общий результат.</p>
+<p class="translation" lang="zh-CN"><strong>JTA</strong>（现在称为 <strong>Jakarta Transactions</strong>）是 Java 的标准事务 API。应用划定事务边界，事务管理器关联事务上下文、登记参与资源并协调最终结果。</p>
+</div>
+<h4><span lang="ru">Основной принцип</span>
+<span class="zh" lang="zh-CN">基本工作方式</span></h4>
+<ul class="points">
+<li>
+<p lang="ru"><strong>Начало → работа → завершение.</strong> При начале менеджер связывает транзакцию с текущим потоком. Ресурс участвует в транзакции после подключения. При завершении менеджер координирует фиксацию или откат всех участников.</p>
+<p class="translation" lang="zh-CN"><strong>开始 → 执行 → 结束。</strong> 开始时，管理器把事务与当前线程关联。资源登记后才能参与事务。结束时，管理器协调所有参与者提交或回滚。</p>
+</li>
+<li>
+<p lang="ru"><strong>Координация XA-ресурсов.</strong> Менеджер может согласовать фиксацию нескольких участников через двухфазный протокол. Сначала он просит ресурсы подготовиться. Затем он принимает общее решение о фиксации или откате.</p>
+<p class="translation" lang="zh-CN"><strong>协调 XA 资源。</strong> 管理器可以通过两阶段协议协调多个参与者。先让资源准备，再统一决定提交或回滚。</p>
+</li>
+</ul>
+<h4><span lang="ru">Основные программные интерфейсы</span>
+<span class="zh" lang="zh-CN">主要编程接口</span></h4>
+<ul class="points">
+<li>
+<p lang="ru"><strong><code>UserTransaction</code></strong> задаёт границу из прикладного кода. Основные методы — <code>begin()</code>, <code>commit()</code>, <code>rollback()</code> и <code>setRollbackOnly()</code>.</p>
+<p class="translation" lang="zh-CN"><strong><code>UserTransaction</code></strong> 供应用代码控制事务边界，主要方法有 <code>begin()</code>、<code>commit()</code>、<code>rollback()</code> 和 <code>setRollbackOnly()</code>。</p>
+</li>
+<li>
+<p lang="ru"><strong><code>TransactionManager</code></strong> нужен прежде всего серверу приложений или фреймворку. Он получает текущую транзакцию и может её приостановить или возобновить. <strong><code>Transaction</code></strong> представляет конкретную транзакцию и позволяет подключить к ней ресурс и проверить её статус.</p>
+<p class="translation" lang="zh-CN"><strong><code>TransactionManager</code></strong> 主要供应用服务器或框架使用，可以获取、挂起和恢复事务。<strong><code>Transaction</code></strong> 表示一笔具体事务，可以为它登记资源并查询它的状态。</p>
+</li>
+<li>
+<p lang="ru"><strong><code>XAResource</code></strong> связывает менеджер с XA-ресурсом. Через этот интерфейс менеджер просит ресурс подготовиться, зафиксировать или откатить изменения.</p>
+<p class="translation" lang="zh-CN"><strong><code>XAResource</code></strong> 连接事务管理器与 XA 资源。管理器通过它让资源准备、提交或回滚。</p>
+</li>
+<li>
+<p lang="ru"><strong><code>Synchronization</code></strong> даёт обратные вызовы до фиксации и после завершения. <strong><code>TransactionSynchronizationRegistry</code></strong> помогает регистрировать такие вызовы и хранить данные, связанные с текущей транзакцией.</p>
+<p class="translation" lang="zh-CN"><strong><code>Synchronization</code></strong> 提供提交前和完成后的回调。<strong><code>TransactionSynchronizationRegistry</code></strong> 用于注册回调，并保存与当前事务相关的数据。</p>
+</li>
+</ul>
+<h3 class="follow-heading"><span lang="ru">Дополнительные вопросы</span>
+<span class="zh" lang="zh-CN">老师追问</span></h3>
+<details>
+<summary><span lang="ru">Чем JTA отличается от локальной транзакции JDBC или JPA?</span>
+<span class="zh" lang="zh-CN">JTA 和 JDBC、JPA 的本地事务有什么区别？</span></summary>
+<div class="follow-answer">
+<p lang="ru">В JDBC <strong><code>Connection</code></strong> управляет локальной транзакцией одного соединения. В JPA для <strong><code>RESOURCE_LOCAL</code></strong> используют <strong><code>EntityTransaction</code></strong>. JTA управляет транзакцией через общий менеджер, который может подключить несколько ресурсов. Для распределённой транзакции через XA ресурсы должны поддерживать этот протокол и быть подключены к общей транзакции.</p>
+<p class="translation" lang="zh-CN">JDBC 的 <strong><code>Connection</code></strong> 管理一个连接上的本地事务。JPA 的 <strong><code>RESOURCE_LOCAL</code></strong> 使用 <strong><code>EntityTransaction</code></strong>。JTA 通过统一的事务管理器管理事务，可以登记多个资源。通过 XA 实现分布式事务时，各资源须支持该协议并加入同一个事务。</p>
+</div>
+</details>
+<details>
+<summary><span lang="ru">Как работает двухфазная фиксация?</span>
+<span class="zh" lang="zh-CN">两阶段提交怎么工作？</span></summary>
+<div class="follow-answer">
+<ul class="points">
+<li>
+<p lang="ru"><strong>1. Подготовка.</strong> Менеджер просит участников подготовиться к фиксации. Каждый сообщает, готов ли он её выполнить.</p>
+<p class="translation" lang="zh-CN"><strong>1. 准备。</strong> 管理器要求参与者准备提交。每个参与者回复自己是否已准备好。</p>
+</li>
+<li>
+<p lang="ru"><strong>2. Решение.</strong> Если все участники готовы, менеджер решает зафиксировать транзакцию. Если кто-то не готов, он решает её откатить. Менеджер сообщает участникам общее решение. При потере связи после подготовки участник может ждать решения.</p>
+<p class="translation" lang="zh-CN"><strong>2. 决定。</strong> 所有参与者都准备好时，管理器决定提交。有参与者未准备好时，则决定回滚。管理器向各方通知统一决定。准备后如果连接中断，参与者可能需要等待最终决定。</p>
+</li>
+</ul>
+</div>
+</details>
+<details>
+<summary><span lang="ru">Получит ли новый поток ту же транзакцию?</span>
+<span class="zh" lang="zh-CN">新线程会加入同一个事务吗？</span></summary>
+<div class="follow-answer">
+<p lang="ru">При ручном создании потока <strong>контекст автоматически не передаётся</strong>. Транзакцию с потоком связывает менеджер. Для вызова в другом потоке нужно учитывать механизм сервера или фреймворка.</p>
+<p class="translation" lang="zh-CN">手动创建线程时，<strong>事务上下文不会自动传过去</strong>。事务与线程的关联由管理器负责。跨线程调用要看服务器或框架提供的机制。</p>
+</div>
+</details>
+<details>
+<summary><span lang="ru">Что делает setRollbackOnly()?</span>
+<span class="zh" lang="zh-CN">setRollbackOnly() 有什么作用？</span></summary>
+<div class="follow-answer">
+<p lang="ru">Метод ставит отметку <strong>«только откат»</strong>. Работа может ещё продолжаться, но успешно зафиксировать эту транзакцию уже нельзя. При завершении менеджер её откатит.</p>
+<p class="translation" lang="zh-CN">该方法将事务标记为<strong>只能回滚</strong>。代码还可以继续执行，但该事务无法再成功提交。事务结束时，管理器会回滚它。</p>
+</div>
+</details>
+</section>
+
+<section class="topic" id="q8" aria-labelledby="title8">
+<h2 id="title8"><span lang="ru">8. Управление транзакциями в Jakarta EE</span>
+<span class="zh" lang="zh-CN">Jakarta EE 的声明式与编程式事务管理</span></h2>
+<h3><span lang="ru">Основной ответ</span>
+<span class="zh" lang="zh-CN">主回答</span></h3>
+<div class="lead">
+<p lang="ru">В Jakarta EE транзакционный менеджер координирует ресурсы. <strong>Декларативно</strong> мы задаём правила в аннотации или конфигурации. <strong>Программно</strong> начало и конец транзакции задаёт сам код.</p>
+<p class="translation" lang="zh-CN">在 Jakarta EE 中，事务管理器协调资源。<strong>声明式</strong>通过注解或配置指定规则。<strong>编程式</strong>由代码显式指定何时开始和结束事务。</p>
+</div>
+<h4><span lang="ru">Декларативное управление</span>
+<span class="zh" lang="zh-CN">声明式事务管理</span></h4>
+<ul class="points">
+<li>
+<p lang="ru"><strong>EJB — CMT.</strong> Это режим по умолчанию. Аннотация <strong><code>@TransactionAttribute</code></strong> определяет, в какой транзакции работает метод. По умолчанию <strong><code>REQUIRED</code></strong> присоединяется к текущей транзакции или открывает новую.</p>
+<p class="translation" lang="zh-CN"><strong>EJB — CMT（容器管理事务）。</strong> 这是默认模式。<strong><code>@TransactionAttribute</code></strong> 决定方法在哪个事务中执行。默认 <strong><code>REQUIRED</code></strong>，有事务就加入，没有就新建。</p>
+</li>
+<li>
+<p lang="ru"><strong>Граница вызова.</strong> Контейнер применяет транзакционное правило перед выполнением бизнес-метода. После вызова он завершает транзакцию, если создал её сам. Если метод вошёл в текущую транзакцию, её завершает сторона, которая её начала.</p>
+<p class="translation" lang="zh-CN"><strong>调用边界。</strong> 容器在执行业务方法前应用事务规则。如果事务由容器开启，容器在调用结束时处理该事务。如果方法加入已有事务，则由开启该事务的一方负责结束。</p>
+</li>
+<li>
+<p lang="ru"><strong>CDI.</strong> На управляемом бине можно указать <strong><code>jakarta.transaction.Transactional</code></strong>. Интерцептор применяет транзакционные правила. Тип по умолчанию — <strong><code>REQUIRED</code></strong>.</p>
+<p class="translation" lang="zh-CN"><strong>CDI。</strong> 可以在受管理的 Bean 上使用 <strong><code>jakarta.transaction.Transactional</code></strong>。拦截器应用事务规则，默认类型是 <strong><code>REQUIRED</code></strong>。</p>
+</li>
+</ul>
+<h4><span lang="ru">Программное управление</span>
+<span class="zh" lang="zh-CN">编程式事务管理</span></h4>
+<ul class="points">
+<li>
+<p lang="ru"><strong>EJB — BMT.</strong> Указываем <strong><code>@TransactionManagement(BEAN)</code></strong>. Код сам вызывает <code>UserTransaction.begin()</code>, выполняет запись и вызывает <code>commit()</code>. Если возникает ошибка, код вызывает <code>rollback()</code>, пока транзакция ещё активна.</p>
+<p class="translation" lang="zh-CN"><strong>EJB — BMT（Bean 管理事务）。</strong> 声明 <strong><code>@TransactionManagement(BEAN)</code></strong>。代码调用 <code>UserTransaction.begin()</code>，执行写入，再调用 <code>commit()</code>。发生错误时，如果事务仍然活跃，代码调用 <code>rollback()</code>。</p>
+</li>
+<li>
+<p lang="ru"><strong>Когда это нужно.</strong> Программное управление позволяет задать границу внутри метода. Код определяет, какие действия входят в транзакцию и в какой момент её завершить.</p>
+<p class="translation" lang="zh-CN"><strong>适用情况。</strong> 编程式管理可以在方法内部划定事务边界。代码决定哪些操作纳入事务，以及何时结束事务。</p>
+</li>
+</ul>
+<h4 id="transaction-propagation"><span lang="ru">Шесть общих правил распространения транзакций</span>
+<span class="zh" lang="zh-CN">Jakarta EE 和 Spring 共有的六种事务传播规则</span></h4>
+<p lang="ru"><strong>Распространение (propagation)</strong> решает, в какой транзакции выполняется вызов метода. <strong>Изоляция (isolation)</strong> определяет, какие изменения видны параллельным транзакциям. Таблица показывает правила синхронного вызова.</p>
+<p class="translation" lang="zh-CN"><strong>传播（propagation）</strong>决定方法调用参与哪个事务。<strong>隔离（isolation）</strong>决定并发事务之间哪些修改可见。下表说明同步调用时的规则。</p>
+<div class="table-scroll" role="region" tabindex="0" aria-labelledby="transaction-propagation">
+<table>
+<thead>
+<tr>
+<th scope="col">Правило<span class="zh" lang="zh-CN">传播规则</span></th>
+<th scope="col">Есть транзакция у вызывающей стороны<span class="zh" lang="zh-CN">调用方已有事务</span></th>
+<th scope="col">Транзакции у вызывающей стороны нет<span class="zh" lang="zh-CN">调用方没有事务</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row"><code>REQUIRED</code></th>
+<td>Присоединяется.<span class="zh" lang="zh-CN">加入。</span></td>
+<td>Открывает новую.<span class="zh" lang="zh-CN">开启新事务。</span></td>
+</tr>
+<tr>
+<th scope="row"><code>REQUIRES_NEW</code></th>
+<td>Приостанавливает внешнюю и открывает отдельную транзакцию.<span class="zh" lang="zh-CN">挂起外层，开启独立事务。</span></td>
+<td>Открывает новую.<span class="zh" lang="zh-CN">开启新事务。</span></td>
+</tr>
+<tr>
+<th scope="row"><code>MANDATORY</code></th>
+<td>Присоединяется.<span class="zh" lang="zh-CN">加入。</span></td>
+<td>Ошибка. Нужна уже открытая транзакция.<span class="zh" lang="zh-CN">报错。必须已有事务。</span></td>
+</tr>
+<tr>
+<th scope="row"><code>SUPPORTS</code></th>
+<td>Присоединяется.<span class="zh" lang="zh-CN">加入。</span></td>
+<td>Выполняет вызов без новой транзакции.<span class="zh" lang="zh-CN">执行调用，不新建事务。</span></td>
+</tr>
+<tr>
+<th scope="row"><code>NOT_SUPPORTED</code></th>
+<td>Приостанавливает внешнюю и выполняет вызов вне неё.<span class="zh" lang="zh-CN">挂起外层，在外层事务之外执行。</span></td>
+<td>Выполняет вызов без новой транзакции.<span class="zh" lang="zh-CN">执行调用，不新建事务。</span></td>
+</tr>
+<tr>
+<th scope="row"><code>NEVER</code></th>
+<td>Ошибка. Вызов с транзакцией запрещён.<span class="zh" lang="zh-CN">报错。不允许带事务调用。</span></td>
+<td>Выполняет вызов без новой транзакции.<span class="zh" lang="zh-CN">执行调用，不新建事务。</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+<h3 class="follow-heading"><span lang="ru">Дополнительные вопросы</span>
+<span class="zh" lang="zh-CN">老师追问</span></h3>
+<details>
+<summary><span lang="ru">Как работает REQUIRED у асинхронного метода EJB?</span>
+<span class="zh" lang="zh-CN">EJB 异步方法上的 REQUIRED 怎样工作？</span></summary>
+<div class="follow-answer">
+<p lang="ru">При вызове метода EJB с <strong><code>@Asynchronous</code></strong> транзакция вызывающей стороны не передаётся. Если у асинхронного метода стоит <strong><code>REQUIRED</code></strong>, контейнер открывает для него свою транзакцию.</p>
+<p class="translation" lang="zh-CN">调用使用 <strong><code>@Asynchronous</code></strong> 的 EJB 方法时，调用方事务不会传播过去。如果异步方法的属性是 <strong><code>REQUIRED</code></strong>，容器会为它开启独立事务。</p>
+</div>
+</details>
+<details>
+<summary><span lang="ru">Кто делает commit после возврата внутреннего метода?</span>
+<span class="zh" lang="zh-CN">内层方法返回后，谁来提交？</span></summary>
+<div class="follow-answer">
+<p lang="ru">С <strong><code>REQUIRED</code></strong> внутренний метод может войти во внешнюю транзакцию. Тогда её завершает тот, кто её начал. С <strong><code>REQUIRES_NEW</code></strong> контейнер завершает отдельную транзакцию при выходе из внутреннего метода. Её commit сохраняется, даже если внешняя транзакция позже откатится.</p>
+<p class="translation" lang="zh-CN">内层方法使用 <strong><code>REQUIRED</code></strong> 时，可以加入外层事务，由外层的发起方结束。使用 <strong><code>REQUIRES_NEW</code></strong> 时，容器在内层调用结束时完成独立事务。即使外层之后回滚，内层已提交的修改仍然保留。</p>
+</div>
+</details>
+<details>
+<summary><span lang="ru">Любое исключение вызывает rollback?</span>
+<span class="zh" lang="zh-CN">抛出任何异常都会回滚吗？</span></summary>
+<div class="follow-answer">
+<ul class="points">
+<li>
+<p lang="ru"><strong>EJB CMT.</strong> Системное исключение ведёт к откату. Прикладное исключение по умолчанию не ведёт к откату. Можно указать <strong><code>@ApplicationException(rollback = true)</code></strong>. Также в подходящем контексте можно вызвать <strong><code>EJBContext.setRollbackOnly()</code></strong>.</p>
+<p class="translation" lang="zh-CN"><strong>EJB CMT。</strong> 系统异常导致回滚。应用异常默认不触发回滚，可以指定 <strong><code>@ApplicationException(rollback = true)</code></strong>。在允许的上下文中也可以调用 <strong><code>EJBContext.setRollbackOnly()</code></strong>。</p>
+</li>
+<li>
+<p lang="ru"><strong>CDI <code>@Transactional</code>.</strong> По умолчанию <code>RuntimeException</code> вызывает rollback, а проверяемое исключение — нет. Правила можно изменить через <strong><code>rollbackOn</code></strong> и <strong><code>dontRollbackOn</code></strong>.</p>
+<p class="translation" lang="zh-CN"><strong>CDI <code>@Transactional</code>。</strong> 默认 <code>RuntimeException</code> 会触发回滚，受检异常不会。可以用 <strong><code>rollbackOn</code></strong> 和 <strong><code>dontRollbackOn</code></strong> 修改规则。</p>
+</li>
+</ul>
+</div>
+</details>
+<details>
+<summary><span lang="ru">Может ли BMT продолжиться в следующем вызове?</span>
+<span class="zh" lang="zh-CN">BMT 事务能留到下一次调用吗？</span></summary>
+<div class="follow-answer">
+<p lang="ru"><strong>Stateful</strong> может сохранить связь с открытой транзакцией. <strong>Stateless</strong> и <strong>Singleton</strong> должны завершить свою транзакцию до возврата из бизнес-метода.</p>
+<p class="translation" lang="zh-CN"><strong>Stateful</strong> 可以在下一次调用中继续未完成的事务。<strong>Stateless</strong> 和 <strong>Singleton</strong> 必须在业务方法返回前结束自己开启的事务。</p>
+</div>
+</details>
+<details>
+<summary><span lang="ru">Можно ли вызвать UserTransaction.begin() внутри EJB с CMT?</span>
+<span class="zh" lang="zh-CN">EJB 的 CMT 方法里可以手动调用 UserTransaction.begin() 吗？</span></summary>
+<div class="follow-answer">
+<p lang="ru">В <strong>CMT</strong> границы задаёт контейнер. Вызовы <code>UserTransaction</code> для такого бина запрещены. Если бизнес-операцию нужно отменить, метод с подходящим атрибутом может вызвать <strong><code>EJBContext.setRollbackOnly()</code></strong>. Границы через <code>UserTransaction</code> задаёт бин с <strong>BMT</strong>.</p>
+<p class="translation" lang="zh-CN">在 <strong>CMT</strong> 中，事务边界由容器管理，该 Bean 禁止调用 <code>UserTransaction</code>。需要撤销业务操作时，可在允许的事务上下文中调用 <strong><code>EJBContext.setRollbackOnly()</code></strong>。需要用 <code>UserTransaction</code> 显式控制边界时，可以使用 <strong>BMT</strong>。</p>
+</div>
+</details>
+</section>
+
+<section class="topic" id="q9" aria-labelledby="title9">
+<h2 id="title9"><span lang="ru">9. Управление транзакциями в Spring. Аннотация @Transactional</span>
+<span class="zh" lang="zh-CN">Spring 事务管理与 @Transactional 注解</span></h2>
+<h3><span lang="ru">Основной ответ</span>
+<span class="zh" lang="zh-CN">主回答</span></h3>
+<div class="lead">
+<p lang="ru">В обычном синхронном приложении Spring управляет транзакциями через <strong><code>PlatformTransactionManager</code></strong>. Для JPA можно использовать <code>JpaTransactionManager</code>. Если ресурсы координирует JTA, можно использовать <code>JtaTransactionManager</code>.</p>
+<p class="translation" lang="zh-CN">在普通同步应用中，Spring 通过 <strong><code>PlatformTransactionManager</code></strong> 管理事务。JPA 可以用 <code>JpaTransactionManager</code>。如果由 JTA 协调资源，可以用 <code>JtaTransactionManager</code>。</p>
+</div>
+<h4><span lang="ru">Декларативно. Аннотация @Transactional</span>
+<span class="zh" lang="zh-CN">声明式事务。@Transactional 注解</span></h4>
+<ul class="points">
+<li>
+<p lang="ru"><strong>Где ставить.</strong> Аннотацию <strong><code>org.springframework.transaction.annotation.Transactional</code></strong> можно поставить на метод или класс бина Spring. В стандартном режиме <strong>прокси</strong> перехватывает вызов и применяет транзакционное правило. Он завершает транзакцию, если создал её сам.</p>
+<p class="translation" lang="zh-CN"><strong>放在哪里。</strong> <strong><code>org.springframework.transaction.annotation.Transactional</code></strong> 可以标注在 Spring Bean 的方法或类上。默认模式下，<strong>代理</strong>拦截调用并应用事务规则。代理负责结束自己开启的事务。</p>
+</li>
+<li>
+<p lang="ru"><strong><code>propagation</code> и <code>isolation</code>.</strong> <code>propagation</code> определяет, входит ли метод в текущую транзакцию или открывает новую. По умолчанию действует <strong><code>REQUIRED</code></strong>. <code>isolation</code> определяет видимость параллельных изменений. По умолчанию <strong><code>DEFAULT</code></strong> использует уровень ресурса.</p>
+<p class="translation" lang="zh-CN"><strong><code>propagation</code> 与 <code>isolation</code>。</strong> <code>propagation</code> 决定方法是加入现有事务还是新建，默认 <strong><code>REQUIRED</code></strong>。<code>isolation</code> 决定并发修改的可见性，默认 <strong><code>DEFAULT</code></strong>，沿用底层资源的级别。</p>
+</li>
+<li>
+<p lang="ru"><strong>Откат.</strong> По умолчанию <strong><code>RuntimeException</code></strong> и <strong><code>Error</code></strong> вызывают откат. Проверяемые исключения по умолчанию его не вызывают. Через <strong><code>rollbackFor</code></strong> можно указать типы исключений, при которых нужен откат.</p>
+<p class="translation" lang="zh-CN"><strong>回滚。</strong> 默认情况下，<strong><code>RuntimeException</code></strong> 和 <strong><code>Error</code></strong> 会触发回滚，受检异常默认不会。通过 <strong><code>rollbackFor</code></strong> 可以指定触发回滚的异常类型。</p>
+</li>
+<li>
+<p lang="ru"><strong>Другие настройки.</strong> <code>timeout</code> задаёт ограничение по времени. <code>readOnly = true</code> обычно сообщает менеджеру, что метод только читает данные.</p>
+<p class="translation" lang="zh-CN"><strong>其他配置。</strong> <code>timeout</code> 设置时间限制。<code>readOnly = true</code> 通常用于提示管理器该方法只读取数据。</p>
+</li>
+</ul>
+<h4><span lang="ru">Программно. TransactionTemplate</span>
+<span class="zh" lang="zh-CN">编程式事务。TransactionTemplate</span></h4>
+<ul class="points">
+<li>
+<p lang="ru"><strong><code>TransactionTemplate</code></strong> выполняет переданный блок в транзакции. Метод <strong><code>execute()</code></strong> возвращает результат блока, а <strong><code>executeWithoutResult()</code></strong> выполняет блок без результата. Внутри блока можно вызвать <strong><code>status.setRollbackOnly()</code></strong> и пометить транзакцию для отката.</p>
+<p class="translation" lang="zh-CN"><strong><code>TransactionTemplate</code></strong> 在事务中执行传入的代码块。<strong><code>execute()</code></strong> 返回代码块的结果，<strong><code>executeWithoutResult()</code></strong> 执行无需返回结果的代码块。可以在其中调用 <strong><code>status.setRollbackOnly()</code></strong>，将事务标记为只能回滚。</p>
+</li>
+<li>
+<p lang="ru">Можно вызвать <strong>менеджер</strong> напрямую. <code>getTransaction(...)</code> возвращает статус транзакции, а <code>commit(...)</code> или <code>rollback(...)</code> завершает работу. Код сам отвечает за корректное завершение.</p>
+<p class="translation" lang="zh-CN">也可以直接调用<strong>事务管理器</strong>，先用 <code>getTransaction(...)</code> 获取事务，再调用 <code>commit(...)</code> 或 <code>rollback(...)</code>。代码负责正确结束事务。</p>
+</li>
+</ul>
+<h4><span lang="ru">Распространение в Spring</span>
+<span class="zh" lang="zh-CN">Spring 的事务传播</span></h4>
+<ul class="points">
+<li>
+<p lang="ru">У Spring есть <strong>семь правил</strong>. Шесть общих с Jakarta EE правил действуют по <a href="#transaction-propagation">таблице в вопросе 8</a>. По умолчанию используется <code>REQUIRED</code>.</p>
+<p class="translation" lang="zh-CN">Spring 有<strong>七种传播规则</strong>。与 Jakarta EE 共有的六种规则见<a href="#transaction-propagation">第 8 题对照表</a>，默认使用 <code>REQUIRED</code>。</p>
+</li>
+<li>
+<p lang="ru"><strong><code>NESTED</code></strong> при существующей транзакции использует ту же физическую транзакцию и создаёт <strong>точку сохранения</strong>, если менеджер и ресурс это поддерживают. Внутренний блок можно откатить до этой точки. Без внешней транзакции <code>NESTED</code> открывает новую.</p>
+<p class="translation" lang="zh-CN"><strong><code>NESTED</code></strong> 在已有事务时使用同一笔物理事务，并创建<strong>保存点</strong>，前提是管理器和资源支持。内层代码块可以回滚到该保存点。没有外层事务时，<code>NESTED</code> 开启新事务。</p>
+</li>
+<li>
+<p lang="ru"><strong>Где задать правило.</strong> При декларативном управлении используется параметр <code>propagation</code> в <code>@Transactional</code>. При программном управлении это правило можно задать через <code>setPropagationBehavior()</code> у <code>TransactionTemplate</code> или передать в <code>TransactionDefinition</code> менеджеру.</p>
+<p class="translation" lang="zh-CN"><strong>在哪里配置。</strong> 声明式管理使用 <code>@Transactional</code> 的 <code>propagation</code> 参数。编程式管理可以通过 <code>TransactionTemplate</code> 的 <code>setPropagationBehavior()</code> 方法设置，也可以在传给事务管理器的 <code>TransactionDefinition</code> 中指定。</p>
+</li>
+</ul>
+<h3 class="follow-heading"><span lang="ru">Дополнительные вопросы</span>
+<span class="zh" lang="zh-CN">老师追问</span></h3>
+<details>
+<summary><span lang="ru">Сработает ли аннотация при вызове метода того же объекта?</span>
+<span class="zh" lang="zh-CN">同一对象内部调用方法时，注解会生效吗？</span></summary>
+<div class="follow-answer">
+<p lang="ru">В стандартном режиме <strong>вызов метода того же объекта</strong> проходит мимо прокси. Правила на вызываемом методе не применяются. Если внешняя транзакция уже есть, код продолжает работать в ней. Чтобы применить отдельное правило транзакции, вызов должен пройти через прокси.</p>
+<p class="translation" lang="zh-CN">在默认模式下，<strong>同一对象内部调用方法</strong>会绕过代理，被调用方法上的事务规则不会生效。如果外层事务已经开启，代码继续在其中运行。要应用被调用方法自己的事务规则，调用需要经过代理。</p>
+</div>
+</details>
+<details>
+<summary><span lang="ru">Почему commit не проходит, если исключение поймали?</span>
+<span class="zh" lang="zh-CN">为什么捕获异常之后，提交仍然失败？</span></summary>
+<div class="follow-answer">
+<p lang="ru">Если оба метода используют <strong><code>REQUIRED</code></strong> через прокси, у них одна транзакция. При ошибке внутренний вызов может поставить отметку <strong>rollback-only</strong>. <code>catch</code> её не убирает. Если внешний метод пытается сделать commit, Spring выдаёт <strong><code>UnexpectedRollbackException</code></strong>.</p>
+<p class="translation" lang="zh-CN">内外方法都通过代理使用 <strong><code>REQUIRED</code></strong> 时，共用一个事务。内层出错后可能把事务标记为 <strong>rollback-only</strong>。<code>catch</code> 不会移除标记。外层尝试提交时，Spring 会抛出 <strong><code>UnexpectedRollbackException</code></strong>。</p>
+</div>
+</details>
+<details>
+<summary><span lang="ru">Чем REQUIRES_NEW отличается от NESTED?</span>
+<span class="zh" lang="zh-CN">REQUIRES_NEW 与 NESTED 有什么区别？</span></summary>
+<div class="follow-answer">
+<ul class="points">
+<li>
+<p lang="ru"><strong><code>REQUIRES_NEW</code></strong> открывает отдельную транзакцию. Её commit сохраняется при откате внешней.</p>
+<p class="translation" lang="zh-CN"><strong><code>REQUIRES_NEW</code></strong> 开启独立事务。即使外层回滚，内层已提交的修改也会保留。</p>
+</li>
+<li>
+<p lang="ru"><strong><code>NESTED</code></strong> использует одну транзакцию и <strong>точку сохранения</strong>, если менеджер и ресурс это поддерживают. Внутренний блок можно откатить до точки. Откат внешней транзакции отменит все её изменения.</p>
+<p class="translation" lang="zh-CN"><strong><code>NESTED</code></strong> 使用同一个事务和<strong>保存点</strong>，前提是管理器和资源支持。内层可以回滚到保存点，外层回滚会撤销事务里的所有修改。</p>
+</li>
+</ul>
+</div>
+</details>
+<details>
+<summary><span lang="ru">Изменит ли внутренний метод изоляцию внешней транзакции?</span>
+<span class="zh" lang="zh-CN">内层方法能改变外层事务的隔离级别吗？</span></summary>
+<div class="follow-answer">
+<p lang="ru">При <strong><code>REQUIRED</code></strong> действует уровень изоляции уже открытой транзакции. Настройку <code>isolation</code> используют при создании новой транзакции. Менеджер можно настроить так, чтобы он отклонял несовпадение. <strong><code>readOnly = true</code></strong> обычно служит подсказкой, а точное поведение зависит от менеджера и ресурса.</p>
+<p class="translation" lang="zh-CN">使用 <strong><code>REQUIRED</code></strong> 时，沿用已有事务的隔离级别。<code>isolation</code> 设置在新建事务时生效，可以配置管理器拒绝不匹配的隔离级别。<strong><code>readOnly = true</code></strong> 通常起提示作用，具体行为取决于管理器和资源。</p>
+</div>
+</details>
+<details>
+<summary><span lang="ru">Чем отличаются аннотации @Transactional в Spring и Jakarta?</span>
+<span class="zh" lang="zh-CN">Spring 和 Jakarta 的 @Transactional 注解有什么区别？</span></summary>
+<div class="follow-answer">
+<p lang="ru">Аннотация Spring <strong><code>org.springframework.transaction.annotation.Transactional</code></strong> содержит параметры <strong><code>propagation</code></strong>, <strong><code>isolation</code></strong> и <strong><code>rollbackFor</code></strong>. Аннотация Jakarta <strong><code>jakarta.transaction.Transactional</code></strong> задаёт тип через <strong><code>TxType</code></strong> и правила через <strong><code>rollbackOn</code></strong> и <strong><code>dontRollbackOn</code></strong>. Spring поддерживает обе аннотации. Набор доступных параметров зависит от импорта.</p>
+<p class="translation" lang="zh-CN">Spring 的 <strong><code>org.springframework.transaction.annotation.Transactional</code></strong> 提供 <strong><code>propagation</code></strong>、<strong><code>isolation</code></strong> 和 <strong><code>rollbackFor</code></strong> 等参数。Jakarta 的 <strong><code>jakarta.transaction.Transactional</code></strong> 通过 <strong><code>TxType</code></strong> 指定事务类型，通过 <strong><code>rollbackOn</code></strong> 和 <strong><code>dontRollbackOn</code></strong> 指定回滚规则。Spring 支持两种注解，可用参数由实际导入决定。</p>
+</div>
+</details>
+</section>
+
+<details class="sources">
+<summary>Источники <span class="zh" lang="zh-CN">参考文档</span></summary>
+<ul>
+<li><a href="https://jakarta.ee/specifications/enterprise-beans/4.0/jakarta-enterprise-beans-spec-core-4.0.html">Jakarta Enterprise Beans 4.0</a></li>
+<li><a href="https://jakarta.ee/specifications/enterprise-beans/4.0/jakarta-enterprise-beans-spec-opt-4.0.pdf">Jakarta Enterprise Beans 4.0 · Optional Features</a></li>
+<li><a href="https://jakarta.ee/specifications/transactions/2.0/jakarta-transactions-spec-2.0.html">Jakarta Transactions 2.0</a></li>
+<li><a href="https://jakarta.ee/specifications/persistence/3.1/jakarta-persistence-spec-3.1">Jakarta Persistence 3.1</a></li>
+<li><a href="https://www.postgresql.org/docs/16/transaction-iso.html">PostgreSQL · Transaction Isolation</a></li>
+<li><a href="https://www.postgresql.org/docs/16/explicit-locking.html">PostgreSQL · Explicit Locking</a></li>
+<li><a href="https://www.postgresql.org/docs/16/wal-intro.html">PostgreSQL · Write-Ahead Logging</a></li>
+<li><a href="https://docs.spring.io/spring-framework/reference/core/beans/classpath-scanning.html">Spring · Managed Components</a></li>
+<li><a href="https://docs.spring.io/spring-framework/reference/core/beans/factory-scopes.html">Spring · Bean Scopes</a></li>
+<li><a href="https://docs.spring.io/spring-framework/reference/data-access/transaction/declarative/annotations.html">Spring · @Transactional</a></li>
+<li><a href="https://docs.spring.io/spring-framework/reference/data-access/transaction/declarative/tx-propagation.html">Spring · Transaction Propagation</a></li>
+<li><a href="https://docs.spring.io/spring-framework/docs/current/javadoc-api/org/springframework/transaction/annotation/Propagation.html">Spring · Propagation API</a></li>
+<li><a href="https://docs.spring.io/spring-framework/reference/data-access/transaction/programmatic.html">Spring · Programmatic Transactions</a></li>
+</ul>
+</details>
+</main>
+</div>
+</body>
+</html>

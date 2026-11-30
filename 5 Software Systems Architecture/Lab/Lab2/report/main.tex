@@ -1,0 +1,37 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=2cm,right=2cm,top=2cm,bottom=3cm]{geometry}
+\usepackage{fontspec,polyglossia}
+\setdefaultlanguage{russian}
+\setotherlanguage{english}
+\defaultfontfeatures{Ligatures=TeX}
+\setmainfont{cmunrm.otf}[Path=fonts/,BoldFont=cmunbx.otf,ItalicFont=cmunti.otf,BoldItalicFont=cmunbi.otf]
+\usepackage{setspace,graphicx,booktabs,tabularx,array,tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage[unicode,hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\arraystretch}{1.2}
+\setcounter{tocdepth}{3}
+\tikzset{
+  role/.style={draw,rounded corners=1pt,align=center,font=\small,
+    minimum height=1cm,text width=3.5cm,inner sep=5pt},
+  call/.style={-{Stealth[length=2mm]},semithick},
+  implementation/.style={dashed,-{Triangle[open,length=2.4mm]},semithick}
+}
+\hypersetup{
+  pdftitle={Лабораторная работа № 2. Шаблоны проектирования GoF и GRASP},
+  pdfauthor={Чэнь Хаолинь}
+}
+
+\begin{document}
+\hypersetup{pageanchor=false}
+\input{title}
+\hypersetup{pageanchor=true}
+\begingroup
+\setstretch{0.95}
+\tableofcontents
+\endgroup
+\newpage
+\input{content}
+\end{document}

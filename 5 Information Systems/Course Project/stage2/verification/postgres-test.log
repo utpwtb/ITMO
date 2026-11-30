@@ -499,3 +499,240 @@
 2026-10-20 22:24:42.527 MSK [8484] LOG:  checkpoint starting: shutdown immediate
 2026-10-20 22:24:42.538 MSK [8484] LOG:  checkpoint complete: wrote 2 buffers (0.0%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.002 s, sync=0.002 s, total=0.013 s; sync files=2, longest=0.001 s, average=0.001 s; distance=0 kB, estimate=76896 kB; lsn=0/BCA3C38, redo lsn=0/BCA3C38
 2026-10-20 22:24:42.555 MSK [18904] LOG:  database system is shut down
+2026-11-27 17:42:57.135 MSK [37056] LOG:  starting PostgreSQL 17.4 on x86_64-windows, compiled by msvc-19.42.34436, 64-bit
+2026-11-27 17:42:57.135 MSK [37056] LOG:  listening on IPv4 address "127.0.0.1", port 5525
+2026-11-27 17:42:57.353 MSK [41372] LOG:  database system was shut down at 2026-10-20 22:24:42 MSK
+2026-11-27 17:42:57.458 MSK [37056] LOG:  database system is ready to accept connections
+2026-11-27 17:42:57.653 MSK [40300] LOG:  checkpoint starting: immediate force wait
+2026-11-27 17:42:57.660 MSK [40300] LOG:  checkpoint complete: wrote 5 buffers (0.0%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.002 s, sync=0.002 s, total=0.008 s; sync files=4, longest=0.001 s, average=0.001 s; distance=5 kB, estimate=5 kB; lsn=0/BCA51E8, redo lsn=0/BCA5190
+2026-11-27 17:43:04.384 MSK [42452] ERROR:  conflicting key value violates exclusion constraint "ex_appointment_overlap"
+2026-11-27 17:43:04.384 MSK [42452] DETAIL:  Key (master_id, slot)=(1, ["2026-11-28 09:15:00","2026-11-28 10:00:00")) conflicts with existing key (master_id, slot)=(1, ["2026-11-28 09:00:00","2026-11-28 09:45:00")).
+2026-11-27 17:43:04.384 MSK [42452] CONTEXT:  SQL statement "INSERT INTO beauty.appointment(client_user_id,master_id,salon_service_id,start_at,service_name_snapshot,price_snapshot,duration_snapshot)
+	 VALUES(p_client,p_master,p_service,p_start,s.name,s.price,s.duration_minutes) RETURNING appointment_id"
+	PL/pgSQL function book_appointment(bigint,bigint,bigint,timestamp without time zone,numeric,integer) line 7 at SQL statement
+2026-11-27 17:43:04.384 MSK [42452] STATEMENT:  SELECT beauty.book_appointment(10001,1,1,beauty.local_now()::date+1+time '09:15',725,45);
+2026-11-27 17:43:04.507 MSK [30424] ERROR:  Appointment does not fit one working interval
+2026-11-27 17:43:04.507 MSK [30424] CONTEXT:  PL/pgSQL function trg_appointment() line 21 at RAISE
+	SQL statement "INSERT INTO beauty.appointment(client_user_id,master_id,salon_service_id,start_at,service_name_snapshot,price_snapshot,duration_snapshot)
+	 VALUES(p_client,p_master,p_service,p_start,s.name,s.price,s.duration_minutes) RETURNING appointment_id"
+	PL/pgSQL function book_appointment(bigint,bigint,bigint,timestamp without time zone,numeric,integer) line 7 at SQL statement
+2026-11-27 17:43:04.507 MSK [30424] STATEMENT:  SELECT beauty.book_appointment(10001,3,3,beauty.local_now()::date+1+time '12:45',1125,35);
+2026-11-27 17:43:04.740 MSK [42056] ERROR:  new row for relation "appointment" violates check constraint "ck_start_grid"
+2026-11-27 17:43:04.740 MSK [42056] DETAIL:  Failing row contains (50009, 10001, 3, 3, 2026-11-28 10:05:00, Стрижка базовый, 1125.00, 35, 2026-11-28 10:40:00, ["2026-11-28 10:05:00","2026-11-28 10:40:00"), CONFIRMED, 2026-11-27 17:43:04.735978, null, null, null, null, null).
+2026-11-27 17:43:04.740 MSK [42056] CONTEXT:  SQL statement "INSERT INTO beauty.appointment(client_user_id,master_id,salon_service_id,start_at,service_name_snapshot,price_snapshot,duration_snapshot)
+	 VALUES(p_client,p_master,p_service,p_start,s.name,s.price,s.duration_minutes) RETURNING appointment_id"
+	PL/pgSQL function book_appointment(bigint,bigint,bigint,timestamp without time zone,numeric,integer) line 7 at SQL statement
+2026-11-27 17:43:04.740 MSK [42056] STATEMENT:  SELECT beauty.book_appointment(10001,3,3,beauty.local_now()::date+1+time '10:05',1125,35);
+2026-11-27 17:43:04.869 MSK [21548] ERROR:  Appointment is outside the 30-day horizon
+2026-11-27 17:43:04.869 MSK [21548] CONTEXT:  PL/pgSQL function trg_appointment() line 17 at RAISE
+	SQL statement "INSERT INTO beauty.appointment(client_user_id,master_id,salon_service_id,start_at,service_name_snapshot,price_snapshot,duration_snapshot)
+	 VALUES(p_client,p_master,p_service,p_start,s.name,s.price,s.duration_minutes) RETURNING appointment_id"
+	PL/pgSQL function book_appointment(bigint,bigint,bigint,timestamp without time zone,numeric,integer) line 7 at SQL statement
+2026-11-27 17:43:04.869 MSK [21548] STATEMENT:  SELECT beauty.book_appointment(10001,3,3,beauty.local_now()::date-1+time '14:00',1125,35);
+2026-11-27 17:43:04.994 MSK [40840] ERROR:  Appointment is outside the 30-day horizon
+2026-11-27 17:43:04.994 MSK [40840] CONTEXT:  PL/pgSQL function trg_appointment() line 17 at RAISE
+	SQL statement "INSERT INTO beauty.appointment(client_user_id,master_id,salon_service_id,start_at,service_name_snapshot,price_snapshot,duration_snapshot)
+	 VALUES(p_client,p_master,p_service,p_start,s.name,s.price,s.duration_minutes) RETURNING appointment_id"
+	PL/pgSQL function book_appointment(bigint,bigint,bigint,timestamp without time zone,numeric,integer) line 7 at SQL statement
+2026-11-27 17:43:04.994 MSK [40840] STATEMENT:  SELECT beauty.book_appointment(10001,3,3,beauty.local_now()::date+30+time '10:00',1125,35);
+2026-11-27 17:43:05.200 MSK [40364] ERROR:  Actor has no permission
+2026-11-27 17:43:05.200 MSK [40364] CONTEXT:  PL/pgSQL function require_actor(bigint,text[]) line 4 at RAISE
+	SQL statement "SELECT beauty.require_actor(p_client,ARRAY['CLIENT'])"
+	PL/pgSQL function book_appointment(bigint,bigint,bigint,timestamp without time zone,numeric,integer) line 2 at PERFORM
+2026-11-27 17:43:05.200 MSK [40364] STATEMENT:  SELECT beauty.book_appointment(1001,3,3,beauty.local_now()::date+1+time '10:00',1125,35);
+2026-11-27 17:43:05.304 MSK [31228] ERROR:  Salon, master or service is unavailable
+2026-11-27 17:43:05.304 MSK [31228] CONTEXT:  PL/pgSQL function trg_appointment() line 15 at RAISE
+	SQL statement "INSERT INTO beauty.appointment(client_user_id,master_id,salon_service_id,start_at,service_name_snapshot,price_snapshot,duration_snapshot)
+	 VALUES(p_client,p_master,p_service,p_start,s.name,s.price,s.duration_minutes) RETURNING appointment_id"
+	PL/pgSQL function book_appointment(bigint,bigint,bigint,timestamp without time zone,numeric,integer) line 7 at SQL statement
+2026-11-27 17:43:05.304 MSK [31228] STATEMENT:  SELECT beauty.book_appointment(10001,500,595,beauty.local_now()::date+1+time '10:00',700,45);
+2026-11-27 17:43:05.418 MSK [37656] ERROR:  Appointment belongs to another actor
+2026-11-27 17:43:05.418 MSK [37656] CONTEXT:  PL/pgSQL function cancel_appointment(bigint,bigint,text) line 7 at RAISE
+2026-11-27 17:43:05.418 MSK [37656] STATEMENT:  SELECT beauty.cancel_appointment(10002,50003);
+2026-11-27 17:43:05.519 MSK [42308] ERROR:  Appointment belongs to another actor
+2026-11-27 17:43:05.519 MSK [42308] CONTEXT:  PL/pgSQL function cancel_appointment(bigint,bigint,text) line 7 at RAISE
+2026-11-27 17:43:05.519 MSK [42308] STATEMENT:  SELECT beauty.cancel_appointment(1002,50003,'reason');
+2026-11-27 17:43:05.722 MSK [8360] ERROR:  Cancellation reason is required
+2026-11-27 17:43:05.722 MSK [8360] CONTEXT:  PL/pgSQL function trg_appointment() line 40 at RAISE
+	SQL statement "UPDATE beauty.appointment SET status='CANCELLED',cancelled_at=beauty.local_now(),cancelled_by_user_id=p_actor,cancellation_reason=p_reason WHERE appointment_id=p_appointment"
+	PL/pgSQL function cancel_appointment(bigint,bigint,text) line 9 at SQL statement
+2026-11-27 17:43:05.722 MSK [8360] STATEMENT:  SELECT beauty.cancel_appointment(2001,50003);
+2026-11-27 17:43:05.817 MSK [8812] ERROR:  A started appointment cannot be cancelled
+2026-11-27 17:43:05.817 MSK [8812] CONTEXT:  PL/pgSQL function trg_appointment() line 35 at RAISE
+	SQL statement "UPDATE beauty.appointment SET status='CANCELLED',cancelled_at=beauty.local_now(),cancelled_by_user_id=p_actor,cancellation_reason=p_reason WHERE appointment_id=p_appointment"
+	PL/pgSQL function cancel_appointment(bigint,bigint,text) line 9 at SQL statement
+2026-11-27 17:43:05.817 MSK [8812] STATEMENT:  SELECT beauty.cancel_appointment(1001,50001,'reason');
+2026-11-27 17:43:06.022 MSK [42876] ERROR:  Appointment has not ended
+2026-11-27 17:43:06.022 MSK [42876] CONTEXT:  PL/pgSQL function trg_appointment() line 44 at RAISE
+	SQL statement "UPDATE beauty.appointment SET status=p_result,result_marked_at=beauty.local_now(),result_marked_by_user_id=p_actor WHERE appointment_id=p_appointment"
+	PL/pgSQL function mark_visit(bigint,bigint,text) line 4 at SQL statement
+2026-11-27 17:43:06.022 MSK [42876] STATEMENT:  CALL beauty.mark_visit(2001,50003,'COMPLETED');
+2026-11-27 17:43:06.209 MSK [9296] ERROR:  Review requires a completed visit
+2026-11-27 17:43:06.209 MSK [9296] CONTEXT:  PL/pgSQL function trg_review() line 8 at RAISE
+	SQL statement "INSERT INTO beauty.review(appointment_id,target_type,rating,text) VALUES(p_appointment,p_target,p_rating,p_text) RETURNING review_id"
+	PL/pgSQL function add_review(bigint,bigint,text,smallint,text) line 4 at SQL statement
+2026-11-27 17:43:06.209 MSK [9296] STATEMENT:  SELECT beauty.add_review(10001,50002,'SALON',4::smallint);
+2026-11-27 17:43:06.319 MSK [39340] ERROR:  Invalid or terminal status transition
+2026-11-27 17:43:06.319 MSK [39340] CONTEXT:  PL/pgSQL function trg_appointment() line 29 at RAISE
+	SQL statement "UPDATE beauty.appointment SET status=p_result,result_marked_at=beauty.local_now(),result_marked_by_user_id=p_actor WHERE appointment_id=p_appointment"
+	PL/pgSQL function mark_visit(bigint,bigint,text) line 4 at SQL statement
+2026-11-27 17:43:06.319 MSK [39340] STATEMENT:  CALL beauty.mark_visit(2001,501,'NO_SHOW');
+2026-11-27 17:43:06.556 MSK [42748] ERROR:  Service terms changed; confirm again
+2026-11-27 17:43:06.556 MSK [42748] CONTEXT:  PL/pgSQL function book_appointment(bigint,bigint,bigint,timestamp without time zone,numeric,integer) line 6 at RAISE
+2026-11-27 17:43:06.556 MSK [42748] STATEMENT:  SELECT beauty.book_appointment(10001,1,1,beauty.local_now()::date+1+time '10:00',725,45);
+2026-11-27 17:43:06.645 MSK [40852] ERROR:  Change would invalidate a future appointment
+2026-11-27 17:43:06.645 MSK [40852] CONTEXT:  PL/pgSQL function trg_future_guard() line 15 at RAISE
+2026-11-27 17:43:06.645 MSK [40852] STATEMENT:  UPDATE beauty.master SET is_active=false WHERE master_id=1;
+2026-11-27 17:43:06.831 MSK [14660] ERROR:  Change would invalidate a future appointment
+2026-11-27 17:43:06.831 MSK [14660] CONTEXT:  PL/pgSQL function trg_future_guard() line 15 at RAISE
+2026-11-27 17:43:06.831 MSK [14660] STATEMENT:  UPDATE beauty.salon_service SET is_active=false WHERE salon_service_id=1;
+2026-11-27 17:43:06.916 MSK [23580] ERROR:  Change would invalidate a future appointment
+2026-11-27 17:43:06.916 MSK [23580] CONTEXT:  PL/pgSQL function trg_future_guard() line 15 at RAISE
+	SQL statement "INSERT INTO beauty.master_service(master_id,salon_service_id,is_active) VALUES(p_master,p_service,p_active)
+	 ON CONFLICT(master_id,salon_service_id) DO UPDATE SET is_active=excluded.is_active"
+	PL/pgSQL function set_master_service(bigint,bigint,bigint,boolean) line 4 at SQL statement
+2026-11-27 17:43:06.916 MSK [23580] STATEMENT:  CALL beauty.set_master_service(1001,1,1,false);
+2026-11-27 17:43:07.001 MSK [40624] ERROR:  Change would invalidate a future appointment
+2026-11-27 17:43:07.001 MSK [40624] CONTEXT:  PL/pgSQL function trg_future_guard() line 15 at RAISE
+2026-11-27 17:43:07.001 MSK [40624] STATEMENT:  UPDATE beauty.work_interval SET start_time='10:00' WHERE master_id=1 AND work_date=beauty.local_now()::date+1 AND start_time='09:00';
+2026-11-27 17:43:07.189 MSK [31504] ERROR:  Change would invalidate a future appointment
+2026-11-27 17:43:07.189 MSK [31504] CONTEXT:  PL/pgSQL function trg_future_guard() line 15 at RAISE
+2026-11-27 17:43:07.189 MSK [31504] STATEMENT:  DELETE FROM beauty.work_interval WHERE master_id=1 AND work_date=beauty.local_now()::date+1 AND start_time='09:00';
+2026-11-27 17:43:07.475 MSK [42644] ERROR:  conflicting key value violates exclusion constraint "ex_work_overlap"
+2026-11-27 17:43:07.475 MSK [42644] DETAIL:  Key (master_id, slot)=(3, ["2026-11-28 12:00:00","2026-11-28 14:00:00")) conflicts with existing key (master_id, slot)=(3, ["2026-11-28 09:00:00","2026-11-28 13:00:00")).
+2026-11-27 17:43:07.475 MSK [42644] CONTEXT:  SQL statement "INSERT INTO beauty.work_interval(master_id,work_date,start_time,end_time) VALUES(p_master,p_date,p_start,p_end) RETURNING work_interval_id"
+	PL/pgSQL function save_work_interval(bigint,bigint,date,time without time zone,time without time zone,bigint) line 4 at SQL statement
+2026-11-27 17:43:07.475 MSK [42644] STATEMENT:  SELECT beauty.save_work_interval(1001,3,beauty.local_now()::date+1,time '12:00',time '14:00');
+2026-11-27 17:43:07.574 MSK [42668] ERROR:  Master and service must belong to the same salon
+2026-11-27 17:43:07.574 MSK [42668] CONTEXT:  PL/pgSQL function trg_membership() line 14 at RAISE
+	SQL statement "INSERT INTO beauty.master_service(master_id,salon_service_id,is_active) VALUES(p_master,p_service,p_active)
+	 ON CONFLICT(master_id,salon_service_id) DO UPDATE SET is_active=excluded.is_active"
+	PL/pgSQL function set_master_service(bigint,bigint,bigint,boolean) line 4 at SQL statement
+2026-11-27 17:43:07.574 MSK [42668] STATEMENT:  CALL beauty.set_master_service(1001,1,7,true);
+2026-11-27 17:43:07.769 MSK [40740] ERROR:  duplicate key value violates unique constraint "salon_owner_user_id_key"
+2026-11-27 17:43:07.769 MSK [40740] DETAIL:  Key (owner_user_id)=(1001) already exists.
+2026-11-27 17:43:07.769 MSK [40740] CONTEXT:  SQL statement "INSERT INTO beauty.salon(owner_user_id,district_id,name,address,latitude,longitude,phone,opening_hours)
+	 VALUES(p_owner,p_district,p_name,p_address,p_lat,p_lon,p_phone,p_hours) RETURNING salon_id"
+	PL/pgSQL function create_salon(bigint,bigint,text,text,numeric,numeric,text,text) line 3 at SQL statement
+2026-11-27 17:43:07.769 MSK [40740] STATEMENT:  SELECT beauty.create_salon(1001,1,'extra','address',59,30,'phone','hours');
+2026-11-27 17:43:07.958 MSK [42652] ERROR:  Salon owner must have OWNER role
+2026-11-27 17:43:07.958 MSK [42652] CONTEXT:  PL/pgSQL function trg_membership() line 5 at RAISE
+2026-11-27 17:43:07.958 MSK [42652] STATEMENT:  INSERT INTO beauty.salon(owner_user_id,district_id,name,address,latitude,longitude,phone,opening_hours) VALUES(10001,1,'bad','a',59,30,'p','h');
+2026-11-27 17:43:08.046 MSK [40604] ERROR:  User identity and role are immutable
+2026-11-27 17:43:08.046 MSK [40604] CONTEXT:  PL/pgSQL function trg_identity() line 4 at RAISE
+2026-11-27 17:43:08.046 MSK [40604] STATEMENT:  UPDATE beauty.user_account SET role='MASTER' WHERE user_id=10001;
+2026-11-27 17:43:08.240 MSK [14816] ERROR:  Master identity is immutable
+2026-11-27 17:43:08.240 MSK [14816] CONTEXT:  PL/pgSQL function trg_identity() line 8 at RAISE
+2026-11-27 17:43:08.240 MSK [14816] STATEMENT:  UPDATE beauty.master SET salon_id=2 WHERE master_id=1;
+2026-11-27 17:43:08.436 MSK [35812] ERROR:  Visit belongs to another client
+2026-11-27 17:43:08.436 MSK [35812] CONTEXT:  PL/pgSQL function add_review(bigint,bigint,text,smallint,text) line 3 at RAISE
+2026-11-27 17:43:08.436 MSK [35812] STATEMENT:  SELECT beauty.add_review(10001,501,'SALON',5::smallint);
+2026-11-27 17:43:08.532 MSK [41796] ERROR:  new row for relation "review" violates check constraint "review_rating_check"
+2026-11-27 17:43:08.532 MSK [41796] DETAIL:  Failing row contains (12004, 501, SALON, 6, null, PUBLISHED, 2026-11-27 17:43:08.532245).
+2026-11-27 17:43:08.532 MSK [41796] CONTEXT:  SQL statement "INSERT INTO beauty.review(appointment_id,target_type,rating,text) VALUES(p_appointment,p_target,p_rating,p_text) RETURNING review_id"
+	PL/pgSQL function add_review(bigint,bigint,text,smallint,text) line 4 at SQL statement
+2026-11-27 17:43:08.532 MSK [41796] STATEMENT:  SELECT beauty.add_review(10502,501,'SALON',6::smallint);
+2026-11-27 17:43:08.651 MSK [24708] ERROR:  duplicate key value violates unique constraint "review_appointment_id_target_type_key"
+2026-11-27 17:43:08.651 MSK [24708] DETAIL:  Key (appointment_id, target_type)=(501, SALON) already exists.
+2026-11-27 17:43:08.651 MSK [24708] CONTEXT:  SQL statement "INSERT INTO beauty.review(appointment_id,target_type,rating,text) VALUES(p_appointment,p_target,p_rating,p_text) RETURNING review_id"
+	PL/pgSQL function add_review(bigint,bigint,text,smallint,text) line 4 at SQL statement
+2026-11-27 17:43:08.651 MSK [24708] STATEMENT:  SELECT beauty.add_review(10502,501,'SALON',5::smallint);
+2026-11-27 17:43:08.765 MSK [42932] ERROR:  Appointments are historical records
+2026-11-27 17:43:08.765 MSK [42932] CONTEXT:  PL/pgSQL function trg_appointment() line 4 at RAISE
+2026-11-27 17:43:08.765 MSK [42932] STATEMENT:  DELETE FROM beauty.appointment WHERE appointment_id=50005;
+2026-11-27 17:43:08.921 MSK [40304] ERROR:  Review content is immutable
+2026-11-27 17:43:08.921 MSK [40304] CONTEXT:  PL/pgSQL function trg_review() line 6 at RAISE
+2026-11-27 17:43:08.921 MSK [40304] STATEMENT:  UPDATE beauty.review SET text='changed' WHERE review_id=2;
+2026-11-27 17:43:09.038 MSK [42216] ERROR:  Actor has no permission
+2026-11-27 17:43:09.038 MSK [42216] CONTEXT:  PL/pgSQL function require_actor(bigint,text[]) line 4 at RAISE
+	SQL statement "SELECT beauty.require_actor(p_admin,ARRAY['ADMIN'])"
+	PL/pgSQL function moderate(bigint,text,bigint,text,text,text) line 2 at PERFORM
+2026-11-27 17:43:09.038 MSK [42216] STATEMENT:  SELECT beauty.moderate(1001,'SALON',1,'UNPUBLISH','reason');
+2026-11-27 17:43:09.241 MSK [41108] ERROR:  Invalid moderation target/action/state
+2026-11-27 17:43:09.241 MSK [41108] CONTEXT:  PL/pgSQL function trg_moderation() line 23 at RAISE
+	SQL statement "INSERT INTO beauty.moderation_decision(admin_user_id,target_user_id,target_salon_id,target_master_id,target_review_id,photo_path,action,reason)
+	 VALUES(p_admin,CASE WHEN p_kind='USER' THEN p_target END,CASE WHEN p_kind='SALON' THEN p_target END,
+	 CASE WHEN p_kind='MASTER' THEN p_target END,CASE WHEN p_kind='REVIEW' THEN p_target END,p_photo_path,p_action,p_reason) RETURNING decision_id"
+	PL/pgSQL function moderate(bigint,text,bigint,text,text,text) line 4 at SQL statement
+2026-11-27 17:43:09.241 MSK [41108] STATEMENT:  SELECT beauty.moderate(1,'SALON',1,'HIDE','reason','missing.png');
+2026-11-27 17:43:09.418 MSK [24804] ERROR:  Work belongs to another actor
+2026-11-27 17:43:09.418 MSK [24804] CONTEXT:  PL/pgSQL function put_photo(bigint,text,bigint,text,text,integer,text,integer) line 7 at RAISE
+2026-11-27 17:43:09.418 MSK [24804] STATEMENT:  CALL beauty.put_photo(1002,'MASTER',1,'x.png','',0,'image/png',100);
+2026-11-27 17:43:09.517 MSK [41900] ERROR:  new row for relation "salon_photo" violates check constraint "salon_photo_byte_size_check"
+2026-11-27 17:43:09.517 MSK [41900] DETAIL:  Failing row contains (1, x.png, , 0, PUBLISHED, image/png, 5242881, 2026-11-27 17:43:09.516411).
+2026-11-27 17:43:09.517 MSK [41900] CONTEXT:  SQL statement "INSERT INTO beauty.salon_photo(salon_id,file_path,caption,sort_order,mime_type,byte_size) VALUES(p_target,p_path,p_caption,p_order,p_mime,p_bytes)"
+	PL/pgSQL function put_photo(bigint,text,bigint,text,text,integer,text,integer) line 5 at SQL statement
+2026-11-27 17:43:09.517 MSK [41900] STATEMENT:  CALL beauty.put_photo(1001,'SALON',1,'x.png','',0,'image/png',5242881);
+2026-11-27 17:43:09.643 MSK [37204] ERROR:  new row for relation "salon_photo" violates check constraint "salon_photo_mime_type_check"
+2026-11-27 17:43:09.643 MSK [37204] DETAIL:  Failing row contains (1, x.svg, , 0, PUBLISHED, image/svg+xml, 100, 2026-11-27 17:43:09.642596).
+2026-11-27 17:43:09.643 MSK [37204] CONTEXT:  SQL statement "INSERT INTO beauty.salon_photo(salon_id,file_path,caption,sort_order,mime_type,byte_size) VALUES(p_target,p_path,p_caption,p_order,p_mime,p_bytes)"
+	PL/pgSQL function put_photo(bigint,text,bigint,text,text,integer,text,integer) line 5 at SQL statement
+2026-11-27 17:43:09.643 MSK [37204] STATEMENT:  CALL beauty.put_photo(1001,'SALON',1,'x.svg','',0,'image/svg+xml',100);
+2026-11-27 17:43:10.221 MSK [42992] ERROR:  Appointment belongs to another actor
+2026-11-27 17:43:10.221 MSK [42992] CONTEXT:  PL/pgSQL function cancel_appointment(bigint,bigint,text) line 7 at RAISE
+2026-11-27 17:43:10.221 MSK [42992] STATEMENT:  SELECT beauty.cancel_appointment(1,50003,'exception');
+2026-11-27 17:43:10.545 MSK [19956] ERROR:  new row for relation "user_account" violates check constraint "ck_password"
+2026-11-27 17:43:10.545 MSK [19956] DETAIL:  Failing row contains (15001, nopassword@example.test, null, bad, CLIENT, ACTIVE, 2026-11-27 17:43:10.54511).
+2026-11-27 17:43:10.545 MSK [19956] STATEMENT:  INSERT INTO beauty.user_account(email,display_name,role) VALUES('nopassword@example.test','bad','CLIENT');
+2026-11-27 17:43:10.778 MSK [42948] ERROR:  new row for relation "user_account" violates check constraint "ck_invited_role"
+2026-11-27 17:43:10.778 MSK [42948] DETAIL:  Failing row contains (15002, invalid-invited@example.test, non-null, bad, CLIENT, INVITED, 2026-11-27 17:43:10.778317).
+2026-11-27 17:43:10.778 MSK [42948] STATEMENT:  INSERT INTO beauty.user_account(email,display_name,password_hash,role,account_status) VALUES('invalid-invited@example.test','bad','non-null','CLIENT','INVITED');
+2026-11-27 17:43:10.885 MSK [42204] ERROR:  A new invitation requires a pending master account
+2026-11-27 17:43:10.885 MSK [42204] CONTEXT:  PL/pgSQL function trg_membership() line 21 at RAISE
+2026-11-27 17:43:10.885 MSK [42204] STATEMENT:  INSERT INTO beauty.master_invitation(master_id,created_by_user_id,token_hash,expires_at) VALUES(1,1001,'invalid-active-invitation',beauty.local_now()+interval '2 days');
+2026-11-27 17:43:11.237 MSK [42208] ERROR:  duplicate key value violates unique constraint "uq_user_email"
+2026-11-27 17:43:11.237 MSK [42208] DETAIL:  Key (email)=(client1@example.test) already exists.
+2026-11-27 17:43:11.237 MSK [42208] CONTEXT:  SQL statement "INSERT INTO beauty.user_account(email,display_name,password_hash,role) VALUES(lower(btrim(p_email)),p_name,public.crypt(p_password,public.gen_salt('bf',12)),p_role) RETURNING user_id"
+	PL/pgSQL function register_user(text,text,text,text) line 5 at SQL statement
+2026-11-27 17:43:11.237 MSK [42208] STATEMENT:  SELECT beauty.register_user('CLIENT1@EXAMPLE.TEST','duplicate','long-demo-password','CLIENT');
+2026-11-27 17:43:11.848 MSK [36536] ERROR:  Public registration supports CLIENT or OWNER
+2026-11-27 17:43:11.848 MSK [36536] CONTEXT:  PL/pgSQL function register_user(text,text,text,text) line 3 at RAISE
+2026-11-27 17:43:11.848 MSK [36536] STATEMENT:  SELECT beauty.register_user('new@example.test','New','long-demo-password','ADMIN');
+2026-11-27 17:43:11.952 MSK [42416] ERROR:  duplicate key value violates unique constraint "uq_user_email"
+2026-11-27 17:43:11.952 MSK [42416] DETAIL:  Key (email)=(client1@example.test) already exists.
+2026-11-27 17:43:11.952 MSK [42416] CONTEXT:  SQL statement "INSERT INTO beauty.user_account(email,display_name,role,account_status) VALUES(lower(btrim(p_email)),p_name,'MASTER','INVITED') RETURNING user_id"
+	PL/pgSQL function invite_master(bigint,bigint,text,text) line 4 at SQL statement
+2026-11-27 17:43:11.952 MSK [42416] STATEMENT:  SELECT * FROM beauty.invite_master(1001,1,'client1@example.test','bad');
+2026-11-27 17:43:12.462 MSK [42200] ERROR:  Invitation is invalid or expired
+2026-11-27 17:43:12.462 MSK [42200] CONTEXT:  PL/pgSQL function accept_invitation(text,text) line 5 at RAISE
+2026-11-27 17:43:12.462 MSK [42200] STATEMENT:  SELECT beauty.accept_invitation('expired-token','long-demo-password');
+2026-11-27 17:43:12.557 MSK [42140] ERROR:  permission denied for table user_account
+2026-11-27 17:43:12.557 MSK [42140] STATEMENT:  SELECT password_hash FROM beauty.user_account;
+2026-11-27 17:43:12.664 MSK [42936] ERROR:  permission denied for function lock_writes
+2026-11-27 17:43:12.664 MSK [42936] STATEMENT:  SELECT beauty.lock_writes();
+2026-11-27 17:43:12.875 MSK [37756] ERROR:  permission denied for schema beauty at character 15
+2026-11-27 17:43:12.875 MSK [37756] STATEMENT:  SELECT * FROM beauty.search_salons();
+2026-11-27 17:43:13.190 MSK [15192] ERROR:  Invalid search parameters
+2026-11-27 17:43:13.190 MSK [15192] CONTEXT:  PL/pgSQL function search_salons(bigint,bigint,numeric,numeric,date,numeric,numeric,numeric,numeric,numeric,numeric,numeric,text) line 7 at RAISE
+2026-11-27 17:43:13.190 MSK [15192] STATEMENT:  SELECT * FROM beauty.search_salons(p_district=>1,p_lat=>59.9,p_lon=>30.3,p_radius=>3);
+2026-11-27 17:43:13.940 MSK [28940] ERROR:  Business writes require READ COMMITTED
+2026-11-27 17:43:13.940 MSK [28940] CONTEXT:  PL/pgSQL function lock_writes() line 4 at RAISE
+	SQL statement "SELECT beauty.lock_writes()"
+	PL/pgSQL function trg_lock() line 1 at PERFORM
+2026-11-27 17:43:13.940 MSK [28940] STATEMENT:  UPDATE beauty.master SET experience_description='test' WHERE master_id=3;
+2026-11-27 17:43:16.191 MSK [6096] ERROR:  conflicting key value violates exclusion constraint "ex_appointment_overlap"
+2026-11-27 17:43:16.191 MSK [6096] DETAIL:  Key (master_id, slot)=(3, ["2026-11-28 10:00:00","2026-11-28 10:35:00")) conflicts with existing key (master_id, slot)=(3, ["2026-11-28 10:00:00","2026-11-28 10:35:00")).
+2026-11-27 17:43:16.191 MSK [6096] CONTEXT:  SQL statement "INSERT INTO beauty.appointment(client_user_id,master_id,salon_service_id,start_at,service_name_snapshot,price_snapshot,duration_snapshot)
+	 VALUES(p_client,p_master,p_service,p_start,s.name,s.price,s.duration_minutes) RETURNING appointment_id"
+	PL/pgSQL function book_appointment(bigint,bigint,bigint,timestamp without time zone,numeric,integer) line 7 at SQL statement
+2026-11-27 17:43:16.191 MSK [6096] STATEMENT:  SELECT beauty.book_appointment(10002,3,3,(beauty.local_now()::date+1)+time '10:00',1125,35);
+2026-11-27 17:43:18.401 MSK [40872] ERROR:  Change would invalidate a future appointment
+2026-11-27 17:43:18.401 MSK [40872] CONTEXT:  PL/pgSQL function trg_future_guard() line 15 at RAISE
+2026-11-27 17:43:18.401 MSK [40872] STATEMENT:  UPDATE beauty.work_interval SET start_time='11:00' WHERE master_id=4 AND work_date=beauty.local_now()::date+1 AND start_time='09:00';
+2026-11-27 17:43:20.632 MSK [28764] ERROR:  duplicate key value violates unique constraint "review_appointment_id_target_type_key"
+2026-11-27 17:43:20.632 MSK [28764] DETAIL:  Key (appointment_id, target_type)=(40001, MASTER) already exists.
+2026-11-27 17:43:20.632 MSK [28764] CONTEXT:  SQL statement "INSERT INTO beauty.review(appointment_id,target_type,rating,text) VALUES(p_appointment,p_target,p_rating,p_text) RETURNING review_id"
+	PL/pgSQL function add_review(bigint,bigint,text,smallint,text) line 4 at SQL statement
+2026-11-27 17:43:20.632 MSK [28764] STATEMENT:  SELECT beauty.add_review(10002,40001,'MASTER',4::smallint,'race');
+2026-11-27 17:43:23.068 MSK [42528] ERROR:  Invitation is invalid or expired
+2026-11-27 17:43:23.068 MSK [42528] CONTEXT:  PL/pgSQL function accept_invitation(text,text) line 5 at RAISE
+2026-11-27 17:43:23.068 MSK [42528] STATEMENT:  SELECT beauty.accept_invitation('demo-invitation-to-reissue','concurrent-password-2026');
+2026-11-27 17:43:25.534 MSK [40300] LOG:  checkpoint starting: immediate force wait
+2026-11-27 17:43:25.872 MSK [40300] LOG:  checkpoint complete: wrote 5413 buffers (33.0%); 0 WAL file(s) added, 0 removed, 6 recycled; write=0.107 s, sync=0.206 s, total=0.339 s; sync files=414, longest=0.007 s, average=0.001 s; distance=85402 kB, estimate=85402 kB; lsn=0/1100BDB0, redo lsn=0/1100BD58
+2026-11-27 17:43:26.309 MSK [37056] LOG:  received fast shutdown request
+2026-11-27 17:43:26.310 MSK [37056] LOG:  aborting any active transactions
+2026-11-27 17:43:26.317 MSK [37056] LOG:  background worker "logical replication launcher" (PID 34988) exited with exit code 1
+2026-11-27 17:43:26.318 MSK [40300] LOG:  shutting down
+2026-11-27 17:43:26.319 MSK [40300] LOG:  checkpoint starting: shutdown immediate
+2026-11-27 17:43:26.329 MSK [40300] LOG:  checkpoint complete: wrote 2 buffers (0.0%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.002 s, sync=0.002 s, total=0.012 s; sync files=2, longest=0.001 s, average=0.001 s; distance=0 kB, estimate=76862 kB; lsn=0/1100BEB8, redo lsn=0/1100BEB8
+2026-11-27 17:43:26.352 MSK [37056] LOG:  database system is shut down

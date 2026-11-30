@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>信息系统 · 答辩资料</title>
+<style>
+  :root {
+    color-scheme: light;
+    --ink: #20242a;
+    --muted: #505c6b;
+    --line: #dce0e5;
+    --panel: #f6f8fa;
+    --link: #155397;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: #fff;
+    color: var(--ink);
+    font: 16px/1.5 "Segoe UI", "Microsoft YaHei", system-ui, sans-serif;
+  }
+  .page {
+    display: grid;
+    height: 100dvh;
+    grid-template: "header header" auto "reader course" minmax(0, 1fr) /
+      minmax(0, 1fr) clamp(176px, 18vw, 238px);
+  }
+  header {
+    grid-area: header;
+    padding: 10px 20px;
+    border-bottom: 1px solid var(--line);
+    font-weight: 700;
+  }
+  main {
+    grid-area: reader;
+    min-width: 0;
+    min-height: 0;
+  }
+  iframe {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+  nav {
+    grid-area: course;
+    overflow: auto;
+    padding: 16px;
+    background: var(--panel);
+    border-left: 1px solid var(--line);
+  }
+  summary { cursor: pointer; font-weight: 700; }
+  .experiment { margin: 10px 0 0 8px; }
+  .experiment summary { font-size: .95rem; }
+  .experiment ul { margin: 3px 0 0 14px; padding: 0; list-style: none; }
+  .experiment p { margin: 3px 0 0 14px; color: var(--muted); font-size: .88rem; }
+  nav a {
+    display: block;
+    padding: 4px 8px;
+    border-radius: 4px;
+    color: var(--link);
+    text-decoration: none;
+    overflow-wrap: anywhere;
+  }
+  nav a:hover { background: #e5edf7; }
+  :focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+  @media (max-width: 900px) {
+    .page {
+      grid-template: "header" auto "course" auto "reader" minmax(0, 1fr) /
+        minmax(0, 1fr);
+    }
+    nav {
+      max-height: 35dvh;
+      padding: 8px 16px;
+      border-left: 0;
+      border-bottom: 1px solid var(--line);
+    }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <header>信息系统 · 答辩资料</header>
+  <nav aria-label="课程目录">
+    <details open>
+      <summary>课程目录</summary>
+      <!-- 复制 details 分组来添加实验。材料链接使用相对于本页的 HTML 路径。 -->
+      <details class="experiment">
+        <summary>实验一</summary>
+        <p>暂无资料</p>
+      </details>
+      <details class="experiment" open>
+        <summary>实验二</summary>
+        <ul>
+          <li><a href="Lab2/实验二答辩稿.html" target="defense-document">理论答辩稿</a></li>
+        </ul>
+      </details>
+    </details>
+  </nav>
+  <main>
+    <!-- src 是首页默认打开的材料。各材料提供自己的左侧目录。 -->
+    <iframe name="defense-document" title="当前答辩资料" src="Lab2/实验二答辩稿.html"></iframe>
+  </main>
+</div>
+</body>
+</html>

@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>信息系统 · 答辩资料</title>
+<style>
+  :root {
+    color-scheme: light dark;
+    --bg: #f6f4ef;
+    --surface: #fffefb;
+    --sunken: #efece4;
+    --ink: #1b2130;
+    --ink-2: #4b5466;
+    --muted: #7b8293;
+    --line: #e3dfd4;
+    --line-strong: #cfc9bb;
+    --accent: #2a5b8c;
+    --accent-ink: #1f4870;
+    --accent-soft: #e6edf5;
+    --sans: "Inter", -apple-system, "Segoe UI", Roboto, "Noto Sans", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    --serif: "Iowan Old Style", "Charter", "Georgia", "Noto Serif", "Songti SC", serif;
+    --mono: "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #14171d; --surface: #1a1e26; --sunken: #222731; --ink: #e7e4dd; --ink-2: #b9b5ac;
+      --muted: #8b909b; --line: #2b303a; --line-strong: #3a404c; --accent: #8fb6de; --accent-ink: #b5cfea; --accent-soft: #223042;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #14171d; --surface: #1a1e26; --sunken: #222731; --ink: #e7e4dd; --ink-2: #b9b5ac;
+    --muted: #8b909b; --line: #2b303a; --line-strong: #3a404c; --accent: #8fb6de; --accent-ink: #b5cfea; --accent-soft: #223042;
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font: 15px/1.5 var(--sans); -webkit-font-smoothing: antialiased;
+  }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+
+  .page {
+    display: grid; height: 100dvh;
+    grid-template: "rail reader" minmax(0, 1fr) / 264px minmax(0, 1fr);
+  }
+
+  /* ---------- course rail ---------- */
+  .rail {
+    grid-area: rail; display: flex; flex-direction: column; min-height: 0;
+    background: var(--surface); border-right: 1px solid var(--line);
+  }
+  .brand { padding: 22px 20px 18px; border-bottom: 1px solid var(--line); }
+  .brand-mark {
+    display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 9px;
+    background: var(--accent); color: var(--surface); font: 600 1rem/1 var(--serif);
+  }
+  .brand h1 { margin: 12px 0 0; font: 600 1.15rem/1.3 var(--serif); }
+  .brand p { margin: 2px 0 0; color: var(--muted); font-size: .82rem; }
+
+  .course { flex: 1; overflow-y: auto; padding: 14px 12px 20px; }
+  .course-label {
+    margin: 4px 10px 8px; font-size: .7rem; letter-spacing: .12em; text-transform: uppercase;
+    color: var(--muted); font-weight: 650;
+  }
+  .experiment { margin: 2px 0; border-radius: 10px; }
+  .experiment > summary {
+    list-style: none; cursor: pointer; display: flex; align-items: center; gap: 10px;
+    padding: 9px 10px; border-radius: 10px; font-weight: 600;
+  }
+  .experiment > summary::-webkit-details-marker { display: none; }
+  .experiment > summary:hover { background: var(--sunken); }
+  .experiment > summary .idx {
+    width: 26px; height: 26px; border-radius: 7px; display: grid; place-items: center;
+    font: 600 .78rem/1 var(--mono); background: var(--sunken); color: var(--ink-2);
+  }
+  .experiment > summary .name { flex: 1; }
+  .experiment > summary .count { font-size: .74rem; color: var(--muted); font-weight: 500; }
+  .experiment > summary::after {
+    content: ""; width: 6px; height: 6px; margin-right: 4px;
+    border-right: 1.5px solid var(--muted); border-bottom: 1.5px solid var(--muted);
+    transform: rotate(-45deg); transition: transform .2s;
+  }
+  .experiment[open] > summary::after { transform: rotate(45deg); }
+  .experiment.empty > summary { color: var(--muted); }
+  .experiment ul { list-style: none; margin: 2px 0 8px; padding: 0 0 0 36px; }
+  .experiment p { margin: 2px 0 10px 46px; color: var(--muted); font-size: .84rem; }
+  .experiment a {
+    display: block; position: relative; padding: 7px 10px; border-radius: 8px;
+    color: var(--ink-2); text-decoration: none; font-size: .9rem; overflow-wrap: anywhere;
+  }
+  .experiment a:hover { background: var(--sunken); color: var(--ink); }
+  .experiment a.active { background: var(--accent-soft); color: var(--accent-ink); font-weight: 600; }
+  .experiment a.active::before {
+    content: ""; position: absolute; left: -10px; top: 9px; bottom: 9px; width: 3px; border-radius: 2px; background: var(--accent);
+  }
+  .rail-foot { padding: 12px 20px 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: .76rem; }
+
+  /* ---------- reader ---------- */
+  .reader { grid-area: reader; display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+  .bar {
+    display: flex; align-items: center; gap: 12px; padding: 10px 18px;
+    background: var(--surface); border-bottom: 1px solid var(--line);
+  }
+  .crumb { flex: 1; min-width: 0; display: flex; gap: 8px; align-items: baseline; white-space: nowrap; overflow: hidden; }
+  .crumb .exp { color: var(--muted); font-size: .85rem; }
+  .crumb .sep { color: var(--line-strong); }
+  .crumb .doc { font-weight: 600; overflow: hidden; text-overflow: ellipsis; }
+  .bar a.open {
+    flex: none; font-size: .82rem; color: var(--ink-2); text-decoration: none;
+    border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px;
+  }
+  .bar a.open:hover { border-color: var(--line-strong); color: var(--ink); }
+  .menu-btn {
+    display: none; flex: none; border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+    border-radius: 8px; padding: 6px 10px; font: 500 .85rem var(--sans); cursor: pointer;
+  }
+  iframe { display: block; flex: 1; width: 100%; border: 0; background: var(--bg); }
+  .placeholder {
+    flex: 1; display: none; place-items: center; text-align: center; color: var(--muted); padding: 24px;
+  }
+  .placeholder h2 { margin: 0 0 6px; font: 600 1.3rem var(--serif); color: var(--ink); }
+
+  @media (max-width: 900px) {
+    .page { grid-template: "reader" minmax(0, 1fr) / minmax(0, 1fr); }
+    .rail {
+      position: fixed; inset: 0 auto 0 0; width: min(300px, 86vw); z-index: 20;
+      transform: translateX(-102%); transition: transform .22s ease; box-shadow: 0 0 40px rgba(0,0,0,.18);
+    }
+    .page.menu-open .rail { transform: none; }
+    .scrim { position: fixed; inset: 0; background: rgba(10,14,20,.35); z-index: 15; display: none; }
+    .page.menu-open .scrim { display: block; }
+    .menu-btn { display: inline-flex; }
+    .bar { padding: 8px 12px; }
+    .bar a.open { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <aside class="rail">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">ИС</span>
+      <h1>信息系统 · 答辩资料</h1>
+      <p>Информационные системы · защита лабораторных</p>
+    </div>
+
+    <nav class="course" aria-label="课程目录">
+      <div class="course-label">课程目录</div>
+      <!--
+        添加实验：复制一个 <details class="experiment"> 分组。
+        添加材料：在 <ul> 里加 <li><a href="路径.html" target="defense-document">名称</a></li>，路径相对于本页。
+        没有材料时，给 details 加 class="experiment empty"，写一行 <p>暂无资料</p>。
+      -->
+      <details class="experiment empty">
+        <summary><span class="idx">01</span><span class="name">实验一</span><span class="count">暂无</span></summary>
+        <p>暂无资料</p>
+      </details>
+      <details class="experiment" open>
+        <summary><span class="idx">02</span><span class="name">实验二</span><span class="count">1 份</span></summary>
+        <ul>
+          <li><a href="Lab2/实验二答辩稿.html" target="defense-document">理论答辩稿</a></li>
+        </ul>
+      </details>
+    </nav>
+
+    <div class="rail-foot">资料在右侧打开，各资料带有自己的题目目录。</div>
+  </aside>
+
+  <div class="scrim" aria-hidden="true"></div>
+
+  <main class="reader">
+    <div class="bar">
+      <button class="menu-btn" type="button" aria-expanded="false">课程目录</button>
+      <div class="crumb" aria-live="polite"><span class="exp">实验二</span><span class="sep">/</span><span class="doc">理论答辩稿</span></div>
+      <a class="open" href="Lab2/实验二答辩稿.html" target="_blank" rel="noopener">在新标签页打开 ↗</a>
+    </div>
+    <!-- src 是首页默认打开的材料。 -->
+    <iframe name="defense-document" title="当前答辩资料" src="Lab2/实验二答辩稿.html"></iframe>
+    <div class="placeholder"><div><h2>选择一份资料</h2><p>从左侧课程目录中打开。</p></div></div>
+  </main>
+</div>
+<script>
+(function () {
+  var page = document.querySelector('.page');
+  var frame = document.querySelector('iframe');
+  var links = [].slice.call(document.querySelectorAll('.course a[target="defense-document"]'));
+  var expEl = document.querySelector('.crumb .exp'), docEl = document.querySelector('.crumb .doc');
+  var openLink = document.querySelector('.bar a.open');
+  var menuBtn = document.querySelector('.menu-btn');
+
+  function select(a, load) {
+    links.forEach(function (l) { l.classList.toggle('active', l === a); });
+    if (!a) return;
+    var exp = a.closest('.experiment');
+    expEl.textContent = exp ? exp.querySelector('.name').textContent : '';
+    docEl.textContent = a.textContent;
+    openLink.href = a.getAttribute('href');
+    document.title = a.textContent + ' · ' + expEl.textContent + ' · 信息系统';
+    if (exp) exp.open = true;
+    if (load) frame.src = a.getAttribute('href');
+    try { localStorage.setItem('defense-last', a.getAttribute('href')); } catch (e) {}
+  }
+
+  links.forEach(function (a) {
+    a.addEventListener('click', function () { select(a, false); setMenu(false); });
+  });
+
+  var last = null;
+  try { last = localStorage.getItem('defense-last'); } catch (e) {}
+  var start = links.filter(function (l) { return l.getAttribute('href') === last; })[0]
+           || links.filter(function (l) { return l.getAttribute('href') === frame.getAttribute('src'); })[0]
+           || links[0];
+  if (start) select(start, start.getAttribute('href') !== frame.getAttribute('src'));
+  else { frame.style.display = 'none'; document.querySelector('.placeholder').style.display = 'grid'; }
+
+  function setMenu(open) {
+    page.classList.toggle('menu-open', open);
+    menuBtn.setAttribute('aria-expanded', open);
+  }
+  menuBtn.addEventListener('click', function () { setMenu(!page.classList.contains('menu-open')); });
+  document.querySelector('.scrim').addEventListener('click', function () { setMenu(false); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setMenu(false); });
+})();
+</script>
+</body>
+</html>
