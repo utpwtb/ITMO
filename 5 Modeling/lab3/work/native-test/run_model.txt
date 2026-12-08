@@ -1,0 +1,152 @@
+FlowKind EQU 1
+GapMean EQU 10
+Mean1 EQU 40
+Mean2 EQU 40
+Law1 EQU 4
+Law2 EQU 1
+
+* Read one numeric line and wrap at the end of the Lab 1 trace.
+TracePosition MATRIX ,1,1
+TraceErrors MATRIX ,1,1
+PROCEDURE TraceInterval(FileName) BEGIN
+    TEMPORARY ErrorCode, LineText;
+    ErrorCode = Open(1,FileName);
+    IF (ErrorCode /= 0) THEN BEGIN
+        TraceErrors[1,1] = ErrorCode;
+        RETURN "";
+    END;
+    TracePosition[1,1] = TracePosition[1,1] + 1;
+    IF (TracePosition[1,1] > 300) THEN TracePosition[1,1] = 1;
+    Seek(1,TracePosition[1,1]);
+    LineText = Read(1);
+    ErrorCode = Close(1);
+    TraceErrors[1,1] = ErrorCode;
+    RETURN Value(LineText);
+END;
+
+PROCEDURE Gap(Kind, Average) BEGIN
+    IF (Kind = 2) THEN RETURN TraceInterval("lab1_trace.txt");
+    IF (Kind = 3) THEN RETURN (Exponential(2,0,66.933397034934)+Exponential(3,0,66.933397034934)+Exponential(4,0,142.611408287096));
+    IF (Kind = 4) THEN RETURN Uniform(2,0,2#Average);
+    IF (Kind = 5) THEN RETURN Average;
+    RETURN Exponential(2,0,Average);
+END;
+
+PROCEDURE DrawService(Stream, Kind, Average) BEGIN
+    IF (Kind = 2) THEN RETURN Gamma(Stream,0,Average/2,2);
+    IF (Kind = 3) THEN RETURN HyperTime(Stream,.887298334620742,Average/1.77459666924148,Average/.225403330758516);
+    IF (Kind = 4) THEN RETURN HyperTime(Stream,.930774895170643,Average/1.86154979034129,Average/.138450209658714);
+    RETURN Exponential(Stream,0,Average);
+END;
+* Lab 3 - time in seconds, equal-priority FIFO.
+* Use START warmup, RESET, START observed in the simulation window.
+* Read entries of Served/Lost/Cycle, the clock interval, storages, queues and tables.
+
+* Balanced-mean two-branch hyperexponential time.
+PROCEDURE HyperTime(Stream, Prob, Fast, Slow) BEGIN
+    IF (Uniform(Stream,0,1) < Prob) THEN RETURN Exponential(Stream,0,Fast);
+    RETURN Exponential(Stream,0,Slow);
+END;
+
+Server1 STORAGE 1
+Wait1 TABLE P$VisitWait,20,20,60
+Stay1 TABLE MP$NodeClock,20,20,60
+Limit1 STORAGE 1
+Server2 STORAGE 1
+Wait2 TABLE P$VisitWait,20,20,60
+Stay2 TABLE MP$NodeClock,20,20,60
+Limit2 STORAGE 3
+TotalW  TABLE P$TotalWait,2.66666666666667,2.66666666666667,100
+TotalU  TABLE M1,2.66666666666667,2.66666666666667,100
+
+* Mark the start of the network cycle or of a system visit.
+        GENERATE (Gap(FlowKind,GapMean))
+BeginCycle MARK
+        ASSIGN TotalWait,0
+        TRANSFER .3,Node1,Node2
+
+Node1   GATE SNF Limit1,Lost
+        ENTER Limit1
+        MARK NodeClock
+        QUEUE Line1
+        ENTER Server1
+        DEPART Line1
+        ASSIGN VisitWait,MP$NodeClock
+        ASSIGN TotalWait+,P$VisitWait
+        ADVANCE (DrawService(5,Law1,Mean1))
+        LEAVE Server1
+        TABULATE Wait1
+        TABULATE Stay1
+        LEAVE Limit1
+        TRANSFER ,ExitCycle
+Node2   GATE SNF Limit2,Lost
+        ENTER Limit2
+        MARK NodeClock
+        QUEUE Line2
+        ENTER Server2
+        DEPART Line2
+        ASSIGN VisitWait,MP$NodeClock
+        ASSIGN TotalWait+,P$VisitWait
+        ADVANCE (DrawService(6,Law2,Mean2))
+        LEAVE Server2
+        TABULATE Wait2
+        TABULATE Stay2
+        LEAVE Limit2
+        TRANSFER ,ExitCycle
+
+ExitCycle TABULATE TotalW
+        TABULATE TotalU
+Served  TERMINATE 1
+Lost    TERMINATE 1
+* p1_baseline
+        START 10000,NP
+        RESET
+        START 150000
+
+        CLEAR
+FlowKind EQU 2
+GapMean EQU 276.478202356964
+Mean1 EQU 296.226645382461
+Mean2 EQU 296.226645382461
+Law1 EQU 4
+Law2 EQU 1
+* p1_trace
+        START 5000,NP
+        RESET
+        START 30000
+
+        CLEAR
+FlowKind EQU 3
+GapMean EQU 276.478202356964
+Mean1 EQU 296.226645382461
+Mean2 EQU 296.226645382461
+Law1 EQU 4
+Law2 EQU 1
+* p1_hypo
+        START 5000,NP
+        RESET
+        START 30000
+
+        CLEAR
+FlowKind EQU 1
+GapMean EQU 276.478202356964
+Mean1 EQU 296.226645382461
+Mean2 EQU 296.226645382461
+Law1 EQU 4
+Law2 EQU 1
+* p1_exp
+        START 5000,NP
+        RESET
+        START 30000
+
+        CLEAR
+FlowKind EQU 4
+GapMean EQU 276.478202356964
+Mean1 EQU 296.226645382461
+Mean2 EQU 296.226645382461
+Law1 EQU 4
+Law2 EQU 1
+* p1_uniform
+        START 5000,NP
+        RESET
+        START 30000

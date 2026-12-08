@@ -1,0 +1,1040 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>实验三 · 答辩稿</title>
+<style>
+:root {
+  color-scheme: light;
+  --text: #1f2328;
+  --text-2: #57606a;
+  --muted: #8a9099;
+  --rule: #e3e5e8;
+  --rule-2: #c8ccd1;
+  --panel: #f7f8f9;
+  --link: #1d5aa6;
+  --code-bg: #f1f2f4;
+  --mark: #fff6d6;
+  --sans: "Segoe UI", -apple-system, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: Consolas, "SFMono-Regular", Menlo, "Liberation Mono", monospace;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { margin: 0; background: #fff; color: var(--text); font: 16px/1.75 var(--sans); }
+a { color: var(--link); }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+p { margin: 0; }
+strong, b { font-weight: 600; }
+button { font: inherit; color: inherit; }
+
+/* ---------- layout ---------- */
+.layout { display: flex; align-items: flex-start; min-height: 100vh; }
+.toc {
+  position: sticky; top: 0; flex: none; width: 264px; height: 100vh;
+  display: flex; flex-direction: column;
+  background: var(--panel); border-right: 1px solid var(--rule);
+}
+body.toc-hidden .toc { display: none; }
+.toc-head {
+  display: flex; align-items: flex-start; gap: 8px;
+  padding: 18px 14px 12px 18px; border-bottom: 1px solid var(--rule);
+}
+.toc-name { flex: 1; min-width: 0; line-height: 1.4; }
+.toc-lab { display: block; font-size: 13px; color: var(--muted); }
+.toc-title { display: block; font-weight: 600; font-size: 15px; }
+.plain-btn {
+  flex: none; border: 1px solid var(--rule-2); background: #fff; border-radius: 3px;
+  padding: 2px 8px; font-size: 13px; line-height: 1.6; color: var(--text-2); cursor: pointer;
+}
+.plain-btn:hover { border-color: var(--text-2); color: var(--text); }
+.toc-list { list-style: none; margin: 0; padding: 8px 0 12px; overflow-y: auto; flex: 1; }
+.toc-list a {
+  display: grid; grid-template-columns: 24px 1fr; padding: 6px 14px 6px 16px;
+  border-left: 3px solid transparent; color: var(--text); text-decoration: none; line-height: 1.4;
+}
+.toc-list a:hover { background: #eef0f2; }
+.toc-list .n { grid-row: span 2; color: var(--muted); font-size: 14px; }
+.toc-list .t-ru { font-size: 14px; }
+.toc-list .t-zh { font-size: 12.5px; color: var(--text-2); }
+.toc-list a.active { border-left-color: var(--link); background: #fff; }
+.toc-list a.active .t-ru, .toc-list a.active .n { color: var(--link); font-weight: 600; }
+.toc-tools { padding: 10px 16px 14px; border-top: 1px solid var(--rule); font-size: 13px; color: var(--text-2); }
+.tool { display: flex; align-items: center; gap: 8px; margin: 6px 0; }
+.tool > span { width: 30px; flex: none; }
+.seg { display: inline-flex; border: 1px solid var(--rule-2); border-radius: 3px; overflow: hidden; }
+.seg button { border: 0; background: #fff; padding: 2px 9px; font-size: 13px; cursor: pointer; color: var(--text-2); }
+.seg button + button { border-left: 1px solid var(--rule-2); }
+.seg button[aria-pressed="true"] { background: var(--text); color: #fff; }
+.toc-open {
+  display: none; position: fixed; left: 12px; top: 12px; z-index: 20;
+  border: 1px solid var(--rule-2); background: #fff; border-radius: 3px;
+  padding: 4px 10px; font-size: 13px; color: var(--text-2); cursor: pointer;
+}
+.toc-open:hover { color: var(--text); border-color: var(--text-2); }
+body.toc-hidden .toc-open { display: block; }
+.scrim { display: none; }
+
+main { flex: 1; min-width: 0; }
+.doc { max-width: 800px; margin: 0 auto; padding: 44px 40px 120px; overflow-wrap: break-word; }
+
+/* ---------- document head ---------- */
+.doc-head { padding-bottom: 20px; border-bottom: 2px solid var(--text); }
+.doc-head h1 { margin: 0; font-size: 27px; line-height: 1.3; font-weight: 700; }
+.doc-head .subtitle { margin-top: 6px; color: var(--text-2); font-size: 16px; }
+.doc-head .meta { margin-top: 10px; color: var(--muted); font-size: 14px; }
+
+/* ---------- topics ---------- */
+.topic { padding-top: 8px; margin-top: 48px; scroll-margin-top: 8px; }
+.topic > h2 {
+  margin: 0 0 18px; padding-bottom: 8px; border-bottom: 1px solid var(--rule);
+  font-size: 22px; line-height: 1.4; font-weight: 700;
+}
+.topic > h2 .num { margin-right: 2px; }
+.topic > h2 .zh { display: block; margin-top: 2px; font-size: 16px; font-weight: 400; color: var(--text-2); }
+.topic h3 { margin: 26px 0 10px; font-size: 16px; font-weight: 700; }
+.topic h3 .zh { margin-left: 6px; font-weight: 400; color: var(--text-2); }
+h4 { margin: 26px 0 8px; font-size: 16.5px; line-height: 1.45; font-weight: 600; scroll-margin-top: 8px; }
+h4 .zh { margin-left: 8px; font-size: 15px; font-weight: 400; color: var(--text-2); }
+.zh { color: var(--text-2); }
+
+.task {
+  margin: 0 0 6px; padding: 8px 12px; background: var(--panel);
+  border: 1px solid var(--rule); border-radius: 3px; font-size: 14.5px; line-height: 1.65;
+}
+.task .translation { margin-top: 2px; font-size: 14px; }
+
+.lead p[lang="ru"] { font-size: 16.5px; }
+.translation { margin-top: 3px; color: var(--text-2); font-size: 15px; line-height: 1.7; }
+.ru-text + .translation { margin-bottom: 12px; }
+.ru-text p + p, .translation p + p { margin-top: 6px; }
+.ru-text ul, .ru-text ol, .translation ul, .translation ol { margin: 4px 0; padding-left: 22px; }
+
+.points { margin: 6px 0 0; padding-left: 22px; }
+.points > li { margin: 0 0 12px; }
+.points > li::marker { color: var(--muted); }
+.points > li > p + p[lang="ru"] { margin-top: 8px; }
+ol.points > li::marker { color: var(--text-2); }
+
+code {
+  font: 0.86em var(--mono); background: var(--code-bg);
+  border-radius: 3px; padding: 0.1em 0.35em;
+}
+pre {
+  margin: 12px 0; padding: 12px 14px; overflow-x: auto;
+  background: var(--panel); border: 1px solid var(--rule); border-radius: 3px;
+  font: 13.5px/1.6 var(--mono);
+}
+pre code { background: none; padding: 0; font-size: inherit; }
+
+.example, .note {
+  margin: 14px 0 6px; padding: 10px 14px; background: var(--panel);
+  border-left: 3px solid var(--rule-2);
+}
+.example .tag, .note .tag { display: block; font-size: 13px; font-weight: 600; color: var(--text-2); margin-bottom: 4px; }
+
+/* flow diagrams */
+.flow { margin: 12px 0 8px; display: grid; gap: 10px; }
+.flow-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 2px; }
+.flow-row > b { flex: 0 0 100%; font-size: 13.5px; color: var(--text-2); }
+.st {
+  display: inline-flex; flex-direction: column; padding: 4px 9px; line-height: 1.3;
+  border: 1px solid var(--rule-2); border-radius: 3px; background: #fff; font-size: 14px;
+}
+.st small { color: var(--text-2); font-size: 12px; }
+.st.end { border-style: dashed; color: var(--text-2); }
+.st.hl { border-color: var(--text); font-weight: 600; }
+.st.hl small { font-weight: 400; }
+.arr { display: inline-flex; flex-direction: column; align-items: center; padding: 0 3px; color: var(--muted); font-size: 12px; line-height: 1.2; }
+.arr::after { content: "→"; font-size: 16px; color: var(--text-2); }
+.arr.back::after { content: "⇄"; }
+.arr code { font-size: 11.5px; padding: 0 0.25em; }
+
+/* tables */
+.table-scroll { margin: 12px 0; overflow-x: auto; }
+.table-scroll table { width: 100%; min-width: 32rem; border-collapse: collapse; font-size: 14.5px; line-height: 1.55; }
+.table-scroll th, .table-scroll td { padding: 7px 10px; border: 1px solid var(--rule); vertical-align: top; text-align: left; }
+.table-scroll thead th, .table-scroll tr:first-child > th { background: var(--panel); font-weight: 600; }
+.table-scroll tbody th { font-weight: 600; }
+.table-scroll .zh { display: block; margin: 1px 0 0; font-size: 13px; font-weight: 400; }
+.yes { color: #1a7f37; font-weight: 600; }
+
+/* follow-up questions */
+.follow-heading { margin-top: 36px !important; }
+.topic details { border-top: 1px solid var(--rule); }
+.topic details:last-of-type { border-bottom: 1px solid var(--rule); }
+.topic summary {
+  position: relative; list-style: none; cursor: pointer;
+  padding: 9px 4px 9px 22px; font-weight: 600; line-height: 1.5;
+}
+.topic summary::-webkit-details-marker { display: none; }
+.topic summary::before { content: "▸"; position: absolute; left: 3px; top: 9px; color: var(--muted); }
+.topic details[open] > summary::before { content: "▾"; }
+.topic summary:hover { background: var(--panel); }
+.topic summary .zh { display: block; font-weight: 400; font-size: 14.5px; }
+.follow-answer { padding: 2px 4px 14px 22px; }
+.follow-answer .points { margin-top: 0; }
+.follow-answer .points > li { margin-bottom: 8px; }
+.links { margin-top: 14px; font-size: 13.5px; color: var(--muted); }
+
+details.sources { margin-top: 64px; border-top: 2px solid var(--text); padding-top: 4px; }
+details.sources summary { cursor: pointer; padding: 8px 0; font-weight: 600; }
+details.sources ul { margin: 0 0 8px; padding-left: 20px; font-size: 14px; }
+.footnote { margin-top: 16px; color: var(--muted); font-size: 13px; }
+
+.to-top {
+  position: fixed; right: 18px; bottom: 18px; width: 36px; height: 36px;
+  border: 1px solid var(--rule-2); background: #fff; border-radius: 3px; color: var(--text-2);
+  cursor: pointer; opacity: 0; pointer-events: none;
+}
+.to-top.show { opacity: 1; pointer-events: auto; }
+
+/* language modes */
+body.mode-ru .translation,
+body.mode-ru summary .zh,
+body.mode-ru .table-scroll td .zh,
+body.mode-ru .st small { display: none; }
+body.mode-zh main p[lang="ru"],
+body.mode-zh main .ru-text,
+body.mode-zh summary > span[lang="ru"] { display: none; }
+body.mode-zh .translation { margin-top: 0; color: var(--text); font-size: 16px; }
+body.mode-zh summary .zh { color: var(--text); font-weight: 600; font-size: 16px; }
+
+@media (max-width: 860px) {
+  .toc {
+    position: fixed; left: 0; top: 0; bottom: 0; z-index: 30; width: min(290px, 86vw);
+    border-right: 1px solid var(--rule-2);
+  }
+  body:not(.toc-hidden) .scrim { display: block; position: fixed; inset: 0; z-index: 25; background: rgba(0,0,0,.25); }
+  .doc { padding: 56px 16px 96px; }
+  .topic > h2 { font-size: 20px; }
+}
+@media print {
+  .toc, .toc-open, .to-top, .scrim { display: none !important; }
+  .doc { max-width: none; padding: 0; }
+  .topic { break-before: page; margin-top: 0; }
+  h2, h3, h4, summary { break-after: avoid; }
+}
+
+/* ===== refined editorial (restrained) ===== */
+:root{
+  --text:#1c1b19; --text-2:#5b5852; --muted:#8c8880;
+  --rule:#e8e5de; --rule-2:#d5d1c7; --panel:#f6f4ef; --code-bg:#f0ede6;
+  --link:#2f3f6b; --accent:#2f3f6b; --accent-soft:#e4e8f3;
+  --serif:"Iowan Old Style","Charter","Source Serif 4","Songti SC","Noto Serif CJK SC","STSong",Georgia,serif;
+}
+html{background:#fbfaf7}
+body{background:#fbfaf7;color:var(--text);font-size:16px;line-height:1.8;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+::selection{background:var(--accent-soft)}
+.layout{padding:0;gap:0}
+.toc{top:0;height:100vh;margin:0;width:276px;background:var(--panel);border:0;border-right:1px solid var(--rule);border-radius:0;box-shadow:none}
+.toc-head{padding:28px 20px 18px 28px;border-bottom:1px solid var(--rule)}
+.toc-lab{font-size:12px;letter-spacing:.14em;color:var(--muted)}
+.toc-title{font-family:var(--serif);font-size:19px;font-weight:600;margin-top:2px}
+.toc-list{padding:14px 12px 16px}
+.toc-list a{border:0;border-radius:8px;margin:0 0 2px;padding:9px 14px 9px 12px;transition:background .15s}
+.toc-list a:hover{background:rgba(28,27,25,.045)}
+.toc-list a.active{background:#fff;box-shadow:0 0 0 1px var(--rule),0 1px 2px rgba(28,27,25,.05)}
+.toc-list .n{color:var(--muted);font-variant-numeric:tabular-nums}
+.toc-list a.active .t-ru,.toc-list a.active .n{color:var(--accent)}
+.toc-tools{border-top:1px solid var(--rule);padding:14px 20px 20px 28px}
+.plain-btn,.toc-open,.to-top,.seg{border:1px solid var(--rule-2);background:#fff;border-radius:7px;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+.plain-btn{padding:2px 10px}
+.plain-btn:hover,.toc-open:hover{background:var(--panel);border-color:var(--text-2)}
+.seg{padding:2px;gap:0;background:var(--panel);overflow:hidden}
+.seg button{border-radius:5px;padding:2px 10px;color:var(--text-2);background:transparent}
+.seg button[aria-pressed="true"]{background:var(--text);color:#fff;box-shadow:none}
+.toc-open{left:16px;top:16px;padding:5px 12px}
+.to-top{width:38px;height:38px;right:24px;bottom:24px}
+main{min-width:0}
+.layout > main{padding:0}
+.doc{max-width:800px;margin:0 auto;padding:72px 56px 140px;background:none;border:0;border-radius:0;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+.doc-head{padding-bottom:28px;border-bottom:1px solid var(--rule-2)}
+.doc-head h1{font-family:var(--serif);font-size:34px;line-height:1.28;font-weight:600;letter-spacing:-.012em}
+.doc-head .subtitle{margin-top:10px;color:var(--text-2)}
+.doc-head .meta{margin-top:14px;font-size:13px;letter-spacing:.04em;color:var(--muted)}
+.topic{margin-top:72px;padding-top:0}
+.topic > h2{font-family:var(--serif);font-size:25px;line-height:1.4;font-weight:600;padding-bottom:16px;margin-bottom:24px;border-bottom:1px solid var(--rule)}
+.topic > h2 .num{color:var(--accent);margin-right:6px}
+.topic > h2 .zh{margin-top:6px;font-family:var(--sans);font-size:15.5px;color:var(--text-2)}
+.topic h3{margin:36px 0 12px;font-size:13px;letter-spacing:.08em;font-weight:600;color:var(--muted)}
+.topic h3 .zh{margin-left:8px;color:var(--muted)}
+h4{margin:34px 0 10px;font-size:17px;font-weight:600}
+.translation{color:var(--text-2)}
+.task{background:var(--panel);border:1px solid var(--rule);border-radius:10px;box-shadow:none}
+.example,.note{background:var(--panel);border:0;border-left:2px solid var(--accent);border-radius:2px 10px 10px 2px;box-shadow:none;padding:12px 18px}
+code{background:var(--code-bg);border-radius:5px;padding:.08em .38em}
+pre{background:var(--code-bg);border:1px solid var(--rule);border-radius:10px;padding:16px 18px}
+.st{background:#fff;border:1px solid var(--rule-2);border-radius:8px;box-shadow:none;padding:5px 11px}
+.st.hl{border-color:var(--accent);color:var(--accent);background:#fff}
+.st.end{background:transparent;border:1px dashed var(--rule-2);box-shadow:none}
+.table-scroll{background:#fff;border:1px solid var(--rule);border-radius:10px;box-shadow:none}
+.table-scroll table{border-collapse:collapse;border-spacing:0}
+.table-scroll th,.table-scroll td{border:0;border-top:1px solid var(--rule);padding:10px 14px}
+.table-scroll tr:first-child > *{border-top:0}
+.table-scroll thead th,.table-scroll tr:first-child > th{background:var(--panel);color:var(--text-2);font-size:13.5px;font-weight:600}
+.topic details{background:none;border:0;border-top:1px solid var(--rule);border-radius:0;margin:0;box-shadow:none}
+.topic details:last-of-type{border-bottom:1px solid var(--rule)}
+.topic details[open]{background:none;box-shadow:none}
+.topic summary{padding:15px 8px 15px 34px;border-radius:0}
+.topic summary:hover{background:rgba(28,27,25,.03)}
+.topic summary::before{left:8px;top:14px;content:"+";font-size:19px;font-weight:300;line-height:1.5;color:var(--accent)}
+.topic details[open] > summary::before{content:"\2212"}
+.follow-answer{padding:2px 8px 20px 34px}
+details.sources{background:none;border:0;border-top:1px solid var(--rule-2);border-radius:0;padding:4px 0;margin-top:80px}
+details.sources[open]{background:none}
+@media (max-width:860px){
+  .toc{width:min(300px,88vw);top:0;bottom:0;left:0;height:auto;background:var(--panel)}
+  .doc{padding:68px 20px 80px}
+  .doc-head h1{font-size:27px}
+  .topic{margin-top:56px}
+  .topic > h2{font-size:21px}
+}
+@media print{html,body{background:#fff!important}.doc{padding:0}}
+</style>
+</head>
+<body data-key="lab3">
+<div class="layout">
+<aside class="toc" id="toc" aria-label="Содержание / 目录">
+<div class="toc-head">
+<div class="toc-name"><span class="toc-lab">实验三</span><span class="toc-title">答辩稿</span></div>
+<button type="button" class="plain-btn toc-close" aria-controls="toc">收起</button>
+</div>
+<ol class="toc-list">
+<li><a href="#q1"><span class="n">1</span><span class="t-ru" lang="ru">JTA: принципы и API</span><span class="t-zh" lang="zh-CN">JTA 原则、接口与 Spring</span></a></li>
+<li><a href="#q2"><span class="n">2</span><span class="t-ru" lang="ru">Двухфазная фиксация</span><span class="t-zh" lang="zh-CN">两阶段提交</span></a></li>
+<li><a href="#q3"><span class="n">3</span><span class="t-ru" lang="ru">XA и распределённые транзакции</span><span class="t-zh" lang="zh-CN">XA 与分布式事务</span></a></li>
+<li><a href="#q4"><span class="n">4</span><span class="t-ru" lang="ru">Менеджеры транзакций</span><span class="t-zh" lang="zh-CN">事务管理器</span></a></li>
+</ol>
+<div class="toc-tools">
+<div class="tool"><span>显示</span><div class="seg" role="group" aria-label="显示语言">
+<button type="button" data-mode="both" aria-pressed="true">中俄</button><button type="button" data-mode="ru" aria-pressed="false">俄语</button><button type="button" data-mode="zh" aria-pressed="false">中文</button>
+</div></div>
+<div class="tool"><span>追问</span><button type="button" class="plain-btn" data-expand="1">全部展开</button><button type="button" class="plain-btn" data-expand="0">全部收起</button></div>
+</div>
+</aside>
+<div class="scrim" aria-hidden="true"></div>
+<button type="button" class="toc-open" aria-controls="toc" aria-expanded="false">目录</button>
+<main>
+<div class="doc">
+<header class="doc-head">
+<h1 lang="ru">Лабораторная работа № 3 / Ответы к защите</h1>
+<p class="subtitle" lang="zh-CN">实验三答辩稿：JTA、两阶段提交、XA 与事务管理器 · 中俄对照</p>
+<p class="meta">4 道题 · 23 道老师追问 · 中俄对照</p>
+</header>
+<section class="topic" id="q1" aria-labelledby="title1">
+<h2 id="title1"><span class="num">1.</span> <span lang="ru">Java Transaction API. Основные принципы и программные интерфейсы. Работа с JTA в приложениях на базе Spring</span>
+<span class="zh" lang="zh-CN">Java 事务 API：基本原则与编程接口；在 Spring 应用中使用 JTA</span></h2>
+<h3><span lang="ru">Основной ответ</span> <span class="zh" lang="zh-CN">主回答</span></h3>
+<div class="lead">
+<p lang="ru"><strong>JTA</strong> (сейчас — <strong>Jakarta Transactions</strong>, версия 2.0) — стандартный Java API для управления <strong>глобальными транзакциями</strong>. Он определяет, как приложение, <strong>менеджер транзакций</strong> и <strong>менеджеры ресурсов</strong> (БД, брокер сообщений) вместе начинают и завершают одну общую транзакцию. JTA — это Java-версия модели X/Open DTP и протокола XA.</p>
+<p class="translation" lang="zh-CN"><strong>JTA</strong>（现称 <strong>Jakarta Transactions</strong>，2.0 版）是管理<strong>全局事务</strong>的标准 Java API。它规定应用、<strong>事务管理器</strong>和<strong>资源管理器</strong>（数据库、消息代理）如何共同开始和结束同一个事务。JTA 是 X/Open DTP 模型和 XA 协议在 Java 中的对应。</p>
+</div>
+<h4><span lang="ru">Основные принципы</span> <span class="zh" lang="zh-CN">基本原则</span></h4>
+<ul class="points">
+<li>
+<p lang="ru"><strong>Три роли.</strong> Приложение задаёт границы транзакции. Менеджер транзакций создаёт транзакцию и координирует её результат. Менеджеры ресурсов хранят данные и выполняют фиксацию или откат по команде менеджера. На сервере приложений эти роли связывает контейнер.</p>
+<p class="translation" lang="zh-CN"><strong>三种角色。</strong>应用划定事务边界；事务管理器创建事务并协调结果；资源管理器保存数据，并按管理器的指令提交或回滚。在应用服务器中由容器把这些角色连接起来。</p>
+</li>
+<li>
+<p lang="ru"><strong>Транзакция связана с потоком.</strong> После <code>begin()</code> менеджер связывает транзакцию с текущим потоком. Все операции с ресурсами в этом потоке выполняются в её рамках, поэтому транзакцию не передают в параметрах методов.</p>
+<p class="translation" lang="zh-CN"><strong>事务与线程绑定。</strong><code>begin()</code> 之后，管理器把事务关联到当前线程。该线程中对资源的操作都在这个事务内进行，所以不需要在方法参数中传递事务。</p>
+</li>
+<li>
+<p lang="ru"><strong>Ресурсы подключаются к транзакции</strong> (enlistment). Когда код внутри транзакции получает соединение из пула сервера, контейнер вызывает <code>Transaction.enlistResource()</code>. Приложение при этом пользуется обычным JDBC, JPA или JMS.</p>
+<p class="translation" lang="zh-CN"><strong>资源登记到事务中</strong>（enlistment）。代码在事务内从服务器连接池获取连接时，容器调用 <code>Transaction.enlistResource()</code>。应用仍然使用普通的 JDBC、JPA 或 JMS。</p>
+</li>
+<li>
+<p lang="ru"><strong>Один общий результат.</strong> Транзакция фиксируется или откатывается целиком у всех участников. Если участников несколько, менеджер использует двухфазную фиксацию; если участник один — однофазную.</p>
+<p class="translation" lang="zh-CN"><strong>统一的结果。</strong>事务在所有参与者处整体提交或整体回滚。参与者有多个时，管理器使用两阶段提交；只有一个时，使用一阶段提交。</p>
+</li>
+<li>
+<p lang="ru"><strong>Нет вложенных транзакций.</strong> JTA поддерживает только плоские транзакции. Вызов <code>begin()</code>, когда у потока уже есть транзакция, даёт <code>NotSupportedException</code>. Транзакцию можно только приостановить и потом возобновить.</p>
+<p class="translation" lang="zh-CN"><strong>不支持嵌套事务。</strong>JTA 只支持扁平事务。线程已有事务时再调用 <code>begin()</code> 会抛出 <code>NotSupportedException</code>。事务只能挂起，之后再恢复。</p>
+</li>
+</ul>
+<h4><span lang="ru">Программные интерфейсы</span> <span class="zh" lang="zh-CN">编程接口</span></h4>
+<div class="table-scroll" role="region" tabindex="0" aria-label="Интерфейсы JTA">
+<table>
+<thead><tr><th scope="col">Интерфейс<span class="zh" lang="zh-CN">接口</span></th><th scope="col">Кто использует<span class="zh" lang="zh-CN">使用者</span></th><th scope="col">Основные методы<span class="zh" lang="zh-CN">主要方法</span></th></tr></thead>
+<tbody>
+<tr><th scope="row"><code>UserTransaction</code></th><td>Приложение: BMT, код вне EJB<span class="zh" lang="zh-CN">应用：BMT、EJB 之外的代码</span></td><td><code>begin</code>, <code>commit</code>, <code>rollback</code>, <code>setRollbackOnly</code>, <code>getStatus</code>, <code>setTransactionTimeout</code></td></tr>
+<tr><th scope="row"><code>TransactionManager</code></th><td>Сервер приложений, фреймворк<span class="zh" lang="zh-CN">应用服务器、框架</span></td><td>То же + <code>getTransaction</code>, <code>suspend</code>, <code>resume</code><span class="zh" lang="zh-CN">同上，另有 getTransaction、suspend、resume</span></td></tr>
+<tr><th scope="row"><code>Transaction</code></th><td>Сервер, пул соединений<span class="zh" lang="zh-CN">服务器、连接池</span></td><td><code>enlistResource</code>, <code>delistResource</code>, <code>registerSynchronization</code>, <code>getStatus</code></td></tr>
+<tr><th scope="row"><code>TransactionSynchronizationRegistry</code></th><td>Фреймворки, например провайдер JPA<span class="zh" lang="zh-CN">框架，如 JPA 提供者</span></td><td><code>registerInterposedSynchronization</code>, <code>putResource</code>, <code>getResource</code>, <code>getTransactionKey</code></td></tr>
+<tr><th scope="row"><code>Synchronization</code></th><td>JPA, кэши<span class="zh" lang="zh-CN">JPA、缓存</span></td><td><code>beforeCompletion</code>, <code>afterCompletion(status)</code></td></tr>
+<tr><th scope="row"><code>XAResource</code>, <code>Xid</code></th><td>Драйвер ресурса и менеджер<span class="zh" lang="zh-CN">资源驱动与事务管理器</span></td><td><code>start</code>, <code>end</code>, <code>prepare</code>, <code>commit</code>, <code>rollback</code>, <code>recover</code>, <code>forget</code></td></tr>
+</tbody>
+</table>
+</div>
+<ul class="points">
+<li>
+<p lang="ru"><strong>Пакеты.</strong> Интерфейсы для приложения и сервера лежат в <code>jakarta.transaction</code>. <code>XAResource</code> и <code>Xid</code> входят в Java SE, поэтому остались в <code>javax.transaction.xa</code>.</p>
+<p class="translation" lang="zh-CN"><strong>包。</strong>面向应用和服务器的接口在 <code>jakarta.transaction</code> 中。<code>XAResource</code> 和 <code>Xid</code> 属于 Java SE，所以仍在 <code>javax.transaction.xa</code> 中。</p>
+</li>
+<li>
+<p lang="ru"><strong>Состояние</strong> <code>getStatus()</code> возвращает как константу <code>Status</code>: <code>STATUS_ACTIVE</code>, <code>STATUS_MARKED_ROLLBACK</code>, <code>STATUS_PREPARED</code>, <code>STATUS_COMMITTED</code>, <code>STATUS_ROLLEDBACK</code>, <code>STATUS_NO_TRANSACTION</code> и другие.</p>
+<p class="translation" lang="zh-CN"><strong>状态</strong>由 <code>getStatus()</code> 以 <code>Status</code> 常量返回：<code>STATUS_ACTIVE</code>、<code>STATUS_MARKED_ROLLBACK</code>、<code>STATUS_PREPARED</code>、<code>STATUS_COMMITTED</code>、<code>STATUS_ROLLEDBACK</code>、<code>STATUS_NO_TRANSACTION</code> 等。</p>
+</li>
+<li>
+<p lang="ru"><strong>Исключения <code>commit()</code>:</strong> <code>RollbackException</code> — транзакцию откатили вместо фиксации; <code>HeuristicMixedException</code> и <code>HeuristicRollbackException</code> — участник сам принял другое решение; <code>SystemException</code> — внутренняя ошибка менеджера.</p>
+<p class="translation" lang="zh-CN"><strong><code>commit()</code> 的异常：</strong><code>RollbackException</code>——事务被回滚而没有提交；<code>HeuristicMixedException</code> 和 <code>HeuristicRollbackException</code>——有参与者自行做出了不同决定；<code>SystemException</code>——管理器内部错误。</p>
+</li>
+</ul>
+<pre><code>@Resource UserTransaction utx;                // BMT или веб-компонент
+
+public void placeOrder(Order o) throws Exception {
+    utx.begin();                               // транзакция связана с потоком
+    try {
+        em.persist(o);                         // JPA (JTA) входит в транзакцию
+        jms.createProducer().send(queue, o.getId());   // JMS тоже
+        utx.commit();                          // 2PC, если ресурсов несколько
+    } catch (Exception e) {
+        int st = utx.getStatus();
+        if (st == Status.STATUS_ACTIVE || st == Status.STATUS_MARKED_ROLLBACK) utx.rollback();
+        throw e;
+    }
+}</code></pre>
+<h4><span lang="ru">Работа с JTA в Spring</span> <span class="zh" lang="zh-CN">在 Spring 中使用 JTA</span></h4>
+<ul class="points">
+<li>
+<p lang="ru"><strong>Spring сам не реализует JTA.</strong> Класс <code>JtaTransactionManager</code> — адаптер: он реализует <code>PlatformTransactionManager</code> и передаёт вызовы настоящему JTA-менеджеру через <code>UserTransaction</code> и <code>TransactionManager</code>.</p>
+<p class="translation" lang="zh-CN"><strong>Spring 自己不实现 JTA。</strong><code>JtaTransactionManager</code> 是适配器：它实现 <code>PlatformTransactionManager</code>，通过 <code>UserTransaction</code> 和 <code>TransactionManager</code> 把调用转交给真正的 JTA 管理器。</p>
+</li>
+<li>
+<p lang="ru"><strong>Код приложения не меняется.</strong> Остаются те же <code>@Transactional</code> и <code>TransactionTemplate</code>; меняется только бин менеджера транзакций. В этом главный плюс абстракции Spring.</p>
+<p class="translation" lang="zh-CN"><strong>应用代码不变。</strong>仍然使用 <code>@Transactional</code> 和 <code>TransactionTemplate</code>，只更换事务管理器 Bean。这是 Spring 抽象的主要优点。</p>
+</li>
+<li>
+<p lang="ru"><strong>Откуда взять JTA-менеджер.</strong> На сервере Jakarta EE — встроенный менеджер сервера: <code>JtaTransactionManager</code> находит его в JNDI (<code>java:comp/UserTransaction</code>, <code>java:comp/TransactionManager</code> и др.). В автономном приложении — встроенный (embedded) менеджер, например Atomikos или Narayana, через их собственные стартеры для Spring Boot.</p>
+<p class="translation" lang="zh-CN"><strong>JTA 管理器从哪里来。</strong>在 Jakarta EE 服务器上用服务器自带的管理器，<code>JtaTransactionManager</code> 在 JNDI（<code>java:comp/UserTransaction</code>、<code>java:comp/TransactionManager</code> 等）中找到它。独立运行的应用使用嵌入式管理器，如 Atomikos 或 Narayana，通过它们各自的 Spring Boot starter 接入。</p>
+</li>
+<li>
+<p lang="ru"><strong>Ресурсы должны поддерживать XA.</strong> Нужны <code>XADataSource</code> и XA-фабрика соединений JMS, а пул должен уметь подключать их к транзакции. Обычный HikariCP XA не поддерживает. Для JPA указывают JTA-источник данных и платформу JTA провайдера (у Hibernate — <code>hibernate.transaction.jta.platform</code>).</p>
+<p class="translation" lang="zh-CN"><strong>资源必须支持 XA。</strong>需要 <code>XADataSource</code> 和 JMS 的 XA 连接工厂，连接池也要能把它们登记到事务中。普通 HikariCP 不支持 XA。JPA 需要指定 JTA 数据源和提供者的 JTA 平台（Hibernate 为 <code>hibernate.transaction.jta.platform</code>）。</p>
+</li>
+<li>
+<p lang="ru"><strong>Spring Boot.</strong> Если найдено JTA-окружение, Boot создаёт <code>JtaTransactionManager</code>, а автоконфигурация DataSource, JMS и JPA переходит на XA-варианты. Встроенные менеджеры подключаются через интерфейсы <code>XADataSourceWrapper</code> и <code>XAConnectionFactoryWrapper</code>. Чтобы в JTA-окружении всё же использовать локальные транзакции, задают <code>spring.jta.enabled=false</code>.</p>
+<p class="translation" lang="zh-CN"><strong>Spring Boot。</strong>检测到 JTA 环境时，Boot 创建 <code>JtaTransactionManager</code>，DataSource、JMS 和 JPA 的自动配置切换为 XA 版本。嵌入式管理器通过 <code>XADataSourceWrapper</code> 和 <code>XAConnectionFactoryWrapper</code> 接口接入。在 JTA 环境中仍想用本地事务时，设置 <code>spring.jta.enabled=false</code>。</p>
+</li>
+</ul>
+<pre><code>@Configuration
+@EnableTransactionManagement
+public class TxConfig {
+    @Bean                 // на сервере: UserTransaction и TransactionManager ищутся в JNDI
+    public JtaTransactionManager transactionManager() {
+        return new JtaTransactionManager();
+    }
+}
+
+@Service
+public class OrderService {
+    @Transactional        // тот же код, что и с локальным менеджером
+    public void place(Order o) {
+        orderRepository.save(o);                          // XA DataSource
+        jmsTemplate.convertAndSend("orders", o.getId());  // XA ConnectionFactory
+    }
+}</code></pre>
+<h3 class="follow-heading"><span lang="ru">Дополнительные вопросы</span> <span class="zh" lang="zh-CN">老师追问</span></h3>
+<details>
+<summary><span lang="ru">Чем <code>UserTransaction</code> отличается от <code>TransactionManager</code>?</span>
+<span class="zh" lang="zh-CN">UserTransaction 和 TransactionManager 有什么区别？</span></summary>
+<div class="follow-answer">
+<p lang="ru"><code>UserTransaction</code> — интерфейс для приложения: только задать границы и пометить откат. <code>TransactionManager</code> — интерфейс для сервера и фреймворков: он ещё возвращает объект <code>Transaction</code> (через него подключают ресурсы) и умеет <code>suspend()</code> и <code>resume()</code>. Без него транзакцию нельзя приостановить.</p>
+<p class="translation" lang="zh-CN"><code>UserTransaction</code> 给应用用，只能划定边界和标记回滚。<code>TransactionManager</code> 给服务器和框架用，还能返回 <code>Transaction</code> 对象（用它登记资源），并支持 <code>suspend()</code> 和 <code>resume()</code>。没有它就无法挂起事务。</p>
+</div>
+</details>
+<details>
+<summary><span lang="ru">Какие режимы распространения Spring работают с <code>JtaTransactionManager</code>?</span>
+<span class="zh" lang="zh-CN">JtaTransactionManager 支持哪些 Spring 传播方式？</span></summary>
+<div class="follow-answer">
+<p lang="ru"><code>REQUIRED</code>, <code>SUPPORTS</code>, <code>MANDATORY</code> и <code>NEVER</code> работают всегда. <code>REQUIRES_NEW</code> и <code>NOT_SUPPORTED</code> требуют приостановки, поэтому нужен JTA <code>TransactionManager</code>; если доступен только <code>UserTransaction</code>, Spring выбросит <code>TransactionSuspensionNotSupportedException</code>. <code>NESTED</code> обычно не работает: Spring пытается начать вложенную JTA-транзакцию, а стандартные менеджеры её не поддерживают, и получается <code>NestedTransactionNotSupportedException</code>.</p>
+<p class="translation" lang="zh-CN"><code>REQUIRED</code>、<code>SUPPORTS</code>、<code>MANDATORY</code>、<code>NEVER</code> 总是可用。<code>REQUIRES_NEW</code> 和 <code>NOT_SUPPORTED</code> 需要挂起事务，因此必须有 JTA 的 <code>TransactionManager</code>；只有 <code>UserTransaction</code> 时 Spring 会抛出 <code>TransactionSuspensionNotSupportedException</code>。<code>NESTED</code> 通常不可用：Spring 会尝试开启嵌套的 JTA 事务，而标准管理器不支持，结果是 <code>NestedTransactionNotSupportedException</code>。</p>
+</div>
+</details>
+<details>
+<summary><span lang="ru">Можно ли задать <code>isolation</code> в <code>@Transactional</code> при JTA?</span>
+<span class="zh" lang="zh-CN">使用 JTA 时能在 @Transactional 中指定隔离级别吗？</span></summary>
+<div class="follow-answer">
+<p lang="ru">По умолчанию нет. JTA не управляет уровнем изоляции, и <code>JtaTransactionManager</code> на значение, отличное от <code>DEFAULT</code>, выдаёт <code>InvalidIsolationLevelException</code>. Уровень задают в настройках каждого источника данных. Флаг <code>allowCustomIsolationLevels</code> только разрешает такое значение, если ресурс сам умеет его применить.</p>
+<p class="translation" lang="zh-CN">默认不行。JTA 不管理隔离级别，隔离级别不是 <code>DEFAULT</code> 时，<code>JtaTransactionManager</code> 会抛出 <code>InvalidIsolationLevelException</code>。隔离级别在各数据源的配置中设置。<code>allowCustomIsolationLevels</code> 只是允许这种设置，前提是资源自己能应用它。</p>
+</div>
+</details>
+<details>
+<summary><span lang="ru">Нужен ли JTA, если база данных одна?</span>
+<span class="zh" lang="zh-CN">只有一个数据库时需要 JTA 吗？</span></summary>
+<div class="follow-answer">
+<p lang="ru">Обычно нет. Для одного ресурса локальная транзакция (<code>JpaTransactionManager</code>, <code>JdbcTransactionManager</code>) проще и быстрее. JTA нужен, когда в одной транзакции участвуют несколько ресурсов, или когда приложение работает на сервере, где ресурсы уже настроены через JTA. Даже в JTA при одном участнике менеджер выполняет однофазную фиксацию.</p>
+<p class="translation" lang="zh-CN">通常不需要。单一资源用本地事务（<code>JpaTransactionManager</code>、<code>JdbcTransactionManager</code>）更简单、更快。只有一个事务涉及多个资源，或应用运行在资源已按 JTA 配置的服务器上时才需要 JTA。即使用 JTA，只有一个参与者时管理器也只做一阶段提交。</p>
+</div>
+</details>
+<details>
+<summary><span lang="ru">Что означает <code>RollbackException</code> при <code>commit()</code>?</span>
+<span class="zh" lang="zh-CN">commit() 时抛出 RollbackException 是什么意思？</span></summary>
+<div class="follow-answer">
+<p lang="ru">Транзакцию не удалось зафиксировать, и она уже <strong>откачена</strong>. Причины: кто-то вызвал <code>setRollbackOnly()</code>, истёк тайм-аут или участник на этапе подготовки ответил «нет». После этого исключения <code>rollback()</code> вызывать не нужно: транзакция уже завершена и не связана с потоком.</p>
+<p class="translation" lang="zh-CN">事务没能提交，且已经<strong>回滚</strong>。原因可能是有人调用了 <code>setRollbackOnly()</code>、超时，或有参与者在准备阶段回答“否”。出现该异常后不需要再调用 <code>rollback()</code>：事务已经结束，也不再与线程关联。</p>
+</div>
+</details>
+<details>
+<summary><span lang="ru">Что делает тайм-аут транзакции?</span>
+<span class="zh" lang="zh-CN">事务超时起什么作用？</span></summary>
+<div class="follow-answer">
+<p lang="ru"><code>setTransactionTimeout(сек)</code> задаёт предельное время для следующих транзакций потока. Когда время истекает, менеджер помечает транзакцию на откат или откатывает её; уже выполняющийся SQL-запрос он обычно не прерывает. В итоге <code>commit()</code> выбросит <code>RollbackException</code>. В Spring это атрибут <code>timeout</code>.</p>
+<p class="translation" lang="zh-CN"><code>setTransactionTimeout(秒)</code> 为该线程之后开启的事务设置时限。超时后，管理器把事务标记为只能回滚或直接回滚；通常不会中断正在执行的 SQL。最终 <code>commit()</code> 抛出 <code>RollbackException</code>。Spring 中对应 <code>timeout</code> 属性。</p>
+</div>
+</details>
+</section>
+
+<section class="topic" id="q2" aria-labelledby="title2">
+<h2 id="title2"><span class="num">2.</span> <span lang="ru">Двухфазная фиксация в распределённых транзакциях (two-phase commit protocol)</span>
+<span class="zh" lang="zh-CN">分布式事务中的两阶段提交协议</span></h2>
+<h3><span lang="ru">Основной ответ</span> <span class="zh" lang="zh-CN">主回答</span></h3>
+<div class="lead">
+<p lang="ru"><strong>Двухфазная фиксация</strong> (2PC) — протокол атомарной фиксации. Он гарантирует, что все участники распределённой транзакции либо <strong>все фиксируют</strong> изменения, либо <strong>все откатывают</strong>, даже если это разные системы. <strong>Координатор</strong> — менеджер транзакций, <strong>участники</strong> — менеджеры ресурсов (БД, брокеры сообщений).</p>
+<p class="translation" lang="zh-CN"><strong>两阶段提交</strong>（2PC）是原子提交协议。它保证分布式事务的参与者要么<strong>全部提交</strong>，要么<strong>全部回滚</strong>，即使它们是不同的系统。<strong>协调者</strong>是事务管理器，<strong>参与者</strong>是资源管理器（数据库、消息代理）。</p>
+</div>
+<h4><span lang="ru">Фаза 1 — подготовка (голосование)</span> <span class="zh" lang="zh-CN">第一阶段：准备（投票）</span></h4>
+<ul class="points">
+<li>
+<p lang="ru">Координатор отправляет каждому участнику <code>prepare</code> (<code>XAResource.prepare(xid)</code>).</p>
+<p class="translation" lang="zh-CN">协调者向每个参与者发送 <code>prepare</code>（<code>XAResource.prepare(xid)</code>）。</p>
+</li>
+<li>
+<p lang="ru">Участник проверяет, может ли он зафиксировать изменения, <strong>надёжно записывает их и отметку «подготовлено» в свой журнал</strong> и сохраняет блокировки. Затем отвечает: <strong>«да»</strong> (<code>XA_OK</code>), <strong>«нет»</strong> (исключение) или <strong>«только чтение»</strong> (<code>XA_RDONLY</code>: изменений нет, во второй фазе он не участвует).</p>
+<p class="translation" lang="zh-CN">参与者检查能否提交，<strong>把修改和“已准备”标记可靠地写入自己的日志</strong>，并继续持有锁。然后回答<strong>“是”</strong>（<code>XA_OK</code>）、<strong>“否”</strong>（抛异常）或<strong>“只读”</strong>（<code>XA_RDONLY</code>：没有修改，不参加第二阶段）。</p>
+</li>
+<li>
+<p lang="ru">После ответа «да» участник <strong>теряет право решать сам</strong>: он обязан ждать решения координатора, даже после перезапуска.</p>
+<p class="translation" lang="zh-CN">回答“是”之后，参与者<strong>失去自行决定的权利</strong>：即使重启，也必须等待协调者的决定。</p>
+</li>
+</ul>
+<h4><span lang="ru">Фаза 2 — фиксация (решение)</span> <span class="zh" lang="zh-CN">第二阶段：提交（决定）</span></h4>
+<ul class="points">
+<li>
+<p lang="ru">Если все ответили «да», координатор <strong>записывает решение «commit» в свой журнал</strong> — это точка невозврата — и отправляет всем <code>commit</code>. Если хотя бы один ответил «нет» или не ответил, координатор отправляет всем <code>rollback</code>.</p>
+<p class="translation" lang="zh-CN">所有参与者都回答“是”时，协调者<strong>把“提交”决定写入自己的日志</strong>——这是不可回头的点——然后向所有参与者发送 <code>commit</code>。只要有一个回答“否”或没有回应，协调者就向所有参与者发送 <code>rollback</code>。</p>
+</li>
+<li>
+<p lang="ru">Участники выполняют команду, снимают блокировки и подтверждают. Когда все подтвердили, координатор может забыть транзакцию.</p>
+<p class="translation" lang="zh-CN">参与者执行指令、释放锁并确认。全部确认后，协调者可以删除该事务的记录。</p>
+</li>
+</ul>
+<div class="table-scroll" role="region" tabindex="0" aria-label="Ход 2PC">
+<table>
+<thead><tr><th scope="col">Шаг<span class="zh" lang="zh-CN">步骤</span></th><th scope="col">Координатор<span class="zh" lang="zh-CN">协调者</span></th><th scope="col">Участник A<span class="zh" lang="zh-CN">参与者 A</span></th><th scope="col">Участник B<span class="zh" lang="zh-CN">参与者 B</span></th></tr></thead>
+<tbody>
+<tr><th scope="row">1</th><td><code>prepare</code> → A, B<span class="zh" lang="zh-CN">向 A、B 发送 prepare</span></td><td>Журнал, «да»<span class="zh" lang="zh-CN">写日志，答“是”</span></td><td>Журнал, «да»<span class="zh" lang="zh-CN">写日志，答“是”</span></td></tr>
+<tr><th scope="row">2</th><td>Пишет «commit» в журнал<span class="zh" lang="zh-CN">把“提交”写入日志</span></td><td>—</td><td>—</td></tr>
+<tr><th scope="row">3</th><td><code>commit</code> → A, B<span class="zh" lang="zh-CN">向 A、B 发送 commit</span></td><td>Фиксирует, снимает блокировки<span class="zh" lang="zh-CN">提交并释放锁</span></td><td>Фиксирует, снимает блокировки<span class="zh" lang="zh-CN">提交并释放锁</span></td></tr>
+<tr><th scope="row">4</th><td>Получил подтверждения, забывает транзакцию<span class="zh" lang="zh-CN">收到确认，删除事务记录</span></td><td>—</td><td>—</td></tr>
+</tbody>
+</table>
+</div>
+<h4><span lang="ru">Сбои и восстановление</span> <span class="zh" lang="zh-CN">故障与恢复</span></h4>
+<div class="table-scroll" role="region" tabindex="0" aria-label="Сбои 2PC">
+<table>
+<thead><tr><th scope="col">Когда сбой<span class="zh" lang="zh-CN">故障时机</span></th><th scope="col">Что происходит<span class="zh" lang="zh-CN">结果</span></th></tr></thead>
+<tbody>
+<tr><th scope="row">Участник упал до ответа на <code>prepare</code><span class="zh" lang="zh-CN">参与者在回应 prepare 之前宕机</span></th><td>Координатор считает это ответом «нет» и откатывает всех.<span class="zh" lang="zh-CN">协调者视为“否”，全部回滚。</span></td></tr>
+<tr><th scope="row">Участник упал после «да»<span class="zh" lang="zh-CN">参与者回答“是”之后宕机</span></th><td>После перезапуска он находит в журнале подготовленную транзакцию и ждёт. Менеджер вызывает <code>recover()</code>, получает список таких <code>Xid</code> и завершает их по своему журналу.<span class="zh" lang="zh-CN">重启后在日志中发现已准备的事务并等待。管理器调用 recover() 获取这些 Xid，按自己的日志完成它们。</span></td></tr>
+<tr><th scope="row">Координатор упал до записи решения<span class="zh" lang="zh-CN">协调者在写入决定之前宕机</span></th><td>Решения в журнале нет, поэтому при восстановлении транзакция откатывается (presumed abort). Пока координатор не восстановился, подготовленные участники ждут и держат блокировки.<span class="zh" lang="zh-CN">日志中没有决定，恢复时回滚（推定中止）。在协调者恢复之前，已准备的参与者一直等待并持有锁。</span></td></tr>
+<tr><th scope="row">Координатор упал после записи «commit»<span class="zh" lang="zh-CN">协调者在写入“提交”之后宕机</span></th><td>При восстановлении он повторяет <code>commit</code> для всех участников.<span class="zh" lang="zh-CN">恢复后向所有参与者重发 commit。</span></td></tr>
+<tr><th scope="row">Связи долго нет, ресурс или администратор решили сами<span class="zh" lang="zh-CN">长时间失联，资源或管理员自行决定</span></th><td><strong>Эвристическое решение.</strong> Если оно не совпало с решением координатора, данные расходятся: <code>HeuristicMixedException</code>, нужен ручной разбор и <code>forget()</code>.<span class="zh" lang="zh-CN">启发式决定。若与协调者的决定不一致，数据就会不一致：HeuristicMixedException，需要人工处理并调用 forget()。</span></td></tr>
+</tbody>
+</table>
+</div>
+<h4><span lang="ru">Оптимизации</span> <span class="zh" lang="zh-CN">优化</span></h4>
+<ul class="points">
+<li>
+<p lang="ru"><strong>Однофазная фиксация.</strong> Если участник один, <code>prepare</code> не нужен: менеджер сразу вызывает <code>commit(xid, true)</code>.</p>
+<p class="translation" lang="zh-CN"><strong>一阶段提交。</strong>只有一个参与者时不需要 <code>prepare</code>，管理器直接调用 <code>commit(xid, true)</code>。</p>
+</li>
+<li>
+<p lang="ru"><strong>Только чтение.</strong> Участник с ответом <code>XA_RDONLY</code> выходит из протокола и во второй фазе команд не получает.</p>
+<p class="translation" lang="zh-CN"><strong>只读优化。</strong>回答 <code>XA_RDONLY</code> 的参与者退出协议，第二阶段不再收到指令。</p>
+</li>
+<li>
+<p lang="ru"><strong>Предполагаемый откат</strong> (presumed abort). Координатор пишет в журнал только решение «commit»; нет записи — значит откат. Это уменьшает число записей на диск.</p>
+<p class="translation" lang="zh-CN"><strong>推定中止</strong>（presumed abort）。协调者只把“提交”决定写入日志；没有记录就表示回滚。这样可以减少写盘次数。</p>
+</li>
+<li>
+<p lang="ru"><strong>Last Resource Commit.</strong> Некоторые менеджеры позволяют добавить один ресурс без XA: его фиксируют последним, между фазами. Если сбой случится именно в этот момент, результат может оказаться неопределённым.</p>
+<p class="translation" lang="zh-CN"><strong>最后资源提交。</strong>部分管理器允许加入一个不支持 XA 的资源：在两个阶段之间最后提交它。如果恰好在这时出故障，结果可能无法确定。</p>
+</li>
+</ul>
+<h4><span lang="ru">Недостатки</span> <span class="zh" lang="zh-CN">缺点</span></h4>
+<ul class="points">
+<li>
+<p lang="ru"><strong>Блокирующий протокол.</strong> Если координатор недоступен, подготовленные участники ждут и держат блокировки.</p>
+<p class="translation" lang="zh-CN"><strong>阻塞协议。</strong>协调者不可用时，已准备的参与者一直等待并持有锁。</p>
+</li>
+<li>
+<p lang="ru"><strong>Затраты.</strong> Минимум четыре сообщения на участника (prepare, ответ, commit, подтверждение) и обязательные записи в журнал. Блокировки держатся дольше, пропускная способность падает.</p>
+<p class="translation" lang="zh-CN"><strong>开销。</strong>每个参与者至少四条消息（prepare、回应、commit、确认），还要强制写日志。锁持有时间更长，吞吐量下降。</p>
+</li>
+<li>
+<p lang="ru"><strong>Требования.</strong> Все участники должны поддерживать XA, а связь между ними должна быть надёжной. Для микросервисов по HTTP 2PC обычно не используют: вместо него применяют саги и transactional outbox.</p>
+<p class="translation" lang="zh-CN"><strong>前提条件。</strong>所有参与者都必须支持 XA，彼此之间的通信也要可靠。HTTP 微服务之间一般不用 2PC，而是用 Saga 和事务发件箱（transactional outbox）。</p>
+</li>
+</ul>
+<h3 class="follow-heading"><span lang="ru">Дополнительные вопросы</span> <span class="zh" lang="zh-CN">老师追问</span></h3>
+<details>
+<summary><span lang="ru">Почему участник после ответа «да» не может сам откатить транзакцию?</span>
+<span class="zh" lang="zh-CN">为什么参与者回答“是”之后不能自行回滚？</span></summary>
+<div class="follow-answer">
+<p lang="ru">Координатор мог уже принять решение «commit», и другие участники уже зафиксировали изменения. Если этот участник откатит свою часть, атомарность нарушится. Поэтому он ждёт решения; самостоятельное решение считается эвристическим и требует ручного разбора.</p>
+<p class="translation" lang="zh-CN">协调者可能已经决定提交，其他参与者也已提交。如果这个参与者自行回滚，就破坏了原子性。所以它只能等待；自行做出的决定属于启发式决定，需要人工处理。</p>
+</div>
+</details>
+<details>
+<summary><span lang="ru">Как увидеть «зависшую» подготовленную транзакцию в БД?</span>
+<span class="zh" lang="zh-CN">如何在数据库中看到“悬而未决”的已准备事务？</span></summary>
+<div class="follow-answer">
+<p lang="ru">В PostgreSQL подготовленные транзакции видны в представлении <code>pg_prepared_xacts</code>. Завершить вручную: <code>COMMIT PREPARED 'id'</code> или <code>ROLLBACK PREPARED 'id'</code>. Пока такая транзакция висит, она держит блокировки и мешает очистке старых версий строк (VACUUM).</p>
+<p class="translation" lang="zh-CN">PostgreSQL 中可在 <code>pg_prepared_xacts</code> 视图里看到已准备的事务。手动完成：<code>COMMIT PREPARED 'id'</code> 或 <code>ROLLBACK PREPARED 'id'</code>。这样的事务悬而未决时会一直持有锁，并妨碍清理旧的行版本（VACUUM）。</p>
+</div>
+</details>
+<details>
+<summary><span lang="ru">Гарантирует ли 2PC изоляцию между ресурсами?</span>
+<span class="zh" lang="zh-CN">2PC 能保证跨资源的隔离性吗？</span></summary>
+<div class="follow-answer">
+<p lang="ru">Нет. 2PC отвечает только за <strong>атомарность</strong> общего результата. Изоляцию каждый ресурс обеспечивает сам, со своим уровнем. Общего снимка данных для двух разных БД нет: другая транзакция может увидеть изменения в одной БД раньше, чем в другой.</p>
+<p class="translation" lang="zh-CN">不能。2PC 只负责整体结果的<strong>原子性</strong>。隔离性由各资源按自己的级别分别保证。两个不同数据库之间没有统一的数据快照：别的事务可能先在一个库里看到修改，后在另一个库里看到。</p>
+</div>
+</details>
+<details>
+<summary><span lang="ru">Чем 2PC отличается от саги?</span>
+<span class="zh" lang="zh-CN">2PC 与 Saga 有什么区别？</span></summary>
+<div class="follow-answer">
+<div class="table-scroll" role="region" tabindex="0" aria-label="2PC и сага">
+<table>
+<thead><tr><th scope="col">Критерий<span class="zh" lang="zh-CN">维度</span></th><th scope="col">2PC</th><th scope="col">Сага<span class="zh" lang="zh-CN">Saga</span></th></tr></thead>
+<tbody>
+<tr><th scope="row">Видимость изменений<span class="zh" lang="zh-CN">修改何时可见</span></th><td>Все сразу после фиксации<span class="zh" lang="zh-CN">提交后同时可见</span></td><td>По шагам, промежуточные состояния видны<span class="zh" lang="zh-CN">逐步可见，中间状态也可见</span></td></tr>
+<tr><th scope="row">Откат<span class="zh" lang="zh-CN">回滚</span></th><td>Автоматический, через протокол<span class="zh" lang="zh-CN">由协议自动完成</span></td><td>Компенсирующие действия пишет разработчик<span class="zh" lang="zh-CN">由开发者编写补偿操作</span></td></tr>
+<tr><th scope="row">Блокировки<span class="zh" lang="zh-CN">锁</span></th><td>Держатся до конца протокола<span class="zh" lang="zh-CN">持有到协议结束</span></td><td>Только внутри каждой локальной транзакции<span class="zh" lang="zh-CN">只在各本地事务内</span></td></tr>
+<tr><th scope="row">Где применяют<span class="zh" lang="zh-CN">适用场景</span></th><td>Несколько XA-ресурсов в одной системе<span class="zh" lang="zh-CN">同一系统中的多个 XA 资源</span></td><td>Микросервисы, долгие процессы<span class="zh" lang="zh-CN">微服务、长流程</span></td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</details>
+<details>
+<summary><span lang="ru">Чем 2PC отличается от трёхфазной фиксации (3PC)?</span>
+<span class="zh" lang="zh-CN">2PC 与三阶段提交（3PC）有什么区别？</span></summary>
+<div class="follow-answer">
+<p lang="ru">В 3PC между голосованием и фиксацией есть фаза pre-commit. Она уменьшает блокировку при отказе координатора, но рассчитана на сеть с предсказуемыми задержками и требует больше сообщений. В XA и в Java-менеджерах транзакций используется 2PC.</p>
+<p class="translation" lang="zh-CN">3PC 在投票和提交之间多了一个预提交（pre-commit）阶段。它能减少协调者故障时的阻塞，但假设网络延迟可预测，而且消息更多。XA 和 Java 事务管理器使用的是 2PC。</p>
+</div>
+</details>
+</section>
+
+<section class="topic" id="q3" aria-labelledby="title3">
+<h2 id="title3"><span class="num">3.</span> <span lang="ru">Распределённые транзакции, спецификация XA. Реализация в приложениях на базе Jakarta EE и Spring</span>
+<span class="zh" lang="zh-CN">分布式事务与 XA 规范；在 Jakarta EE 和 Spring 应用中的实现</span></h2>
+<h3><span lang="ru">Основной ответ</span> <span class="zh" lang="zh-CN">主回答</span></h3>
+<div class="lead">
+<p lang="ru"><strong>Распределённая (глобальная) транзакция</strong> — одна логическая транзакция, в которой участвуют несколько ресурсов: например, две разные БД или БД и брокер сообщений. У каждого ресурса своя часть работы, а менеджер транзакций объединяет их в одну транзакцию с общим результатом.</p>
+<p class="translation" lang="zh-CN"><strong>分布式（全局）事务</strong>是涉及多个资源的一个逻辑事务，例如两个不同的数据库，或数据库加消息代理。每个资源完成自己那部分工作，事务管理器把它们合成一个结果统一的事务。</p>
+</div>
+<h4><span lang="ru">Модель X/Open DTP и спецификация XA</span> <span class="zh" lang="zh-CN">X/Open DTP 模型与 XA 规范</span></h4>
+<ul class="points">
+<li>
+<p lang="ru"><strong>Спецификацию XA</strong> опубликовал консорциум X/Open (сейчас The Open Group) в 1991 году. Она входит в модель <strong>DTP</strong> (Distributed Transaction Processing) и описывает интерфейс между менеджером транзакций и менеджером ресурсов.</p>
+<p class="translation" lang="zh-CN"><strong>XA 规范</strong>由 X/Open（现 The Open Group）于 1991 年发布。它属于 <strong>DTP</strong>（分布式事务处理）模型，规定事务管理器与资源管理器之间的接口。</p>
+</li>
+<li>
+<p lang="ru">Роли модели: <strong>AP</strong> — прикладная программа, <strong>TM</strong> — менеджер транзакций, <strong>RM</strong> — менеджер ресурсов. Интерфейс <strong>TX</strong> связывает AP и TM (<code>tx_begin</code>, <code>tx_commit</code>, <code>tx_rollback</code>), интерфейс <strong>XA</strong> — TM и RM (<code>xa_start</code>, <code>xa_end</code>, <code>xa_prepare</code>, <code>xa_commit</code>, <code>xa_rollback</code>, <code>xa_recover</code>, <code>xa_forget</code>). Через вызовы XA выполняется двухфазная фиксация.</p>
+<p class="translation" lang="zh-CN">模型中的角色：<strong>AP</strong> 应用程序、<strong>TM</strong> 事务管理器、<strong>RM</strong> 资源管理器。<strong>TX</strong> 接口连接 AP 与 TM（<code>tx_begin</code>、<code>tx_commit</code>、<code>tx_rollback</code>），<strong>XA</strong> 接口连接 TM 与 RM（<code>xa_start</code>、<code>xa_end</code>、<code>xa_prepare</code>、<code>xa_commit</code>、<code>xa_rollback</code>、<code>xa_recover</code>、<code>xa_forget</code>）。两阶段提交就通过 XA 调用完成。</p>
+</li>
+</ul>
+<div class="flow">
+<div class="flow-row"><span class="st end">AP · приложение<small lang="zh-CN">应用程序</small></span><span class="arr">TX</span><span class="st hl">TM · менеджер транзакций<small lang="zh-CN">事务管理器</small></span><span class="arr">XA</span><span class="st ">RM · БД, брокер<small lang="zh-CN">资源管理器</small></span></div>
+</div>
+<ul class="points">
+<li>
+<p lang="ru"><strong>В Java</strong> интерфейсу TX соответствуют <code>UserTransaction</code> и <code>TransactionManager</code>, интерфейсу XA — <code>javax.transaction.xa.XAResource</code>.</p>
+<p class="translation" lang="zh-CN"><strong>在 Java 中</strong>，TX 接口对应 <code>UserTransaction</code> 和 <code>TransactionManager</code>，XA 接口对应 <code>javax.transaction.xa.XAResource</code>。</p>
+</li>
+<li>
+<p lang="ru"><strong>Идентификатор <code>Xid</code></strong> состоит из <code>formatId</code>, <strong>глобального идентификатора транзакции</strong> (gtrid) и <strong>квалификатора ветви</strong> (bqual). Каждый ресурс работает в своей <strong>ветви</strong> (branch): gtrid у всех ветвей общий, bqual — свой.</p>
+<p class="translation" lang="zh-CN"><strong>标识符 <code>Xid</code></strong> 由 <code>formatId</code>、<strong>全局事务 ID</strong>（gtrid）和<strong>分支限定符</strong>（bqual）组成。每个资源在自己的<strong>分支</strong>（branch）中工作：所有分支的 gtrid 相同，bqual 各不相同。</p>
+</li>
+</ul>
+<h4><span lang="ru">Как ресурс участвует в транзакции</span> <span class="zh" lang="zh-CN">资源如何参与事务</span></h4>
+<div class="table-scroll" role="region" tabindex="0" aria-label="Шаги XA">
+<table>
+<thead><tr><th scope="col">Шаг<span class="zh" lang="zh-CN">步骤</span></th><th scope="col">Вызов<span class="zh" lang="zh-CN">调用</span></th><th scope="col">Что происходит<span class="zh" lang="zh-CN">作用</span></th></tr></thead>
+<tbody>
+<tr><th scope="row">1</th><td><code>begin()</code></td><td>Менеджер создаёт глобальную транзакцию и Xid<span class="zh" lang="zh-CN">管理器创建全局事务和 Xid</span></td></tr>
+<tr><th scope="row">2</th><td><code>enlistResource(xaRes)</code> → <code>start(xid, TMNOFLAGS)</code></td><td>Ресурс связывает соединение с ветвью<span class="zh" lang="zh-CN">资源把连接关联到分支</span></td></tr>
+<tr><th scope="row">3</th><td>SQL, отправка сообщений<span class="zh" lang="zh-CN">SQL、发送消息</span></td><td>Работа выполняется внутри ветви<span class="zh" lang="zh-CN">在分支内执行操作</span></td></tr>
+<tr><th scope="row">4</th><td><code>end(xid, TMSUCCESS)</code></td><td>Работа ветви закончена<span class="zh" lang="zh-CN">分支工作结束</span></td></tr>
+<tr><th scope="row">5</th><td><code>prepare(xid)</code> → <code>commit(xid, false)</code></td><td>Двухфазная фиксация; при одном ресурсе — <code>commit(xid, true)</code><span class="zh" lang="zh-CN">两阶段提交；只有一个资源时为 commit(xid, true)</span></td></tr>
+<tr><th scope="row">6</th><td><code>recover()</code></td><td>После сбоя менеджер получает подготовленные ветви и завершает их<span class="zh" lang="zh-CN">故障后管理器取回已准备的分支并完成它们</span></td></tr>
+</tbody>
+</table>
+</div>
+<p lang="ru">Java API ресурсов: JDBC — <code>javax.sql.XADataSource</code> → <code>XAConnection.getXAResource()</code>; JMS — <code>XAConnectionFactory</code>; другие системы — адаптеры ресурсов Jakarta Connectors (JCA).</p>
+<p class="translation" lang="zh-CN">资源侧的 Java API：JDBC 为 <code>javax.sql.XADataSource</code> → <code>XAConnection.getXAResource()</code>；JMS 为 <code>XAConnectionFactory</code>；其他系统通过 Jakarta Connectors（JCA）资源适配器接入。</p>
+<h4><span lang="ru">Реализация в Jakarta EE</span> <span class="zh" lang="zh-CN">在 Jakarta EE 中实现</span></h4>
+<ul class="points">
+<li>
+<p lang="ru"><strong>Менеджер встроен в сервер</strong>: в WildFly — Narayana, в GlassFish и Payara — собственный менеджер сервера. Приложению ничего подключать не нужно.</p>
+<p class="translation" lang="zh-CN"><strong>管理器内置于服务器</strong>：WildFly 是 Narayana，GlassFish 和 Payara 用服务器自带的管理器。应用不需要额外引入。</p>
+</li>
+<li>
+<p lang="ru"><strong>XA-ресурсы настраивают на сервере</strong>: например, <code>xa-datasource</code> в WildFly с классом <code>org.postgresql.xa.PGXADataSource</code> или пул JDBC с типом <code>javax.sql.XADataSource</code> в GlassFish. Можно описать и в коде через <code>@DataSourceDefinition</code>. JMS подключается через адаптер ресурсов брокера.</p>
+<p class="translation" lang="zh-CN"><strong>XA 资源在服务器上配置</strong>：例如 WildFly 中类为 <code>org.postgresql.xa.PGXADataSource</code> 的 <code>xa-datasource</code>，或 GlassFish 中类型为 <code>javax.sql.XADataSource</code> 的 JDBC 连接池。也可以在代码里用 <code>@DataSourceDefinition</code> 声明。JMS 通过消息代理的资源适配器接入。</p>
+</li>
+<li>
+<p lang="ru"><strong>Границы</strong> задаются как обычно: CMT в EJB, <code>@Transactional</code> в CDI или <code>UserTransaction</code>. Для JPA в <code>persistence.xml</code> указывают <code>transaction-type="JTA"</code> и <code>jta-data-source</code>.</p>
+<p class="translation" lang="zh-CN"><strong>事务边界</strong>照常划定：EJB 的 CMT、CDI 的 <code>@Transactional</code> 或 <code>UserTransaction</code>。JPA 在 <code>persistence.xml</code> 中设置 <code>transaction-type="JTA"</code> 和 <code>jta-data-source</code>。</p>
+</li>
+<li>
+<p lang="ru"><strong>Контейнер сам подключает ресурсы</strong> к текущей транзакции и выполняет 2PC. Менеджер восстановления сервера периодически вызывает <code>recover()</code> и завершает зависшие ветви.</p>
+<p class="translation" lang="zh-CN"><strong>容器自动把资源登记</strong>到当前事务并执行 2PC。服务器的恢复管理器定期调用 <code>recover()</code>，完成悬而未决的分支。</p>
+</li>
+</ul>
+<pre><code>@ApplicationScoped
+public class OrderService {
+    @PersistenceContext(unitName = "orders") EntityManager em;   // JTA, XA DataSource
+    @Inject JMSContext jms;
+    @Resource(lookup = "java:/jms/queue/Orders") Queue queue;
+
+    @Transactional                        // одна глобальная транзакция
+    public void place(Order o) {
+        em.persist(o);                    // ветвь 1: БД
+        jms.createProducer().send(queue, o.getId());   // ветвь 2: брокер
+    }                                     // выход из метода: 2PC
+}</code></pre>
+<h4><span lang="ru">Реализация в Spring</span> <span class="zh" lang="zh-CN">在 Spring 中实现</span></h4>
+<ul class="points">
+<li>
+<p lang="ru"><strong>Менеджер транзакций</strong> — <code>JtaTransactionManager</code>. На сервере он использует менеджер сервера из JNDI, а DataSource и ConnectionFactory тоже берут из JNDI (в Boot — <code>spring.datasource.jndi-name</code>).</p>
+<p class="translation" lang="zh-CN"><strong>事务管理器</strong>是 <code>JtaTransactionManager</code>。在服务器上，它使用 JNDI 中服务器的管理器，DataSource 和 ConnectionFactory 也从 JNDI 获取（Boot 中为 <code>spring.datasource.jndi-name</code>）。</p>
+</li>
+<li>
+<p lang="ru"><strong>Без сервера</strong> подключают встроенный менеджер (Atomikos, Narayana) через его стартер. Он оборачивает <code>XADataSource</code> и XA-фабрику JMS в обычные <code>DataSource</code> и <code>ConnectionFactory</code>, которые сами входят в текущую транзакцию.</p>
+<p class="translation" lang="zh-CN"><strong>不用服务器时</strong>，通过 starter 引入嵌入式管理器（Atomikos、Narayana）。它把 <code>XADataSource</code> 和 JMS 的 XA 工厂包装成普通的 <code>DataSource</code> 和 <code>ConnectionFactory</code>，它们会自动加入当前事务。</p>
+</li>
+<li>
+<p lang="ru"><strong>Код сервиса тот же</strong>: <code>@Transactional</code>, репозитории, <code>JmsTemplate</code>. Каждое соединение, полученное внутри метода, становится ветвью глобальной транзакции.</p>
+<p class="translation" lang="zh-CN"><strong>服务代码不变</strong>：<code>@Transactional</code>、Repository、<code>JmsTemplate</code>。方法内获取的每个连接都成为全局事务的一个分支。</p>
+</li>
+<li>
+<p lang="ru"><strong>Если XA не нужен или невозможен</strong>, используют другие подходы: одна транзакция БД + transactional outbox, саги или «best effort 1PC» — локальные транзакции, которые фиксируют одну за другой. Они не дают полной атомарности, поэтому нужны идемпотентность и обработка повторов. Построенный на этой идее <code>ChainedTransactionManager</code> из Spring Data объявлен устаревшим.</p>
+<p class="translation" lang="zh-CN"><strong>不需要或无法使用 XA 时</strong>，可以改用其他方式：单个数据库事务 + 事务发件箱、Saga，或“尽力而为的一阶段提交”（best effort 1PC）——依次提交多个本地事务。它们不能保证完全的原子性，所以需要幂等和重试处理。基于这种思路的 Spring Data <code>ChainedTransactionManager</code> 已被标为过时。</p>
+</li>
+</ul>
+<div class="table-scroll" role="region" tabindex="0" aria-label="Jakarta EE и Spring">
+<table>
+<thead><tr><th scope="col">Критерий<span class="zh" lang="zh-CN">维度</span></th><th scope="col">Jakarta EE</th><th scope="col">Spring</th></tr></thead>
+<tbody>
+<tr><th scope="row">Менеджер транзакций<span class="zh" lang="zh-CN">事务管理器</span></th><td>Встроен в сервер<span class="zh" lang="zh-CN">内置于服务器</span></td><td><code>JtaTransactionManager</code> поверх менеджера сервера или встроенного (Atomikos, Narayana)<span class="zh" lang="zh-CN">基于服务器的或嵌入式的管理器</span></td></tr>
+<tr><th scope="row">Настройка XA-ресурсов<span class="zh" lang="zh-CN">XA 资源配置</span></th><td>На сервере или <code>@DataSourceDefinition</code><span class="zh" lang="zh-CN">服务器上或 @DataSourceDefinition</span></td><td>JNDI на сервере или обёртки встроенного менеджера<span class="zh" lang="zh-CN">服务器上的 JNDI，或嵌入式管理器的包装 Bean</span></td></tr>
+<tr><th scope="row">Границы<span class="zh" lang="zh-CN">边界</span></th><td>CMT, <code>@Transactional</code> (CDI), <code>UserTransaction</code><span class="zh" lang="zh-CN">CMT、CDI 的 @Transactional、UserTransaction</span></td><td><code>@Transactional</code> (Spring), <code>TransactionTemplate</code><span class="zh" lang="zh-CN">Spring 的 @Transactional、TransactionTemplate</span></td></tr>
+<tr><th scope="row">Восстановление<span class="zh" lang="zh-CN">恢复</span></th><td>Менеджер восстановления сервера<span class="zh" lang="zh-CN">服务器的恢复管理器</span></td><td>Встроенный менеджер; журнал хранится у приложения<span class="zh" lang="zh-CN">嵌入式管理器；日志存放在应用侧</span></td></tr>
+</tbody>
+</table>
+</div>
+<h3 class="follow-heading"><span lang="ru">Дополнительные вопросы</span> <span class="zh" lang="zh-CN">老师追问</span></h3>
+<details>
+<summary><span lang="ru">Почему <code>XAResource</code> находится в <code>javax.transaction.xa</code>, а не в <code>jakarta</code>?</span>
+<span class="zh" lang="zh-CN">为什么 XAResource 在 javax.transaction.xa 而不在 jakarta 包中？</span></summary>
+<div class="follow-answer">
+<p lang="ru">Пакет <code>javax.transaction.xa</code> входит в саму Java SE (модуль <code>java.transaction.xa</code>), его используют, например, JDBC-драйверы. Jakarta EE не может переименовать пакеты Java SE, поэтому в Jakarta Transactions 2.0 переименован только <code>javax.transaction</code> → <code>jakarta.transaction</code>.</p>
+<p class="translation" lang="zh-CN"><code>javax.transaction.xa</code> 属于 Java SE 本身（模块 <code>java.transaction.xa</code>），JDBC 驱动等都在使用它。Jakarta EE 不能改名 Java SE 的包，所以 Jakarta Transactions 2.0 只把 <code>javax.transaction</code> 改成了 <code>jakarta.transaction</code>。</p>
+</div>
+</details>
+<details>
+<summary><span lang="ru">Что нужно настроить в PostgreSQL для XA?</span>
+<span class="zh" lang="zh-CN">PostgreSQL 使用 XA 需要配置什么？</span></summary>
+<div class="follow-answer">
+<p lang="ru">Параметр <code>max_prepared_transactions</code> по умолчанию равен <code>0</code>: подготовленные транзакции запрещены, и <code>prepare</code> завершится ошибкой. Его ставят не меньше числа одновременных XA-транзакций (обычно равным <code>max_connections</code>) и перезапускают сервер. В приложении используют класс <code>org.postgresql.xa.PGXADataSource</code>.</p>
+<p class="translation" lang="zh-CN"><code>max_prepared_transactions</code> 默认为 <code>0</code>：禁止已准备事务，<code>prepare</code> 会失败。需要把它设为不小于并发 XA 事务数（通常等于 <code>max_connections</code>）并重启数据库。应用中使用 <code>org.postgresql.xa.PGXADataSource</code>。</p>
+</div>
+</details>
+<details>
+<summary><span lang="ru">Что будет, если один из ресурсов не поддерживает XA?</span>
+<span class="zh" lang="zh-CN">如果某个资源不支持 XA 会怎样？</span></summary>
+<div class="follow-answer">
+<p lang="ru">Он не может проголосовать в первой фазе, поэтому полноценной 2PC с ним не получится. Варианты: Last Resource Commit (если менеджер его поддерживает и риск допустим), отдельная локальная транзакция с outbox и повторной отправкой, или компенсирующие действия.</p>
+<p class="translation" lang="zh-CN">它无法在第一阶段投票，所以不能和它做完整的 2PC。可选方案：最后资源提交（管理器支持且风险可接受时）、单独的本地事务加发件箱和重发，或补偿操作。</p>
+</div>
+</details>
+<details>
+<summary><span lang="ru">Можно ли провести XA-транзакцию между микросервисами по REST?</span>
+<span class="zh" lang="zh-CN">能否在通过 REST 通信的微服务之间做 XA 事务？</span></summary>
+<div class="follow-answer">
+<p lang="ru">Практически нет. XA рассчитан на ресурсы, которые менеджер вызывает напрямую через драйвер. Через HTTP контекст транзакции не передаётся, а держать блокировки во время сетевых вызовов опасно. Для микросервисов используют саги (например, MicroProfile LRA), outbox и идемпотентные операции.</p>
+<p class="translation" lang="zh-CN">基本不行。XA 面向管理器能通过驱动直接调用的资源。HTTP 调用不传递事务上下文，而且在网络调用期间持有锁很危险。微服务一般用 Saga（如 MicroProfile LRA）、发件箱和幂等操作。</p>
+</div>
+</details>
+<details>
+<summary><span lang="ru">Чем глобальная транзакция отличается от локальной?</span>
+<span class="zh" lang="zh-CN">全局事务与本地事务有什么区别？</span></summary>
+<div class="follow-answer">
+<p lang="ru"><strong>Локальной</strong> управляет сам ресурс, обычно через одно соединение (<code>Connection.commit()</code>). <strong>Глобальной</strong> управляет внешний менеджер транзакций: он объединяет ветви нескольких ресурсов под одним <code>Xid</code> и использует 2PC. Глобальная нужна для нескольких ресурсов, но она медленнее и сложнее в настройке.</p>
+<p class="translation" lang="zh-CN"><strong>本地事务</strong>由资源自己管理，通常通过一个连接（<code>Connection.commit()</code>）。<strong>全局事务</strong>由外部事务管理器管理：它把多个资源的分支放在同一个 <code>Xid</code> 下，并使用 2PC。多资源时需要全局事务，但它更慢，配置也更复杂。</p>
+</div>
+</details>
+<details>
+<summary><span lang="ru">Где хранится журнал встроенного менеджера и почему это важно?</span>
+<span class="zh" lang="zh-CN">嵌入式管理器的日志存放在哪里？为什么重要？</span></summary>
+<div class="follow-answer">
+<p lang="ru">Встроенный менеджер пишет журнал транзакций на диск самого приложения (у Narayana — object store, у Atomikos — свои файлы журнала). При перезапуске он читает журнал и завершает зависшие транзакции. Поэтому в Docker или Kubernetes журнал должен лежать на постоянном томе, а у каждого экземпляра приложения должен быть свой уникальный идентификатор узла.</p>
+<p class="translation" lang="zh-CN">嵌入式管理器把事务日志写在应用自己的磁盘上（Narayana 为 object store，Atomikos 有自己的日志文件）。重启时它读取日志并完成悬而未决的事务。所以在 Docker 或 Kubernetes 中，日志必须放在持久卷上，每个应用实例还要有唯一的节点标识。</p>
+</div>
+</details>
+</section>
+
+<section class="topic" id="q4" aria-labelledby="title4">
+<h2 id="title4"><span class="num">4.</span> <span lang="ru">Менеджеры транзакций. Использование менеджера транзакций в приложениях на базе Spring</span>
+<span class="zh" lang="zh-CN">事务管理器；在 Spring 应用中使用事务管理器</span></h2>
+<h3><span lang="ru">Основной ответ</span> <span class="zh" lang="zh-CN">主回答</span></h3>
+<div class="lead">
+<p lang="ru"><strong>Менеджер транзакций</strong> — компонент, который начинает транзакции, связывает их с потоком выполнения, следит за их состоянием и завершает их фиксацией или откатом. В Spring так называют также объект-стратегию, который реализует <code>PlatformTransactionManager</code> и скрывает конкретную технологию транзакций.</p>
+<p class="translation" lang="zh-CN"><strong>事务管理器</strong>是负责开启事务、把事务与执行线程关联、跟踪事务状态，并以提交或回滚结束事务的组件。在 Spring 中，这个词也指实现 <code>PlatformTransactionManager</code> 的策略对象，它屏蔽了具体的事务技术。</p>
+</div>
+<h4><span lang="ru">Что делает менеджер транзакций</span> <span class="zh" lang="zh-CN">事务管理器做什么</span></h4>
+<ul class="points">
+<li>
+<p lang="ru">Начинает транзакцию и связывает её с потоком (или с реактивным контекстом).</p>
+<p class="translation" lang="zh-CN">开启事务，并把它关联到线程（或响应式上下文）。</p>
+</li>
+<li>
+<p lang="ru">Решает, что делать при вызове внутри уже открытой транзакции: присоединиться, приостановить её или открыть новую (распространение).</p>
+<p class="translation" lang="zh-CN">决定在已有事务中被调用时怎么做：加入、挂起原事务还是新建（传播行为）。</p>
+</li>
+<li>
+<p lang="ru">Следит за тайм-аутом и отметкой rollback-only.</p>
+<p class="translation" lang="zh-CN">跟踪超时和“只能回滚”标记。</p>
+</li>
+<li>
+<p lang="ru">Завершает транзакцию: фиксирует или откатывает и вызывает колбэки синхронизации до и после завершения.</p>
+<p class="translation" lang="zh-CN">结束事务：提交或回滚，并在结束前后调用同步回调。</p>
+</li>
+<li>
+<p lang="ru">Глобальный менеджер (JTA) дополнительно координирует несколько ресурсов через 2PC и восстанавливает транзакции после сбоя.</p>
+<p class="translation" lang="zh-CN">全局管理器（JTA）还要通过 2PC 协调多个资源，并在故障后恢复事务。</p>
+</li>
+</ul>
+<h4><span lang="ru">Виды менеджеров</span> <span class="zh" lang="zh-CN">事务管理器的种类</span></h4>
+<div class="table-scroll" role="region" tabindex="0" aria-label="Виды менеджеров">
+<table>
+<thead><tr><th scope="col">Вид<span class="zh" lang="zh-CN">种类</span></th><th scope="col">Что координирует<span class="zh" lang="zh-CN">协调对象</span></th><th scope="col">Примеры<span class="zh" lang="zh-CN">例子</span></th></tr></thead>
+<tbody>
+<tr><th scope="row">Локальный (ресурсный)<span class="zh" lang="zh-CN">本地（资源）管理器</span></th><td>Транзакцию одного ресурса<span class="zh" lang="zh-CN">单个资源的事务</span></td><td>Транзакции СУБД через JDBC-соединение, локальная JMS-сессия<span class="zh" lang="zh-CN">通过 JDBC 连接的数据库事务、本地 JMS 会话</span></td></tr>
+<tr><th scope="row">Глобальный (JTA)<span class="zh" lang="zh-CN">全局（JTA）管理器</span></th><td>Несколько ресурсов через XA<span class="zh" lang="zh-CN">通过 XA 协调多个资源</span></td><td>Narayana, Atomikos, GlassFish/Payara</td></tr>
+<tr><th scope="row">Абстракция Spring<span class="zh" lang="zh-CN">Spring 抽象</span></th><td>Сам не координирует, а адаптирует одну из технологий выше<span class="zh" lang="zh-CN">自己不协调，而是适配上面某种技术</span></td><td><code>PlatformTransactionManager</code> и его реализации<span class="zh" lang="zh-CN">PlatformTransactionManager 及其实现</span></td></tr>
+</tbody>
+</table>
+</div>
+<h4><span lang="ru">Абстракция Spring</span> <span class="zh" lang="zh-CN">Spring 的抽象</span></h4>
+<p lang="ru">Корневой интерфейс-маркер — <code>TransactionManager</code>. От него идут <code>PlatformTransactionManager</code> (обычный императивный код) и <code>ReactiveTransactionManager</code> (реактивный код).</p>
+<p class="translation" lang="zh-CN">根接口是标记接口 <code>TransactionManager</code>，其下分为 <code>PlatformTransactionManager</code>（普通命令式代码）和 <code>ReactiveTransactionManager</code>（响应式代码）。</p>
+<pre><code>public interface PlatformTransactionManager extends TransactionManager {
+    TransactionStatus getTransaction(TransactionDefinition definition);
+    void commit(TransactionStatus status);
+    void rollback(TransactionStatus status);
+}</code></pre>
+<ul class="points">
+<li>
+<p lang="ru"><code>TransactionDefinition</code> — что нужно: распространение, изоляция, тайм-аут, <code>readOnly</code>, имя.</p>
+<p class="translation" lang="zh-CN"><code>TransactionDefinition</code>：需求，包括传播行为、隔离级别、超时、<code>readOnly</code>、名称。</p>
+</li>
+<li>
+<p lang="ru"><code>TransactionStatus</code> — состояние текущей транзакции: <code>isNewTransaction()</code>, <code>setRollbackOnly()</code>, <code>isCompleted()</code>, точки сохранения.</p>
+<p class="translation" lang="zh-CN"><code>TransactionStatus</code>：当前事务状态，如 <code>isNewTransaction()</code>、<code>setRollbackOnly()</code>、<code>isCompleted()</code>、保存点。</p>
+</li>
+<li>
+<p lang="ru"><code>AbstractPlatformTransactionManager</code> реализует общий алгоритм распространения, приостановки и синхронизации. Конкретные менеджеры переопределяют только <code>doBegin()</code>, <code>doCommit()</code>, <code>doRollback()</code>, <code>doSuspend()</code>, <code>doResume()</code>.</p>
+<p class="translation" lang="zh-CN"><code>AbstractPlatformTransactionManager</code> 实现了传播、挂起和同步的通用算法。具体管理器只需重写 <code>doBegin()</code>、<code>doCommit()</code>、<code>doRollback()</code>、<code>doSuspend()</code>、<code>doResume()</code>。</p>
+</li>
+</ul>
+<h4><span lang="ru">Основные реализации</span> <span class="zh" lang="zh-CN">主要实现</span></h4>
+<div class="table-scroll" role="region" tabindex="0" aria-label="Реализации">
+<table>
+<thead><tr><th scope="col">Класс<span class="zh" lang="zh-CN">类</span></th><th scope="col">Технология<span class="zh" lang="zh-CN">技术</span></th><th scope="col">Как работает<span class="zh" lang="zh-CN">工作方式</span></th></tr></thead>
+<tbody>
+<tr><th scope="row"><code>JdbcTransactionManager</code><br><code>DataSourceTransactionManager</code></th><td>JDBC, <code>JdbcTemplate</code>, MyBatis</td><td>Берёт <code>Connection</code>, выключает autocommit, потом <code>commit()</code> или <code>rollback()</code>. <code>JdbcTransactionManager</code> ещё переводит ошибки фиксации в <code>DataAccessException</code>.<span class="zh" lang="zh-CN">获取连接、关闭自动提交，然后提交或回滚。JdbcTransactionManager 还会把提交时的错误转换为 DataAccessException。</span></td></tr>
+<tr><th scope="row"><code>JpaTransactionManager</code></th><td>JPA (Hibernate и др.)<span class="zh" lang="zh-CN">JPA（Hibernate 等）</span></td><td>Открывает <code>EntityManager</code> и <code>EntityTransaction</code>; отдаёт то же JDBC-соединение для <code>JdbcTemplate</code> на этом DataSource<span class="zh" lang="zh-CN">开启 EntityManager 和 EntityTransaction；把同一个 JDBC 连接提供给同一数据源上的 JdbcTemplate</span></td></tr>
+<tr><th scope="row"><code>JtaTransactionManager</code></th><td>JTA, несколько XA-ресурсов<span class="zh" lang="zh-CN">JTA，多个 XA 资源</span></td><td>Делегирует <code>UserTransaction</code> и <code>TransactionManager</code><span class="zh" lang="zh-CN">委托给 UserTransaction 和 TransactionManager</span></td></tr>
+<tr><th scope="row"><code>JmsTransactionManager</code></th><td>Одна фабрика JMS<span class="zh" lang="zh-CN">单个 JMS 连接工厂</span></td><td>Локальная транзакционная JMS-сессия<span class="zh" lang="zh-CN">本地事务型 JMS 会话</span></td></tr>
+<tr><th scope="row"><code>R2dbcTransactionManager</code></th><td>R2DBC (реактивный)<span class="zh" lang="zh-CN">R2DBC（响应式）</span></td><td>Реализует <code>ReactiveTransactionManager</code><span class="zh" lang="zh-CN">实现 ReactiveTransactionManager</span></td></tr>
+<tr><th scope="row"><code>MongoTransactionManager</code>, <code>KafkaTransactionManager</code></th><td>Spring Data MongoDB, Spring for Apache Kafka</td><td>Транзакции своего хранилища или брокера<span class="zh" lang="zh-CN">各自存储或消息代理的事务</span></td></tr>
+</tbody>
+</table>
+</div>
+<h4><span lang="ru">Как ресурс узнаёт о транзакции</span> <span class="zh" lang="zh-CN">资源如何知道当前事务</span></h4>
+<p lang="ru">При начале транзакции менеджер кладёт ресурс в <code>TransactionSynchronizationManager</code> — хранилище на основе <code>ThreadLocal</code>. Например, <code>JpaTransactionManager</code> привязывает к потоку <code>EntityManager</code> и его JDBC-соединение. <code>JdbcTemplate</code> (через <code>DataSourceUtils</code>) и общий <code>@PersistenceContext</code> сначала ищут ресурс там, поэтому все вызовы внутри метода используют одно соединение. Отсюда правило: <strong>транзакция не переходит в другой поток</strong>.</p>
+<p class="translation" lang="zh-CN">开启事务时，管理器把资源放进 <code>TransactionSynchronizationManager</code>——一个基于 <code>ThreadLocal</code> 的存储。例如 <code>JpaTransactionManager</code> 会把 <code>EntityManager</code> 及其 JDBC 连接绑定到线程。<code>JdbcTemplate</code>（通过 <code>DataSourceUtils</code>）和共享的 <code>@PersistenceContext</code> 都先到这里找资源，所以方法内的所有调用使用同一个连接。由此得出规则：<strong>事务不会传到其他线程</strong>。</p>
+<h4><span lang="ru">Использование в Spring</span> <span class="zh" lang="zh-CN">在 Spring 中使用</span></h4>
+<ul class="points">
+<li>
+<p lang="ru"><strong>Создать бин менеджера.</strong> Spring Boot делает это сам: с JDBC — <code>JdbcTransactionManager</code>, со Spring Data JPA — <code>JpaTransactionManager</code>, в JTA-окружении — <code>JtaTransactionManager</code>. Автоконфигурация срабатывает, только если своего бина <code>TransactionManager</code> нет. Без Boot бин объявляют вручную и добавляют <code>@EnableTransactionManagement</code>.</p>
+<p class="translation" lang="zh-CN"><strong>创建管理器 Bean。</strong>Spring Boot 会自动完成：用 JDBC 时为 <code>JdbcTransactionManager</code>，用 Spring Data JPA 时为 <code>JpaTransactionManager</code>，在 JTA 环境中为 <code>JtaTransactionManager</code>。只有在没有自定义 <code>TransactionManager</code> Bean 时自动配置才生效。不用 Boot 时手动声明 Bean，并加上 <code>@EnableTransactionManagement</code>。</p>
+</li>
+<li>
+<p lang="ru"><strong>Задать границы</strong>: декларативно через <code>@Transactional</code>, программно через <code>TransactionTemplate</code> или напрямую через <code>getTransaction()</code>, <code>commit()</code>, <code>rollback()</code>.</p>
+<p class="translation" lang="zh-CN"><strong>划定边界</strong>：声明式用 <code>@Transactional</code>，编程式用 <code>TransactionTemplate</code>，或直接调用 <code>getTransaction()</code>、<code>commit()</code>、<code>rollback()</code>。</p>
+</li>
+<li>
+<p lang="ru"><strong>Несколько менеджеров</strong> (например, две БД): у каждого бина своё имя; нужный указывают в <code>@Transactional("ordersTx")</code> или <code>transactionManager = "..."</code>; менеджер по умолчанию отмечают <code>@Primary</code>.</p>
+<p class="translation" lang="zh-CN"><strong>多个管理器</strong>（如两个数据库）：每个 Bean 有自己的名字；在 <code>@Transactional("ordersTx")</code> 或 <code>transactionManager = "..."</code> 中指定；默认管理器用 <code>@Primary</code> 标注。</p>
+</li>
+<li>
+<p lang="ru"><strong>Настроить поведение</strong>: тайм-аут по умолчанию, <code>rollbackOnCommitFailure</code>, <code>globalRollbackOnParticipationFailure</code>; в Boot — через свойства <code>spring.transaction.*</code> и <code>TransactionManagerCustomizer</code>.</p>
+<p class="translation" lang="zh-CN"><strong>调整行为</strong>：默认超时、<code>rollbackOnCommitFailure</code>、<code>globalRollbackOnParticipationFailure</code>；在 Boot 中通过 <code>spring.transaction.*</code> 属性和 <code>TransactionManagerCustomizer</code> 设置。</p>
+</li>
+</ul>
+<pre><code>@Configuration
+@EnableTransactionManagement
+public class TxConfig {
+    @Bean @Primary
+    PlatformTransactionManager ordersTx(EntityManagerFactory ordersEmf) {
+        return new JpaTransactionManager(ordersEmf);
+    }
+    @Bean
+    PlatformTransactionManager reportsTx(@Qualifier("reportsDs") DataSource ds) {
+        return new JdbcTransactionManager(ds);
+    }
+}
+
+@Service
+class ReportService {
+    @Transactional("reportsTx")          // явно выбран менеджер
+    public void rebuild() { /* ... */ }
+}</code></pre>
+<h3 class="follow-heading"><span lang="ru">Дополнительные вопросы</span> <span class="zh" lang="zh-CN">老师追问</span></h3>
+<details>
+<summary><span lang="ru">Почему при JPA нужен <code>JpaTransactionManager</code>, а не <code>DataSourceTransactionManager</code>?</span>
+<span class="zh" lang="zh-CN">用 JPA 时为什么要用 JpaTransactionManager 而不是 DataSourceTransactionManager？</span></summary>
+<div class="follow-answer">
+<p lang="ru"><code>DataSourceTransactionManager</code> управляет только JDBC-соединением и ничего не знает об <code>EntityManager</code>: изменения JPA могут не попасть в БД до фиксации, а контекст персистентности не будет связан с транзакцией. <code>JpaTransactionManager</code> управляет <code>EntityManager</code> и при этом отдаёт его соединение для <code>JdbcTemplate</code>, так что JPA и JDBC на одном DataSource работают в одной транзакции.</p>
+<p class="translation" lang="zh-CN"><code>DataSourceTransactionManager</code> 只管理 JDBC 连接，不知道 <code>EntityManager</code> 的存在：JPA 的修改可能在提交前没有写入数据库，持久化上下文也不会与事务关联。<code>JpaTransactionManager</code> 管理 <code>EntityManager</code>，同时把它的连接提供给 <code>JdbcTemplate</code>，所以同一数据源上的 JPA 和 JDBC 在同一个事务中工作。</p>
+</div>
+</details>
+<details>
+<summary><span lang="ru">Что делает менеджер при <code>REQUIRES_NEW</code>?</span>
+<span class="zh" lang="zh-CN">REQUIRES_NEW 时管理器做了什么？</span></summary>
+<div class="follow-answer">
+<p lang="ru">Он <strong>приостанавливает</strong> текущую транзакцию: снимает её ресурсы с потока и сохраняет их. Затем открывает новую транзакцию с <strong>новым соединением</strong>, а после её завершения возвращает старые ресурсы. Значит, один поток держит два соединения. Если пул маленький и так делают много потоков одновременно, соединения в пуле закончатся и потоки зависнут.</p>
+<p class="translation" lang="zh-CN">它<strong>挂起</strong>当前事务：把其资源从线程上解绑并保存。然后用<strong>新的连接</strong>开启新事务，新事务结束后再恢复旧资源。也就是说一个线程同时占用两个连接。如果连接池很小、很多线程同时这样做，连接会被耗尽，线程互相卡住。</p>
+</div>
+</details>
+<details>
+<summary><span lang="ru">Что будет, если в контексте два менеджера, а в <code>@Transactional</code> имя не указано?</span>
+<span class="zh" lang="zh-CN">容器中有两个事务管理器而 @Transactional 没指定名字，会怎样？</span></summary>
+<div class="follow-answer">
+<p lang="ru">Spring ищет единственный бин <code>TransactionManager</code>. Если их два и ни один не отмечен <code>@Primary</code>, при первом вызове транзакционного метода будет <code>NoUniqueBeanDefinitionException</code>. Решение: <code>@Primary</code>, имя в аннотации или <code>TransactionManagementConfigurer</code>.</p>
+<p class="translation" lang="zh-CN">Spring 查找唯一的 <code>TransactionManager</code> Bean。有两个且都没有 <code>@Primary</code> 时，第一次调用事务方法就会抛出 <code>NoUniqueBeanDefinitionException</code>。解决：加 <code>@Primary</code>、在注解里写名字，或实现 <code>TransactionManagementConfigurer</code>。</p>
+</div>
+</details>
+<details>
+<summary><span lang="ru">Работает ли транзакция в методе <code>@Async</code> или в новом потоке?</span>
+<span class="zh" lang="zh-CN">@Async 方法或新线程中事务还有效吗？</span></summary>
+<div class="follow-answer">
+<p lang="ru">Нет. Ресурсы транзакции хранятся в <code>ThreadLocal</code> текущего потока. Код в другом потоке их не видит: он работает без транзакции или открывает свою, если у его метода есть <code>@Transactional</code>.</p>
+<p class="translation" lang="zh-CN">无效。事务资源保存在当前线程的 <code>ThreadLocal</code> 中，其他线程看不到。另一线程中的代码要么没有事务，要么在其方法带 <code>@Transactional</code> 时开启自己的事务。</p>
+</div>
+</details>
+<details>
+<summary><span lang="ru">Чем <code>ReactiveTransactionManager</code> отличается от <code>PlatformTransactionManager</code>?</span>
+<span class="zh" lang="zh-CN">ReactiveTransactionManager 与 PlatformTransactionManager 有什么区别？</span></summary>
+<div class="follow-answer">
+<p lang="ru">В реактивном коде один запрос может выполняться в разных потоках, поэтому <code>ThreadLocal</code> не подходит. <code>ReactiveTransactionManager</code> хранит транзакцию в контексте Reactor. <code>@Transactional</code> работает для методов, которые возвращают <code>Mono</code> или <code>Flux</code>; программный вариант — <code>TransactionalOperator</code>.</p>
+<p class="translation" lang="zh-CN">响应式代码中一个请求可能在不同线程上执行，所以不能用 <code>ThreadLocal</code>。<code>ReactiveTransactionManager</code> 把事务保存在 Reactor 上下文中。<code>@Transactional</code> 适用于返回 <code>Mono</code> 或 <code>Flux</code> 的方法；编程式写法是 <code>TransactionalOperator</code>。</p>
+</div>
+</details>
+<details>
+<summary><span lang="ru">Как менеджер использует <code>readOnly = true</code>?</span>
+<span class="zh" lang="zh-CN">管理器如何处理 readOnly = true？</span></summary>
+<div class="follow-answer">
+<p lang="ru">Это подсказка, и каждый менеджер применяет её по-своему. <code>JpaTransactionManager</code> с Hibernate отключает автоматический flush и проверку изменений и помечает соединение как только для чтения. <code>DataSourceTransactionManager</code> вызывает <code>Connection.setReadOnly(true)</code>, а с флагом <code>enforceReadOnly</code> ещё выполняет <code>SET TRANSACTION READ ONLY</code>.</p>
+<p class="translation" lang="zh-CN">这是一个提示，各管理器的处理方式不同。<code>JpaTransactionManager</code> 配合 Hibernate 时会关闭自动 flush 和脏检查，并把连接设为只读。<code>DataSourceTransactionManager</code> 调用 <code>Connection.setReadOnly(true)</code>，开启 <code>enforceReadOnly</code> 时还会执行 <code>SET TRANSACTION READ ONLY</code>。</p>
+</div>
+</details>
+</section>
+
+
+<details class="sources">
+<summary>Источники <span class="zh" lang="zh-CN">参考文档</span></summary>
+<ul>
+<li><a href="https://jakarta.ee/specifications/transactions/2.0/jakarta-transactions-spec-2.0.html">Jakarta Transactions 2.0 — спецификация</a></li>
+<li><a href="https://jakarta.ee/specifications/transactions/2.0/apidocs/">Jakarta Transactions 2.0 — API</a></li>
+<li><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.transaction.xa/javax/transaction/xa/XAResource.html">Java SE 21 — javax.transaction.xa.XAResource</a></li>
+<li><a href="https://docs.spring.io/spring-framework/reference/data-access/transaction/strategies.html">Spring Framework — Transaction Strategy</a></li>
+<li><a href="https://docs.spring.io/spring-framework/reference/data-access/transaction/tx-resource-synchronization.html">Spring Framework — Resource Synchronization</a></li>
+<li><a href="https://docs.spring.io/spring-framework/docs/current/javadoc-api/org/springframework/transaction/jta/JtaTransactionManager.html">Spring Framework — JtaTransactionManager (Javadoc)</a></li>
+<li><a href="https://docs.spring.io/spring-boot/4.0/reference/io/jta.html">Spring Boot 4.0 — Distributed Transactions With JTA</a></li>
+<li><a href="https://www.postgresql.org/docs/current/sql-prepare-transaction.html">PostgreSQL — PREPARE TRANSACTION</a></li>
+<li><a href="https://www.postgresql.org/docs/current/view-pg-prepared-xacts.html">PostgreSQL — pg_prepared_xacts</a></li>
+<li><a href="https://narayana.io/documentation/">Narayana — документация</a></li>
+</ul>
+</details>
+
+<p class="footnote">版本基准：Jakarta EE 11 · Jakarta Persistence 3.2 · Jakarta Data 1.0 · CDI 4.1 · Spring Framework 7 / Spring Boot 4。答辩前请再对照官方文档核对细节。</p>
+</div>
+</main>
+</div>
+<button class="to-top" type="button" aria-label="Наверх / 回到顶部">↑</button>
+<script>
+(function () {
+  var body = document.body, key = body.getAttribute('data-key');
+  var toc = document.getElementById('toc');
+  var openBtn = document.querySelector('.toc-open'), closeBtn = toc.querySelector('.toc-close');
+  var narrow = window.matchMedia('(max-width: 860px)');
+  function store(k, v) { try { localStorage.setItem(key + '-' + k, v); } catch (e) {} }
+  function read(k) { try { return localStorage.getItem(key + '-' + k); } catch (e) { return null; } }
+
+  function setToc(open, save) {
+    body.classList.toggle('toc-hidden', !open);
+    openBtn.setAttribute('aria-expanded', open);
+    if (save && !narrow.matches) store('toc', open ? '1' : '0');
+  }
+  function initToc() { setToc(!narrow.matches && read('toc') !== '0', false); }
+  initToc();
+  if (narrow.addEventListener) narrow.addEventListener('change', initToc);
+  closeBtn.addEventListener('click', function () { setToc(false, true); });
+  openBtn.addEventListener('click', function () { setToc(true, true); });
+  document.querySelector('.scrim').addEventListener('click', function () { setToc(false, false); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && narrow.matches) setToc(false, false); });
+
+  var links = [].slice.call(toc.querySelectorAll('.toc-list a'));
+  links.forEach(function (a) { a.addEventListener('click', function () { if (narrow.matches) setToc(false, false); }); });
+  var secs = links.map(function (a) { return document.querySelector(a.getAttribute('href')); });
+  var topBtn = document.querySelector('.to-top');
+  function onScroll() {
+    var y = window.scrollY + 120, idx = 0;
+    secs.forEach(function (s, i) { if (s && s.offsetTop <= y) idx = i; });
+    links.forEach(function (a, i) { a.classList.toggle('active', i === idx); });
+    topBtn.classList.toggle('show', window.scrollY > 800);
+  }
+  window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+  topBtn.addEventListener('click', function () { window.scrollTo({ top: 0 }); });
+
+  var modeBtns = [].slice.call(toc.querySelectorAll('[data-mode]'));
+  function setMode(m) {
+    body.classList.remove('mode-ru', 'mode-zh');
+    if (m !== 'both') body.classList.add('mode-' + m);
+    modeBtns.forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-mode') === m); });
+    store('mode', m);
+  }
+  modeBtns.forEach(function (b) { b.addEventListener('click', function () { setMode(b.getAttribute('data-mode')); }); });
+  var m = read('mode'); if (m) setMode(m);
+
+  [].slice.call(toc.querySelectorAll('[data-expand]')).forEach(function (b) {
+    b.addEventListener('click', function () {
+      var open = b.getAttribute('data-expand') === '1';
+      [].slice.call(document.querySelectorAll('.topic details')).forEach(function (d) { d.open = open; });
+    });
+  });
+})();
+</script>
+</body>
+</html>

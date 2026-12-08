@@ -1,4 +1,4 @@
-# 组织白球实验：重建各光源光谱，计算原始与重建场景，生成统一显示的三图和误差。
+# 重建各光源光谱，计算原始与重建场景，生成统一显示的三图和误差。
 from dataclasses import replace
 import numpy as np
 from .core.color_conversion import (CIE_RGB_TO_XYZ, XYZ_TO_LINEAR_SRGB,
@@ -9,18 +9,18 @@ from .core.spectral import default_parameters, load_tables, normalize_spd
 from .reconstruction import reconstruct
 
 
-# 创建使用归一化 D65 光谱、白色漫反射球和默认相机及光源的场景。
+# 创建使用默认 D65 光源的理想白色漫反射球场景。
 def white_scene():
-    return default_parameters()
+    scene = default_parameters()
+    d65 = tuple(normalize_spd(load_tables().d65))
+    return replace(scene, reflectance=(1.0,) * len(scene.reflectance),
+                   lights=tuple(replace(light, spectrum=d65) for light in scene.lights))
 
 
 # 接收可选场景和各光源的 CIE RGB，返回渲染数据、三张对照图和光谱误差。
 def run(scene=None, light_rgb=None):
-    scene = white_scene() if scene is None else scene
+    scene = default_parameters() if scene is None else scene
     validate(scene)
-    # 实验限定白色朗伯球，所有波长的漫反射系数均为 1。
-    if not np.allclose(scene.reflectance, 1, rtol=0, atol=1e-12):
-        raise ValueError("ЛР4: требуется белый ламбертовский отражатель, kd=1")
 
     # 原始光谱积分归一到 1，I₀ 保留为原场景的强度尺度；重建谱不再归一化。
     scene = replace(scene, lights=tuple(replace(light, spectrum=tuple(normalize_spd(light.spectrum)))
@@ -35,7 +35,7 @@ def run(scene=None, light_rgb=None):
     recovered = np.array([reconstruct(v) for v in rgb])
     rebuilt = replace(scene, lights=tuple(replace(light, spectrum=tuple(s))
                       for light, s in zip(scene.lights, recovered)))
-    # 分别渲染原场景与重建场景，用相同白球和照明公式进行比较。
+    # 原场景与重建场景使用相同的球面反射率和照明公式。
     reference = calculate(scene)
     result = calculate(rebuilt)
     mask = result["mask"]

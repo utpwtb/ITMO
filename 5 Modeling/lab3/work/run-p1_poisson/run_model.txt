@@ -1,0 +1,63 @@
+* Lab 3 - time in seconds, equal-priority FIFO.
+* Use START warmup, RESET, START observed in the simulation window.
+* Read entries of Served/Lost/Cycle, the clock interval, storages, queues and tables.
+
+* Balanced-mean two-branch hyperexponential time.
+PROCEDURE HyperTime(Stream, Prob, Fast, Slow) BEGIN
+    IF (Uniform(Stream,0,1) < Prob) THEN RETURN Exponential(Stream,0,Fast);
+    RETURN Exponential(Stream,0,Slow);
+END;
+
+Server1 STORAGE 1
+Wait1 TABLE P$VisitWait,148.113322691231,148.113322691231,60
+Stay1 TABLE MP$NodeClock,148.113322691231,148.113322691231,60
+Limit1 STORAGE 1
+Server2 STORAGE 1
+Wait2 TABLE P$VisitWait,148.113322691231,148.113322691231,60
+Stay2 TABLE MP$NodeClock,148.113322691231,148.113322691231,60
+Limit2 STORAGE 3
+TotalW  TABLE P$TotalWait,19.7484430254974,19.7484430254974,100
+TotalU  TABLE M1,19.7484430254974,19.7484430254974,100
+
+* Mark the start of the network cycle or of a system visit.
+        GENERATE (Exponential(2,0,276.478202356964))
+BeginCycle MARK
+        ASSIGN TotalWait,0
+        TRANSFER .3,Node1,Node2
+
+Node1   GATE SNF Limit1,Lost
+        ENTER Limit1
+        MARK NodeClock
+        QUEUE Line1
+        ENTER Server1
+        DEPART Line1
+        ASSIGN VisitWait,MP$NodeClock
+        ASSIGN TotalWait+,P$VisitWait
+        ADVANCE (HyperTime(5,0.930774895170643,159.129047699633,2139.58972046827))
+        LEAVE Server1
+        TABULATE Wait1
+        TABULATE Stay1
+        LEAVE Limit1
+        TRANSFER ,ExitCycle
+Node2   GATE SNF Limit2,Lost
+        ENTER Limit2
+        MARK NodeClock
+        QUEUE Line2
+        ENTER Server2
+        DEPART Line2
+        ASSIGN VisitWait,MP$NodeClock
+        ASSIGN TotalWait+,P$VisitWait
+        ADVANCE (Exponential(6,0,296.226645382461))
+        LEAVE Server2
+        TABULATE Wait2
+        TABULATE Stay2
+        LEAVE Limit2
+        TRANSFER ,ExitCycle
+
+ExitCycle TABULATE TotalW
+        TABULATE TotalU
+Served  TERMINATE 1
+Lost    TERMINATE 1
+        START 5000,NP
+        RESET
+        START 30000

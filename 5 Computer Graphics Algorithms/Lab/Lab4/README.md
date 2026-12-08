@@ -18,10 +18,11 @@ Set-Location "C:\develop\NOTE_UTP\StudyNote\5 Computer Graphics Algorithms\Lab\L
 ## 实验边界
 
 - 输入是绝对 **CIE RGB 1931**，不是 PNG 的 sRGB 0～255。光源 RGB 为单位积分光谱的颜色，I₀ 单独表示可见波段总强度 W/sr。
-- 光源按讲义三基谱法恢复。取 F₁=x̄、F₂=ȳ、F₃=z̄，建立 Cᵢₖ=∑wⱼc̄ᵢ(λⱼ)Fₖ(λⱼ)，解 C a=M RGB，再计算 S=F a。恢复函数只接收 RGB，不读取原 D65。若选定基谱给出负光谱则报错，不裁剪、不换算法。
+- 默认光源沿用实验三报告的有色光组。L1 为红光，中心 620 nm、标准差 35 nm、强度 100 W/sr。L2 为蓝光，中心 470 nm、标准差 25 nm、强度 70 W/sr。
+- 光源按讲义三基谱法恢复。三个高斯基谱采用 Fₖ(λ)=exp(−(λ−μₖ)²/(2σₖ²))，中心 μₖ 为 615、550、470 nm，标准差 σₖ 为 30、20、25 nm。用 CIE 匹配函数建立 Cᵢₖ=∑wⱼc̄ᵢ(λⱼ)Fₖ(λⱼ)，解 C a=M RGB，再计算 S=F a。恢复函数只接收 RGB。若求得负光谱，程序会报告输入颜色无法用该基谱得到非负光谱。
 - 讲义只约束 XYZ/RGB，不约束能量积分。**重建谱不再归一化**。输入 I₀ 是原场景的积分强度，在重建计算中作为原有幅值尺度，实际重建积分强度为 I₀×∑wS，已记录在 results.json。
-- lab4 要求白色漫反射球，因此固定 `kd(λ)=1`，RGB 反射系数 `(1,1,1)`。未添加彩色材质、彩光模式、额外反射模型、JSON 编辑器。
-- **lab3 白光结果实际使用绿色球。** `results/image_1.png`、`image_2.png` 是将 lab3 的光谱与 RGB 两条计算序列按相同白球、教材照明模型、统一显示方式重算的受控基准。`reference_lab3` 保存真正的原 lab3 图片和参数，另作直接对照，不把重算图冒充原图。
+- 球体采用实验三报告中的绿色反射率曲线 k_d(λ)。原始和重建场景使用同一条曲线，Tab 2 绘制光源光谱和球面反射率。RGB 参考路径使用 D65 下的逐通道反射率。
+- results/image_1.png、image_2.png 使用实验三的有色光场景，按实验四的照明和显示方式重算。reference_lab3 保存实验三原始白光组的对照资料。
 - 按教材公式 (3.4.5.1) 计算 L=kd·E/π，接收余弦只出现一次。旧版余弦平方模式已删除。
 - 380～780 nm，步长 10 nm，41 通道，梯形积分。毫米输入在平方反比公式中转换为米。绝对光谱和 RGB 始终用浮点数，只有显示输出归一到 0～255。
 - 三图共享最大通道归一化，按讲义 5 使用 γ=2.2 的显示近似。背景用独立 mask 排除统计。整球极值是 181×360 网格的离散估计，不声称是连续极值。
@@ -33,7 +34,7 @@ Set-Location "C:\develop\NOTE_UTP\StudyNote\5 Computer Graphics Algorithms\Lab\L
 | 内容 | 教材位置 | 实现 |
 |---|---|---|
 | 三基谱、C a=M RGB、负光谱限制 | `../Lecture/mis_lect04_11.pdf` PDF 第 35～42 页 | `reconstruction.py` |
-| D65 由标准观察者曲线重建、同色异谱 | `../Lecture/3281.pdf` 印刷第 64～66 页，图 4.6 | 选定 XYZ 观察者三基谱 |
+| D65 重建与同色异谱示例 | `../Lecture/3281.pdf` 印刷第 64～66 页，图 4.6 | 比较原始 D65 与高斯基谱重建谱 |
 | L=kd·E/π | `3281.pdf` 印刷第 47 页，式 (3.4.5.1) | `core/geometry.py` |
 | CIE RGB→XYZ 数值矩阵 | `3281.pdf` 印刷第 70 页 | `core/color_conversion.py`，逆矩阵由同一矩阵求逆 |
 | XYZ→线性 sRGB 矩阵 | `3281.pdf` 印刷第 77 页 | `core/color_conversion.py` |
@@ -46,21 +47,19 @@ Set-Location "C:\develop\NOTE_UTP\StudyNote\5 Computer Graphics Algorithms\Lab\L
 `results` 中包含：
 
 - `image_A.png`：恢复光谱后计算的结果。
-- `image_1.png`、`image_2.png`：同一白球的 lab3 光谱与 RGB 路径。
-- `spectra_comparison.csv` 和 `.png`：41 波长原始和恢复谱、差值，以及材料曲线。
+- `image_1.png`、`image_2.png`：同一场景的参考光谱路径与参考 RGB 路径。
+- `spectra_comparison.csv`：41 个波长上的光谱因子、差值和反射率。`spectra_comparison.png`：沿发光轴的光谱辐射强度与反射率曲线。
 - `three_points.csv`：三点坐标、绝对辐亮度、光度亮度、XYZ/RGB。
 - `results.json`：场景、RGB 输入、误差、可见/整球采样极值、单位和显示约定。
 - `absolute_data.npz`：float64 `spectral_A[H,W,41]`、绝对 XYZ/RGB、mask、辐亮度、光度亮度、恢复谱和输入 RGB。
 
-`overleaf/main.tex` 是手写维护的主报告。`lab4_overleaf.zip` 可上传 Overleaf，选择 **XeLaTeX** 编译。姓名、组号、教师沿用 lab3。更改场景后应同步更新报告的静态表格、图片和数字。
-
-原始要求写 Word 或 PowerPoint，本次按用户要求交付 LaTeX。当前机器未找到 LaTeX 编译器，未声称 PDF 编译通过。
+俄文报告在 `report/Lab4.pdf`。在 `report` 目录下用 **XeLaTeX** 编译 `main.tex`。更改场景后应同步更新报告的表格、图片和数值。
 
 ## 验证与实测
 
 原有交付结果使用 600×600 场景。核对算法时，应检查 RGB 保持、线性缩放、非负光谱限制、重建能量不强制归一化、单入射余弦和辐射量/光度量的单位关系；界面应能完成计算、查看结果、光源增删和导出。
 
-默认光谱 RMSE 约 0.0014188447 /nm，RGB 最大重建误差约 1.11e-16，重建谱积分约 0.62955566。三张受控 PNG 像素一致。这是同色异谱，不表示恢复了真实 D65。
+默认红光和蓝光的重建谱积分约为 0.901892、0.999998，重建 XYZ 与目标值的最大误差为 4.44e-16。球面反射率随波长变化，因此相同的光源 XYZ 经过反射后可以产生不同的颜色。
 
 ## 代码来源
 
@@ -76,7 +75,7 @@ lab4_spectrum/
   core/                     相机、几何、渲染、颜色转换及 CSV 数据
     data/
 results/                    实验数据
-overleaf/                   LaTeX 报告
+report/                     LaTeX 源稿和 PDF 报告
 reference_lab3/              原 lab3 白光结果快照
 ```
 

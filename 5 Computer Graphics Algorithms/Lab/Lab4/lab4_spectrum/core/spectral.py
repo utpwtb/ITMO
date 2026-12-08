@@ -1,5 +1,5 @@
 # 管理 380～780 nm、间隔 10 nm 的 41 通道光谱，提供颜色表、积分权重与默认场景。
-# 从本包 data 目录读取 CIE 1931 匹配函数及 D65 光谱，路径不依赖当前工作目录。
+# 从本包 data 目录读取 CIE 匹配函数、光源光谱及实验三的反射率。
 import csv
 from dataclasses import dataclass, replace
 from functools import lru_cache
@@ -12,13 +12,15 @@ BASE = Path(__file__).resolve().parent
 WAVELENGTHS = np.arange(380.0, 781.0, 10.0)
 
 
-# 保存波长、XYZ 颜色匹配函数、D65 光谱和梯形积分权重。
+# 保存波长、XYZ 颜色匹配函数、参考光源及有色光谱、反射率和积分权重。
 @dataclass(frozen=True)
 class ColorTables:
     wavelengths: np.ndarray
     cmf: np.ndarray
     d65: np.ndarray
     weights: np.ndarray
+    reflectance: np.ndarray
+    colored_lights: np.ndarray
 
     # 将波长积分权重乘入 XYZ 匹配函数，供矩阵乘法完成积分。
     @property
@@ -41,12 +43,14 @@ def load_tables():
         require(np.all(np.isfinite(values)) and np.all(values >= 0), name + ": неверные значения")
         return values
     cmf = read("cie_xyz_1931.csv", ("x_bar", "y_bar", "z_bar"))
-    sources = read("light_spectra.csv", ("d65",))
-    require(np.any(sources > 0), "Нулевой спектр источника")
+    sources = read("light_spectra.csv", ("d65", "red", "blue"))
+    require(np.all(np.any(sources > 0, axis=0)), "Нулевой спектр источника")
+    reflectance = read("reflectance.csv", ("reflectance",))[:, 0]
+    require(np.all(reflectance <= 1), "Коэффициенты отражения: [0,1]")
     # 梯形积分的内部样本权重为步长 10 nm，两端减半为 5 nm。
     weights = np.full(41, 10.0)
     weights[[0, -1]] = 5.0
-    return ColorTables(WAVELENGTHS.copy(), cmf, sources[:, 0], weights)
+    return ColorTables(WAVELENGTHS.copy(), cmf, sources[:, 0], weights, reflectance, sources[:, 1:].T)
 
 
 # 按梯形积分将原始非负光谱归一为单位面积，分离光谱形状与强度。
@@ -58,9 +62,10 @@ def normalize_spd(spectrum, tables=None):
     return values / np.dot(values, tables.weights)
 
 
-# 为所有默认光源设置归一化 D65 光谱，返回白球实验初始场景。
+# 沿用实验三报告中有色光实验的红、蓝两盏灯和球面反射率。
 def default_parameters():
     # 该归一化用于默认原始光谱，RGB 重建后的光谱不调用它。
-    spectrum = tuple(normalize_spd(load_tables().d65))
-    lights = tuple(replace(light, spectrum=spectrum) for light in Parameters().lights)
-    return Parameters(lights=lights)
+    tables = load_tables()
+    lights = tuple(replace(light, spectrum=tuple(normalize_spd(spectrum, tables)))
+                   for light, spectrum in zip(Parameters().lights, tables.colored_lights, strict=True))
+    return Parameters(lights=lights, reflectance=tuple(tables.reflectance))

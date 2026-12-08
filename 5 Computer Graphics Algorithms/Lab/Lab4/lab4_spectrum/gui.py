@@ -9,8 +9,9 @@ import numpy as np
 from matplotlib.backends.backend_tkagg import FigureCanvasTkAgg
 from matplotlib.figure import Figure
 from .core.color_conversion import scene_rgb
-from .experiment import run, white_scene
-from .output import save, spectral_figure, summary
+from .core.spectral import default_parameters
+from .experiment import run
+from .output import save, spectral_figure
 
 
 # 管理参数表单、光源列表、结果标签页及后台计算任务的主界面组件。
@@ -23,7 +24,7 @@ class App(ttk.Frame):
         self.busy = False
         # 后台线程通过队列传回数据，所有 Tk 控件更新均在界面线程完成。
         self.completed = queue.SimpleQueue()
-        self.scene = white_scene()
+        self.scene = default_parameters()
         self.lights = list(self.scene.lights)
         self.colors = list(scene_rgb(self.scene)[1])
         self.fields, self.light_fields = {}, {}
@@ -71,7 +72,7 @@ class App(ttk.Frame):
         actions.grid(row=11, column=0, columnspan=2)
         for label, action in (("Применить", self.commit_light), ("Добавить", self.add_light), ("Удалить", self.delete_light)):
             ttk.Button(actions, text=label, command=lambda f=action: self.guard(f)).pack(side="left")
-        ttk.Label(form, text="Белая сфера: kd(λ)=1.\nСетка 380–780 нм, шаг 10 нм.", padding=5).pack(fill="x")
+        ttk.Label(form, text="Отражение сферы: спектр из ЛР 3.\nСетка 380–780 нм, шаг 10 нм.", padding=5).pack(fill="x")
         self.compute_button = ttk.Button(action_row, text="Рассчитать", command=lambda: self.guard(self.compute))
         self.compute_button.pack(fill="x", pady=5)
         self.save_button = ttk.Button(action_row, text="Сохранить результаты…", command=lambda: self.guard(self.export))
@@ -82,8 +83,14 @@ class App(ttk.Frame):
         self.image_tab, self.spectra_tab, numbers = (ttk.Frame(self.tabs) for _ in range(3))
         for frame, name in ((self.image_tab, "Изображения A / 1 / 2"), (self.spectra_tab, "Спектрограммы и таблица"), (numbers, "Абсолютная яркость")):
             self.tabs.add(frame, text=name)
-        self.numbers = tk.Text(numbers, wrap="word", font=("Consolas", 11), state="disabled")
-        self.numbers.pack(fill="both", expand=True)
+        self.brightness_table = ttk.Treeview(numbers, columns=("point", "luminance"), show="headings", height=5)
+        self.brightness_table.heading("point", text="Точка или экстремум")
+        self.brightness_table.heading("luminance", text="Яркость, кд/м²")
+        self.brightness_table.column("point", width=220, anchor="w")
+        self.brightness_table.column("luminance", width=145, anchor="e", stretch=False)
+        self.brightness_table.pack(fill="x", padx=12, pady=(12, 6))
+        ttk.Label(numbers, text="Минимум и максимум оценены по выборке точек на всей сфере.",
+                  wraplength=400).pack(anchor="w", padx=12)
         self.table = ttk.Treeview(self.spectra_tab, columns=("nm", "original", "recovered", "error"), show="headings", height=7)
         for key, label in zip(self.table["columns"], ("λ, нм", "L1 исходный, 1/нм", "L1 восстановленный", "Разность")):
             self.table.heading(key, text=label)
@@ -230,10 +237,14 @@ class App(ttk.Frame):
         # 表格列出第一光源从 380 到 780 nm、间隔 10 nm 的原谱、重建谱及差值。
         for w, original, recovered in zip(range(380, 781, 10), self.data["original_spd"][0], self.data["recovered"][0]):
             self.table.insert("", "end", values=(w, f"{original:.8g}", f"{recovered:.8g}", f"{recovered-original:.5g}"))
-        self.numbers.configure(state="normal")
-        self.numbers.delete("1.0", "end")
-        self.numbers.insert("1.0", summary(self.data))
-        self.numbers.configure(state="disabled")
+
+        result = self.data["result"]
+        extrema = result["statistics"]["sphere_sampled_luminance_cd_m2"]
+        rows = [(f"Точка {point['name']}", point["luminance_cd_m2"]) for point in result["control_points"]]
+        rows += [("Минимум по сфере", extrema["minimum"]), ("Максимум по сфере", extrema["maximum"])]
+        self.brightness_table.delete(*self.brightness_table.get_children())
+        for label, luminance in rows:
+            self.brightness_table.insert("", "end", values=(label, f"{luminance:.3f}".replace(".", ",")))
 
     # 让用户选择目录，保存界面当前展示的那一次计算结果。
     def export(self):

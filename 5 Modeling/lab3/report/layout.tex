@@ -1,0 +1,50 @@
+\usepackage{fontspec,polyglossia}
+\setdefaultlanguage{russian}
+\setotherlanguage{english}
+\defaultfontfeatures{Ligatures=TeX}
+\setmainfont[Path=fonts/,UprightFont=cmunrm.otf,BoldFont=cmunbx.otf,ItalicFont=cmunti.otf,BoldItalicFont=cmunbi.otf]{CMU Serif}
+\setmonofont[Path=fonts/]{cmuntt.otf}
+\newfontfamily\cyrillicfonttt[Path=fonts/,Script=Cyrillic]{cmuntt.otf}
+\usepackage[left=2cm,right=2cm,top=2cm,bottom=3cm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,array,graphicx,float,caption,tikz,listings}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage[unicode,hidelinks]{hyperref}
+\graphicspath{{figures/}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.33\baselineskip}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\arraystretch}{1.12}
+\captionsetup{font=small}
+\lstset{basicstyle=\ttfamily\fontsize{8.5}{9.7}\selectfont,columns=fullflexible,keepspaces=true,breaklines=true}
+\newcommand{\cover}[3]{%
+\hypersetup{pageanchor=false}
+\begin{titlepage}\centering
+Федеральное государственное автономное\\
+образовательное учреждение высшего образования\\
+\textbf{«Национальный исследовательский университет ИТМО»}
+\vfill
+{\Large\bfseries Отчёт по учебно-исследовательской работе № 3\par}
+\vspace{0.7\baselineskip}
+по дисциплине «Моделирование»\\[0.7\baselineskip]
+{\large\bfseries Часть #1. #2\par}
+\vspace{0.7\baselineskip}
+#3
+\vfill
+\begin{flushright}
+Выполнил:\\Чэнь Хаолинь P3316\\[1\baselineskip]
+Проверил:\\Тропченко Андрей Александрович
+\end{flushright}
+\vfill
+г. Санкт-Петербург, 2026
+\end{titlepage}
+\hypersetup{pageanchor=true}
+\tableofcontents\clearpage}
+\newcommand{\datatable}[2]{\begin{table}[H]\centering\small\caption{#2}\input{tables/#1}\end{table}}
+\newcommand{\plot}[3][1]{\begin{figure}[H]\centering\includegraphics[width=#1\linewidth]{#2}\caption{#3}\end{figure}}
+\newcommand{\twocolcode}[1]{%
+\noindent\begin{minipage}[t]{.49\linewidth}
+\vspace{0pt}\lstinputlisting[lastline=41]{#1}%
+\end{minipage}\hfill
+\begin{minipage}[t]{.49\linewidth}
+\vspace{0pt}\lstinputlisting[firstline=42]{#1}%
+\end{minipage}\par}

@@ -1,8 +1,4 @@
-"""Linear regression with unpenalized intercept and proximal gradient descent.
-
-Objective: MSE / 2 + lam * (ratio * ||w||_1 + (1-ratio) * ||w||_2^2 / 2).
-Only NumPy and Pandas are used for model fitting and preprocessing.
-"""
+"""使用近端梯度下降拟合线性回归，截距不受惩罚。"""
 import numpy as np
 import pandas as pd
 
@@ -30,6 +26,7 @@ def engineer(frame, fill):
 
 
 def fit_preprocessor(train):
+    # 只用训练集计算填补值和标准化参数。
     encoded = encode(train)
     fill = encoded.median()
     mode = encoded[FEATURES[2]].mode()
@@ -49,7 +46,7 @@ def transform(frame, params):
 
 
 def split_data(raw):
-    # Match Lab1: remove full duplicates, keep its exact 20% test partition.
+    # 去掉完全重复的记录，沿用实验一的测试集。
     clean = raw.drop_duplicates().dropna(subset=[TARGET]).copy()
     ids = np.random.default_rng(42).permutation(len(clean))
     cut = int(.8 * len(clean))
@@ -74,7 +71,7 @@ def objective(x, y, beta, lam=0., ratio=0.):
 
 
 def optimality_residual(x, y, beta, lam=0., ratio=0.):
-    """Maximum absolute KKT residual; handles the L1 subgradient at zero."""
+    """计算最优性残差，考虑绝对值惩罚在零点的次梯度。"""
     error = beta[0] + x @ beta[1:] - y
     g = x.T @ error / len(y) + lam * (1-ratio) * beta[1:]
     residual = np.where(beta[1:] != 0, abs(g + lam * ratio * np.sign(beta[1:])),
@@ -84,19 +81,16 @@ def optimality_residual(x, y, beta, lam=0., ratio=0.):
 
 def fit(x, y, *, lam=0., ratio=0., learning_rate=.05, iterations=15000,
         validation=None, record=False):
-    """Full batch (proximal) GD. Every configuration starts at identical zeros.
-
-    Sufficient statistics evaluate the same full-batch gradient with O(p^2)
-    work per step. MSE history is unpenalized. Iteration 0 is recorded too.
-    """
+    """从全零参数开始训练，可记录第零步起的不含惩罚的误差。"""
     x, y = np.asarray(x, float), np.asarray(y, float)
     if lam < 0 or not 0 <= ratio <= 1 or learning_rate <= 0 or iterations < 1:
         raise ValueError('Invalid optimization parameters')
     if x.ndim != 2 or len(y) != len(x) or not np.isfinite(x).all() or not np.isfinite(y).all():
         raise ValueError('Invalid training data')
     design = np.column_stack([np.ones(len(x)), x])
+    # 预先计算矩阵乘积，避免每一步重新遍历训练样本。
     gram, cross = design.T @ design / len(y), design.T @ y / len(y)
-    # Safe upper bound on the smooth Hessian spectral norm.
+    # 用梯度变化率的上界检查步长是否稳定。
     bound = np.max(abs(gram).sum(axis=1)) + lam * (1-ratio)
     if learning_rate * bound > 1:
         raise ValueError('Learning rate exceeds conservative stability bound')
@@ -121,6 +115,7 @@ def fit(x, y, *, lam=0., ratio=0., learning_rate=.05, iterations=15000,
         gradient = gram @ beta - cross
         gradient[1:] += lam * (1-ratio) * beta[1:]
         beta -= learning_rate * gradient
+        # 只对特征权重做软阈值更新。
         threshold = learning_rate * lam * ratio
         beta[1:] = np.sign(beta[1:]) * np.maximum(abs(beta[1:]) - threshold, 0.)
     return beta, pd.DataFrame(history)

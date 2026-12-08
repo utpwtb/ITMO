@@ -1,0 +1,12 @@
+
+EXPERIMENT LabResults() BEGIN
+    TEMPORARY FileCode, ResultLine;
+    DoCommand("START 10000,NP");
+    DoCommand("RESET");
+    DoCommand("START 150000");
+    FileCode = Open(21,"p1_core_test.csv");
+    ResultLine = PolyCatenate(C1,",",N$Served,",",N$Lost,",",TB$TotalW,",",TB$TotalU);
+    FileCode = Write(21,ResultLine);
+    FileCode = Close(21);
+END;
+        CONDUCT LabResults()

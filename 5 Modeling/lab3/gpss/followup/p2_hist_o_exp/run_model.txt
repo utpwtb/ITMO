@@ -1,0 +1,82 @@
+* Lab 3 - time in seconds, equal-priority FIFO.
+* Use START warmup, RESET, START observed in the simulation window.
+* Read entries of Served/Lost/Cycle, the clock interval, storages, queues and tables.
+
+Server1 STORAGE 1
+Wait1 TABLE P$VisitWait,1e-06,1,220
+Stay1 TABLE MP$NodeClock,1,1,220
+Server2 STORAGE 2
+Wait2 TABLE P$VisitWait,1e-06,1.2,220
+Stay2 TABLE MP$NodeClock,1.2,1.2,220
+Server3 STORAGE 1
+Wait3 TABLE P$VisitWait,1e-06,1.55,220
+Stay3 TABLE MP$NodeClock,1.55,1.55,220
+Server4 STORAGE 1
+Wait4 TABLE P$VisitWait,1e-06,2.5,220
+Stay4 TABLE MP$NodeClock,2.5,2.5,220
+TotalW TABLE P$TotalWait,1e-06,10,220
+TotalU TABLE M1,10,10,220
+
+* Mark the start of the network cycle or of a system visit.
+        GENERATE (Exponential(2,0,58.8425374073171))
+BeginCycle MARK
+        ASSIGN TotalWait,0
+        TRANSFER ,Node1
+
+Node1   MARK NodeClock
+        QUEUE Line1
+        ENTER Server1
+        DEPART Line1
+        ASSIGN VisitWait,MP$NodeClock
+        ASSIGN TotalWait+,P$VisitWait
+        ADVANCE (Exponential(5,0,10))
+        LEAVE Server1
+        TABULATE Wait1
+        TABULATE Stay1
+        ASSIGN NextHop,(Uniform(1,0,1))
+        TEST L P$NextHop,0.2,Route2
+        TRANSFER ,ExitCycle
+Route2  TEST L P$NextHop,0.7,Route3
+        TRANSFER ,Node2
+Route3  TEST L P$NextHop,0.8,Node4
+        TRANSFER ,Node3
+Node2   MARK NodeClock
+        QUEUE Line2
+        ENTER Server2
+        DEPART Line2
+        ASSIGN VisitWait,MP$NodeClock
+        ASSIGN TotalWait+,P$VisitWait
+        ADVANCE (Exponential(6,0,12))
+        LEAVE Server2
+        TABULATE Wait2
+        TABULATE Stay2
+        TRANSFER ,Node1
+Node3   MARK NodeClock
+        QUEUE Line3
+        ENTER Server3
+        DEPART Line3
+        ASSIGN VisitWait,MP$NodeClock
+        ASSIGN TotalWait+,P$VisitWait
+        ADVANCE (Exponential(7,0,15.5))
+        LEAVE Server3
+        TABULATE Wait3
+        TABULATE Stay3
+        TRANSFER ,Node1
+Node4   MARK NodeClock
+        QUEUE Line4
+        ENTER Server4
+        DEPART Line4
+        ASSIGN VisitWait,MP$NodeClock
+        ASSIGN TotalWait+,P$VisitWait
+        ADVANCE (Exponential(8,0,25))
+        LEAVE Server4
+        TABULATE Wait4
+        TABULATE Stay4
+        TRANSFER ,Node1
+
+ExitCycle TABULATE TotalW
+        TABULATE TotalU
+Served  TERMINATE 1
+        START 10000,NP
+        RESET
+        START 65000

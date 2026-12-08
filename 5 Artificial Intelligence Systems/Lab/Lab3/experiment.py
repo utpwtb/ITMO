@@ -1,4 +1,4 @@
-"""Run the complete regularization experiment: python experiment.py."""
+"""运行四组特征的正则化对比实验。"""
 import argparse
 import hashlib
 import json
@@ -94,6 +94,7 @@ def main():
                         for frame, name in [(train, 'train'), (validation, 'validation'), (test, 'test')]])
     splits.sort_values('source_row').to_csv(out / 'split.csv', index=False)
     (out / 'preprocessing.json').write_text(json.dumps(params, indent=2), encoding='utf-8')
+    # 每组特征使用相同的无惩罚基线和超参数网格。
     configs = [('Baseline', 0., 0.)]
     configs += [('L1', lam, 1.) for lam in args.lambdas]
     configs += [('L2', lam, 0.) for lam in args.lambdas]
@@ -115,7 +116,7 @@ def main():
             local.append(row)
             grid.append(row)
         for method in LABELS:
-            # Select only by validation MSE; deterministic tie breakers.
+            # 按验证集均方误差选参，同分时取较小的惩罚强度和混合比例。
             choice = min((r for r in local if r['method'] == method),
                          key=lambda r: (r['validation_mse'], r['lam'], r['ratio']))
             lam, ratio = choice['lam'], choice['ratio']
@@ -126,11 +127,13 @@ def main():
             history.insert(0, 'model', name)
             histories.append(history)
             row = dict(choice)
+            # 参数确定后才计算测试集指标。
             for split, xs, ys in [('train', x, yt), ('validation', xv, yv), ('test', xe, ye)]:
                 row.update({f'{split}_{k}': value for k, value in metrics(ys, beta[0]+xs @ beta[1:]).items()})
             final.append(row)
             scale = np.array([params['scale'][f] for f in features])
             mean = np.array([params['mean'][f] for f in features])
+            # 将标准化后的权重和截距换回原始量纲。
             raw_w = beta[1:] / scale
             raw_beta = np.r_[beta[0] - mean @ raw_w, raw_w]
             for feature, bs, br in zip(['Intercept'] + features, beta, raw_beta):
