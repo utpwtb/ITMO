@@ -25,8 +25,22 @@ final class LocationUniquenessValidator {
                 .findFirst();
     }
 
-    static boolean sameKey(Location a, Location b) {
-        return a == b || (a != null && b != null
-                && a.name.equals(b.name) && a.x.equals(b.x) && a.y.doubleValue() == b.y.doubleValue());
+    static boolean sameKey(Location first, Location second) {
+        if (first == second) {
+            return true;
+        }
+        if (first == null || second == null) {
+            return false;
+        }
+
+        boolean sameCoordinates = first.x.equals(second.x)
+                && first.y.doubleValue() == second.y.doubleValue();
+        if (!sameCoordinates) {
+            return false;
+        }
+
+        String firstName = first.name.replaceAll("(?U)\\s+", " ").strip();
+        String secondName = second.name.replaceAll("(?U)\\s+", " ").strip();
+        return firstName.equals(secondName);
     }
 }

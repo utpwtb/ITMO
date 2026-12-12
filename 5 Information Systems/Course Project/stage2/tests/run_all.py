@@ -91,8 +91,7 @@ try:
             ok=p.returncode==0 if expected is None else (p.returncode!=0 and expected in codes)
             record(name,ok,('expected '+str(expected)+', codes '+str(codes)+'; '+p.stderr[-1500:]) if not ok else ('rejected '+expected if expected else 'validated'))
     
-        # Two real server sessions. Wait for session A to hold the named advisory lock,
-        # then issue B while A's transaction remains open.
+        # Run B while A holds its uncommitted changes.
         races=[
           ('concurrent duplicate booking',"SELECT beauty.book_appointment(10001,3,3,(beauty.local_now()::date+1)+time '10:00',1125,35);", "SELECT beauty.book_appointment(10002,3,3,(beauty.local_now()::date+1)+time '10:00',1125,35);",'23P01'),
           ('booking versus schedule shortening',"SELECT beauty.book_appointment(10001,4,1,(beauty.local_now()::date+1)+time '10:00',725,45);", "UPDATE beauty.work_interval SET start_time='11:00' WHERE master_id=4 AND work_date=beauty.local_now()::date+1 AND start_time='09:00';",'23514'),
@@ -100,12 +99,12 @@ try:
           ('concurrent invitation consumption',"SELECT beauty.accept_invitation('demo-invitation-to-reissue','concurrent-password-2026');", "SELECT beauty.accept_invitation('demo-invitation-to-reissue','concurrent-password-2026');",'22023'),
         ]
         for name,a,b,expected in races:
-            child=subprocess.Popen([str(x) for x in psql+['-d',DB]],stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True,encoding='utf-8',errors='replace',env=env,creationflags=HIDDEN)
+            child=subprocess.Popen([str(x) for x in psql+['-d',DB]],stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True,encoding='utf-8',errors='replace',env=dict(env, PGAPPNAME='stage2_race_first'),creationflags=HIDDEN)
             child.stdin.write('\\set VERBOSITY verbose\nBEGIN; SET LOCAL TIME ZONE \'Europe/Moscow\'; '+a+' SELECT pg_sleep(2); COMMIT;\n')
             child.stdin.close(); child.stdin=None
             deadline=time.monotonic()+10
             while time.monotonic()<deadline:
-                q=sql("SELECT count(*) FROM pg_locks WHERE locktype='advisory' AND classid=407960 AND objid=409297 AND granted;").stdout.strip()
+                q=sql("SELECT count(*) FROM pg_stat_activity WHERE application_name='stage2_race_first' AND wait_event='PgSleep';").stdout.strip()
                 if q=='1': break
                 if child.poll() is not None: break
                 time.sleep(.05)

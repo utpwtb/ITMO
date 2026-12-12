@@ -15,7 +15,6 @@ public final class MovieUniquenessValidator {
         String director = movie.director == null ? "m.director IS NULL" : "m.director.id=:director";
         var query = em.createQuery("SELECT m FROM Movie m WHERE " + director, Movie.class);
         if (movie.director != null) query.setParameter("director", movie.director.id);
-        // Java String.equals preserves exact comparison even under nondeterministic DB collation.
         boolean duplicate = query.getResultStream().anyMatch(m -> !java.util.Objects.equals(m.id, movie.id)
                 && key.equals(new MovieKey(m.name, m.director == null ? null : m.director.id)));
         if (duplicate)
@@ -23,5 +22,8 @@ public final class MovieUniquenessValidator {
     }
 
     public record MovieKey(String name, Long directorIdOrNull) {
+        public MovieKey {
+            name = name.replaceAll("(?U)\\s+", " ").strip();
+        }
     }
 }

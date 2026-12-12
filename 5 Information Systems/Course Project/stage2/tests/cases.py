@@ -93,7 +93,7 @@ CASES = [
  INSERT INTO beauty.master_invitation(master_id,created_by_user_id,token_hash,created_at,expires_at) VALUES(501,1001,encode(public.digest('expired-token','sha256'),'hex'),beauty.local_now()-interval '3 days',beauty.local_now()-interval '1 day');
  SELECT beauty.accept_invitation('expired-token','long-demo-password');""",'22023'),
  ('backend denied direct table access',"SET LOCAL ROLE beauty_test_backend; SELECT password_hash FROM beauty.user_account;",'42501'),
- ('backend denied private lock helper',"SET LOCAL ROLE beauty_test_backend; SELECT beauty.lock_writes();",'42501'),
+ ('backend denied private actor helper',"SET LOCAL ROLE beauty_test_backend; SELECT beauty.require_actor(10001,ARRAY['CLIENT']);",'42501'),
  ('untrusted database role denied API access',"SET LOCAL ROLE beauty_test_public; SELECT * FROM beauty.search_salons();",'42501'),
  ('journal limits records by actor',"""DO $$ BEGIN ASSERT NOT EXISTS(SELECT FROM beauty.appointment_journal(1001) WHERE salon_id<>1); ASSERT NOT EXISTS(SELECT FROM beauty.appointment_journal(2001) WHERE master_id<>1); END $$;""",None),
  ('service type and price filter apply to the same service',"DO $$ BEGIN ASSERT (SELECT count(*)=0 FROM beauty.search_salons(p_type=>2,p_max_price=>800)); ASSERT (SELECT count(*)=30 FROM beauty.search_salons(p_type=>1,p_max_price=>750)); END $$;",None),
@@ -106,5 +106,5 @@ CASES = [
  ('server replaces supplied snapshots with catalog values',"""INSERT INTO beauty.appointment(client_user_id,master_id,salon_service_id,start_at,service_name_snapshot,price_snapshot,duration_snapshot)
  VALUES(10001,3,3,beauty.local_now()::date+1+time '10:00','fake',1,1);
  DO $$ BEGIN ASSERT EXISTS(SELECT FROM beauty.appointment WHERE master_id=3 AND start_at=beauty.local_now()::date+1+time '10:00' AND price_snapshot=1125 AND duration_snapshot=35); END $$;""",None),
- ('wrong isolation level explicitly rejected',"UPDATE beauty.master SET experience_description='test' WHERE master_id=3;",'25000','REPEATABLE READ'),
+ ('ordinary profile update allowed under repeatable read',"UPDATE beauty.master SET experience_description='test' WHERE master_id=3;",None,'REPEATABLE READ'),
 ]

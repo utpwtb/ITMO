@@ -2,7 +2,6 @@
 -- SECURITY DEFINER APIs expose no table DML to that backend; search_path is fixed.
 CREATE FUNCTION beauty.register_user(p_email text,p_name text,p_password text,p_role text) RETURNS bigint
 LANGUAGE plpgsql SECURITY DEFINER SET search_path=pg_catalog,beauty,pg_temp AS $$ DECLARE id bigint; BEGIN
- PERFORM beauty.lock_writes();
  IF p_role NOT IN ('CLIENT','OWNER') OR p_role IS NULL THEN RAISE EXCEPTION 'Public registration supports CLIENT or OWNER' USING ERRCODE='42501'; END IF;
  IF p_password IS NULL OR octet_length(p_password) NOT BETWEEN 12 AND 72 THEN RAISE EXCEPTION 'Password length must be 12..72 bytes' USING ERRCODE='22023'; END IF;
  INSERT INTO beauty.user_account(email,display_name,password_hash,role) VALUES(lower(btrim(p_email)),p_name,public.crypt(p_password,public.gen_salt('bf',12)),p_role) RETURNING user_id INTO id; RETURN id;
@@ -30,8 +29,8 @@ LANGUAGE sql STABLE SECURITY DEFINER SET search_path=pg_catalog,beauty,pg_temp A
 $$;
 CREATE FUNCTION beauty.book_appointment(p_client bigint,p_master bigint,p_service bigint,p_start timestamp,p_expected_price numeric,p_expected_duration integer) RETURNS bigint
 LANGUAGE plpgsql SECURITY DEFINER SET search_path=pg_catalog,beauty,pg_temp AS $$ DECLARE s beauty.salon_service; id bigint; BEGIN
- PERFORM beauty.lock_writes(); PERFORM beauty.require_actor(p_client,ARRAY['CLIENT']);
- SELECT * INTO s FROM beauty.salon_service WHERE salon_service_id=p_service;
+ PERFORM beauty.require_actor(p_client,ARRAY['CLIENT']);
+ SELECT * INTO s FROM beauty.salon_service WHERE salon_service_id=p_service FOR SHARE;
  IF NOT FOUND THEN RAISE EXCEPTION 'Service does not exist' USING ERRCODE='23503'; END IF;
  IF s.price IS DISTINCT FROM p_expected_price OR s.duration_minutes IS DISTINCT FROM p_expected_duration THEN
   RAISE EXCEPTION 'Service terms changed; confirm again' USING ERRCODE='22023'; END IF;
@@ -40,8 +39,8 @@ LANGUAGE plpgsql SECURITY DEFINER SET search_path=pg_catalog,beauty,pg_temp AS $
 END $$;
 CREATE FUNCTION beauty.cancel_appointment(p_actor bigint,p_appointment bigint,p_reason text DEFAULT NULL) RETURNS text
 LANGUAGE plpgsql SECURITY DEFINER SET search_path=pg_catalog,beauty,pg_temp AS $$ DECLARE a beauty.appointment; u beauty.user_account; m beauty.master; s beauty.salon; BEGIN
- PERFORM beauty.lock_writes(); u:=beauty.require_actor(p_actor,ARRAY['CLIENT','MASTER','OWNER','ADMIN']);
- SELECT * INTO a FROM beauty.appointment WHERE appointment_id=p_appointment;
+ u:=beauty.require_actor(p_actor,ARRAY['CLIENT','MASTER','OWNER','ADMIN']);
+ SELECT * INTO a FROM beauty.appointment WHERE appointment_id=p_appointment FOR NO KEY UPDATE;
  IF NOT FOUND THEN RAISE EXCEPTION 'Appointment not found' USING ERRCODE='23503'; END IF;
  SELECT * INTO m FROM beauty.master WHERE master_id=a.master_id; SELECT * INTO s FROM beauty.salon WHERE salon_id=m.salon_id;
  IF NOT ((u.role='CLIENT' AND u.user_id=a.client_user_id) OR (u.role='MASTER' AND u.user_id=m.user_id) OR (u.role='OWNER' AND u.user_id=s.owner_user_id)
@@ -51,20 +50,20 @@ LANGUAGE plpgsql SECURITY DEFINER SET search_path=pg_catalog,beauty,pg_temp AS $
  RETURN 'CANCELLED'; END $$;
 CREATE PROCEDURE beauty.mark_visit(p_actor bigint,p_appointment bigint,p_result text)
 LANGUAGE plpgsql SECURITY DEFINER SET search_path=pg_catalog,beauty,pg_temp AS $$ BEGIN
- PERFORM beauty.lock_writes(); PERFORM beauty.require_actor(p_actor,ARRAY['MASTER','OWNER']);
+ PERFORM beauty.require_actor(p_actor,ARRAY['MASTER','OWNER']);
  IF p_result NOT IN ('COMPLETED','NO_SHOW') OR p_result IS NULL THEN RAISE EXCEPTION 'Invalid visit result' USING ERRCODE='22023'; END IF;
  UPDATE beauty.appointment SET status=p_result,result_marked_at=beauty.local_now(),result_marked_by_user_id=p_actor WHERE appointment_id=p_appointment;
  IF NOT FOUND THEN RAISE EXCEPTION 'Appointment not found' USING ERRCODE='23503'; END IF;
 END $$;
 CREATE FUNCTION beauty.add_review(p_client bigint,p_appointment bigint,p_target text,p_rating smallint,p_text text DEFAULT NULL) RETURNS bigint
 LANGUAGE plpgsql SECURITY DEFINER SET search_path=pg_catalog,beauty,pg_temp AS $$ DECLARE id bigint; BEGIN
- PERFORM beauty.lock_writes(); PERFORM beauty.require_actor(p_client,ARRAY['CLIENT']);
+ PERFORM beauty.require_actor(p_client,ARRAY['CLIENT']);
  IF NOT EXISTS(SELECT FROM beauty.appointment WHERE appointment_id=p_appointment AND client_user_id=p_client) THEN RAISE EXCEPTION 'Visit belongs to another client' USING ERRCODE='42501'; END IF;
  INSERT INTO beauty.review(appointment_id,target_type,rating,text) VALUES(p_appointment,p_target,p_rating,p_text) RETURNING review_id INTO id; RETURN id;
 END $$;
 CREATE FUNCTION beauty.moderate(p_admin bigint,p_kind text,p_target bigint,p_action text,p_reason text,p_photo_path text DEFAULT NULL) RETURNS bigint
 LANGUAGE plpgsql SECURITY DEFINER SET search_path=pg_catalog,beauty,pg_temp AS $$ DECLARE id bigint; BEGIN
- PERFORM beauty.lock_writes(); PERFORM beauty.require_actor(p_admin,ARRAY['ADMIN']);
+ PERFORM beauty.require_actor(p_admin,ARRAY['ADMIN']);
  IF p_kind NOT IN ('USER','SALON','MASTER','REVIEW') OR p_kind IS NULL THEN RAISE EXCEPTION 'Invalid moderation kind' USING ERRCODE='22023'; END IF;
  INSERT INTO beauty.moderation_decision(admin_user_id,target_user_id,target_salon_id,target_master_id,target_review_id,photo_path,action,reason)
  VALUES(p_admin,CASE WHEN p_kind='USER' THEN p_target END,CASE WHEN p_kind='SALON' THEN p_target END,
@@ -73,7 +72,7 @@ END $$;
 
 CREATE FUNCTION beauty.invite_master(p_owner bigint,p_salon bigint,p_email text,p_name text) RETURNS TABLE(master_id bigint,token text)
 LANGUAGE plpgsql SECURITY DEFINER SET search_path=pg_catalog,beauty,pg_temp AS $$ DECLARE uid bigint; mid bigint; raw text; BEGIN
- PERFORM beauty.lock_writes(); PERFORM beauty.require_actor(p_owner,ARRAY['OWNER']);
+ PERFORM beauty.require_actor(p_owner,ARRAY['OWNER']);
  IF NOT EXISTS(SELECT FROM beauty.salon WHERE salon_id=p_salon AND owner_user_id=p_owner AND publication_status<>'ARCHIVED') THEN RAISE EXCEPTION 'Salon belongs to another owner' USING ERRCODE='42501'; END IF;
  INSERT INTO beauty.user_account(email,display_name,role,account_status) VALUES(lower(btrim(p_email)),p_name,'MASTER','INVITED') RETURNING user_id INTO uid;
  INSERT INTO beauty.master(user_id,salon_id,is_active) VALUES(uid,p_salon,false) RETURNING beauty.master.master_id INTO mid;
@@ -84,7 +83,7 @@ LANGUAGE plpgsql SECURITY DEFINER SET search_path=pg_catalog,beauty,pg_temp AS $
 END $$;
 CREATE FUNCTION beauty.reissue_invitation(p_owner bigint,p_master bigint) RETURNS text
 LANGUAGE plpgsql SECURITY DEFINER SET search_path=pg_catalog,beauty,pg_temp AS $$ DECLARE raw text; BEGIN
- PERFORM beauty.lock_writes(); PERFORM beauty.require_actor(p_owner,ARRAY['OWNER']);
+ PERFORM beauty.require_actor(p_owner,ARRAY['OWNER']);
  IF NOT EXISTS(SELECT FROM beauty.master m JOIN beauty.salon s USING(salon_id) JOIN beauty.user_account u ON u.user_id=m.user_id
   WHERE m.master_id=p_master AND s.owner_user_id=p_owner AND u.account_status='INVITED') THEN RAISE EXCEPTION 'Master is not awaiting activation in this salon' USING ERRCODE='42501'; END IF;
  UPDATE beauty.master_invitation SET revoked_at=beauty.local_now() WHERE master_id=p_master AND used_at IS NULL AND revoked_at IS NULL;
@@ -92,29 +91,30 @@ LANGUAGE plpgsql SECURITY DEFINER SET search_path=pg_catalog,beauty,pg_temp AS $
  INSERT INTO beauty.master_invitation(master_id,created_by_user_id,token_hash,expires_at) VALUES(p_master,p_owner,encode(public.digest(raw,'sha256'),'hex'),beauty.local_now()+interval '2 days'); RETURN raw;
 END $$;
 CREATE FUNCTION beauty.accept_invitation(p_token text,p_password text) RETURNS bigint
-LANGUAGE plpgsql SECURITY DEFINER SET search_path=pg_catalog,beauty,pg_temp AS $$ DECLARE i beauty.master_invitation; uid bigint; BEGIN
- PERFORM beauty.lock_writes();
+LANGUAGE plpgsql SECURITY DEFINER SET search_path=pg_catalog,beauty,pg_temp AS $$ DECLARE mid bigint; uid bigint; claimed_at timestamp:=beauty.local_now(); BEGIN
  IF p_password IS NULL OR octet_length(p_password) NOT BETWEEN 12 AND 72 THEN RAISE EXCEPTION 'Password length must be 12..72 bytes' USING ERRCODE='22023'; END IF;
- SELECT * INTO i FROM beauty.master_invitation WHERE token_hash=encode(public.digest(p_token,'sha256'),'hex') AND used_at IS NULL AND revoked_at IS NULL AND expires_at>beauty.local_now();
+ UPDATE beauty.master_invitation SET used_at=claimed_at
+ WHERE token_hash=encode(public.digest(p_token,'sha256'),'hex')
+  AND used_at IS NULL AND revoked_at IS NULL AND expires_at>claimed_at
+ RETURNING master_id INTO mid;
  IF NOT FOUND THEN RAISE EXCEPTION 'Invitation is invalid or expired' USING ERRCODE='22023'; END IF;
- SELECT user_id INTO uid FROM beauty.master WHERE master_id=i.master_id;
+ SELECT user_id INTO uid FROM beauty.master WHERE master_id=mid;
  IF NOT EXISTS(SELECT FROM beauty.user_account WHERE user_id=uid AND account_status='INVITED') THEN RAISE EXCEPTION 'Account is not awaiting activation' USING ERRCODE='23514'; END IF;
  UPDATE beauty.user_account SET password_hash=public.crypt(p_password,public.gen_salt('bf',12)),account_status='ACTIVE' WHERE user_id=uid;
- UPDATE beauty.master SET is_active=true WHERE master_id=i.master_id;
- UPDATE beauty.master_invitation SET used_at=beauty.local_now() WHERE invitation_id=i.invitation_id;
+ UPDATE beauty.master SET is_active=true WHERE master_id=mid;
  RETURN uid;
 END $$;
 
 CREATE PROCEDURE beauty.set_master_service(p_owner bigint,p_master bigint,p_service bigint,p_active boolean)
 LANGUAGE plpgsql SECURITY DEFINER SET search_path=pg_catalog,beauty,pg_temp AS $$ BEGIN
- PERFORM beauty.lock_writes(); PERFORM beauty.require_actor(p_owner,ARRAY['OWNER']);
+ PERFORM beauty.require_actor(p_owner,ARRAY['OWNER']);
  IF NOT EXISTS(SELECT FROM beauty.master m JOIN beauty.salon s USING(salon_id) WHERE m.master_id=p_master AND s.owner_user_id=p_owner) THEN RAISE EXCEPTION 'Master belongs to another salon' USING ERRCODE='42501'; END IF;
  INSERT INTO beauty.master_service(master_id,salon_service_id,is_active) VALUES(p_master,p_service,p_active)
  ON CONFLICT(master_id,salon_service_id) DO UPDATE SET is_active=excluded.is_active;
 END $$;
 CREATE FUNCTION beauty.save_work_interval(p_owner bigint,p_master bigint,p_date date,p_start time,p_end time,p_id bigint DEFAULT NULL) RETURNS bigint
 LANGUAGE plpgsql SECURITY DEFINER SET search_path=pg_catalog,beauty,pg_temp AS $$ DECLARE id bigint; BEGIN
- PERFORM beauty.lock_writes(); PERFORM beauty.require_actor(p_owner,ARRAY['OWNER']);
+ PERFORM beauty.require_actor(p_owner,ARRAY['OWNER']);
  IF NOT EXISTS(SELECT FROM beauty.master m JOIN beauty.salon s USING(salon_id) WHERE m.master_id=p_master AND s.owner_user_id=p_owner) THEN RAISE EXCEPTION 'Master belongs to another salon' USING ERRCODE='42501'; END IF;
  IF p_id IS NULL THEN INSERT INTO beauty.work_interval(master_id,work_date,start_time,end_time) VALUES(p_master,p_date,p_start,p_end) RETURNING work_interval_id INTO id;
  ELSE UPDATE beauty.work_interval SET work_date=p_date,start_time=p_start,end_time=p_end WHERE work_interval_id=p_id AND master_id=p_master RETURNING work_interval_id INTO id;
@@ -122,13 +122,13 @@ LANGUAGE plpgsql SECURITY DEFINER SET search_path=pg_catalog,beauty,pg_temp AS $
 END $$;
 CREATE PROCEDURE beauty.delete_work_interval(p_owner bigint,p_id bigint)
 LANGUAGE plpgsql SECURITY DEFINER SET search_path=pg_catalog,beauty,pg_temp AS $$ BEGIN
- PERFORM beauty.lock_writes(); PERFORM beauty.require_actor(p_owner,ARRAY['OWNER']);
+ PERFORM beauty.require_actor(p_owner,ARRAY['OWNER']);
  IF NOT EXISTS(SELECT FROM beauty.work_interval w JOIN beauty.master m USING(master_id) JOIN beauty.salon s USING(salon_id) WHERE w.work_interval_id=p_id AND s.owner_user_id=p_owner) THEN RAISE EXCEPTION 'Working interval belongs to another salon' USING ERRCODE='42501'; END IF;
  DELETE FROM beauty.work_interval WHERE work_interval_id=p_id;
 END $$;
 CREATE FUNCTION beauty.save_service(p_owner bigint,p_salon bigint,p_type bigint,p_name text,p_price numeric,p_minutes integer,p_active boolean DEFAULT true,p_id bigint DEFAULT NULL) RETURNS bigint
 LANGUAGE plpgsql SECURITY DEFINER SET search_path=pg_catalog,beauty,pg_temp AS $$ DECLARE id bigint; BEGIN
- PERFORM beauty.lock_writes(); PERFORM beauty.require_actor(p_owner,ARRAY['OWNER']);
+ PERFORM beauty.require_actor(p_owner,ARRAY['OWNER']);
  IF NOT EXISTS(SELECT FROM beauty.salon WHERE salon_id=p_salon AND owner_user_id=p_owner) THEN RAISE EXCEPTION 'Salon belongs to another owner' USING ERRCODE='42501'; END IF;
  IF p_id IS NULL THEN INSERT INTO beauty.salon_service(salon_id,service_type_id,name,price,duration_minutes,is_active) VALUES(p_salon,p_type,p_name,p_price,p_minutes,p_active) RETURNING salon_service_id INTO id;
  ELSE UPDATE beauty.salon_service SET service_type_id=p_type,name=p_name,price=p_price,duration_minutes=p_minutes,is_active=p_active WHERE salon_service_id=p_id AND salon_id=p_salon RETURNING salon_service_id INTO id;
@@ -136,25 +136,25 @@ LANGUAGE plpgsql SECURITY DEFINER SET search_path=pg_catalog,beauty,pg_temp AS $
 END $$;
 CREATE PROCEDURE beauty.save_master_profile(p_actor bigint,p_master bigint,p_specialization text,p_experience text)
 LANGUAGE plpgsql SECURITY DEFINER SET search_path=pg_catalog,beauty,pg_temp AS $$ BEGIN
- PERFORM beauty.lock_writes(); PERFORM beauty.require_actor(p_actor,ARRAY['MASTER','OWNER']);
+ PERFORM beauty.require_actor(p_actor,ARRAY['MASTER','OWNER']);
  IF NOT EXISTS(SELECT FROM beauty.master m JOIN beauty.salon s USING(salon_id) WHERE m.master_id=p_master AND (m.user_id=p_actor OR s.owner_user_id=p_actor)) THEN RAISE EXCEPTION 'Profile belongs to another actor' USING ERRCODE='42501'; END IF;
  UPDATE beauty.master SET specialization=p_specialization,experience_description=p_experience WHERE master_id=p_master;
 END $$;
 CREATE FUNCTION beauty.create_salon(p_owner bigint,p_district bigint,p_name text,p_address text,p_lat numeric,p_lon numeric,p_phone text,p_hours text) RETURNS bigint
 LANGUAGE plpgsql SECURITY DEFINER SET search_path=pg_catalog,beauty,pg_temp AS $$ DECLARE id bigint; BEGIN
- PERFORM beauty.lock_writes(); PERFORM beauty.require_actor(p_owner,ARRAY['OWNER']);
+ PERFORM beauty.require_actor(p_owner,ARRAY['OWNER']);
  INSERT INTO beauty.salon(owner_user_id,district_id,name,address,latitude,longitude,phone,opening_hours)
  VALUES(p_owner,p_district,p_name,p_address,p_lat,p_lon,p_phone,p_hours) RETURNING salon_id INTO id; RETURN id;
 END $$;
 CREATE PROCEDURE beauty.resubmit_salon(p_owner bigint,p_salon bigint)
 LANGUAGE plpgsql SECURITY DEFINER SET search_path=pg_catalog,beauty,pg_temp AS $$ BEGIN
- PERFORM beauty.lock_writes(); PERFORM beauty.require_actor(p_owner,ARRAY['OWNER']);
+ PERFORM beauty.require_actor(p_owner,ARRAY['OWNER']);
  UPDATE beauty.salon SET publication_status='PENDING' WHERE salon_id=p_salon AND owner_user_id=p_owner AND publication_status='RETURNED';
  IF NOT FOUND THEN RAISE EXCEPTION 'Salon cannot be resubmitted' USING ERRCODE='23514'; END IF;
 END $$;
 CREATE PROCEDURE beauty.put_photo(p_actor bigint,p_kind text,p_target bigint,p_path text,p_caption text,p_order integer,p_mime text,p_bytes integer)
 LANGUAGE plpgsql SECURITY DEFINER SET search_path=pg_catalog,beauty,pg_temp AS $$ BEGIN
- PERFORM beauty.lock_writes(); PERFORM beauty.require_actor(p_actor,ARRAY['OWNER','MASTER']);
+ PERFORM beauty.require_actor(p_actor,ARRAY['OWNER','MASTER']);
  IF p_kind='SALON' THEN
   IF NOT EXISTS(SELECT FROM beauty.salon WHERE salon_id=p_target AND owner_user_id=p_actor) THEN RAISE EXCEPTION 'Photo belongs to another salon' USING ERRCODE='42501'; END IF;
   INSERT INTO beauty.salon_photo(salon_id,file_path,caption,sort_order,mime_type,byte_size) VALUES(p_target,p_path,p_caption,p_order,p_mime,p_bytes);
@@ -165,7 +165,7 @@ LANGUAGE plpgsql SECURITY DEFINER SET search_path=pg_catalog,beauty,pg_temp AS $
 END $$;
 CREATE PROCEDURE beauty.archive_photo(p_actor bigint,p_kind text,p_target bigint,p_path text)
 LANGUAGE plpgsql SECURITY DEFINER SET search_path=pg_catalog,beauty,pg_temp AS $$ BEGIN
- PERFORM beauty.lock_writes(); PERFORM beauty.require_actor(p_actor,ARRAY['OWNER','MASTER']);
+ PERFORM beauty.require_actor(p_actor,ARRAY['OWNER','MASTER']);
  IF p_kind='SALON' THEN
   IF NOT EXISTS(SELECT FROM beauty.salon WHERE salon_id=p_target AND owner_user_id=p_actor) THEN RAISE EXCEPTION 'Photo belongs to another salon' USING ERRCODE='42501'; END IF;
   UPDATE beauty.salon_photo SET visibility='ARCHIVED' WHERE salon_id=p_target AND file_path=p_path;

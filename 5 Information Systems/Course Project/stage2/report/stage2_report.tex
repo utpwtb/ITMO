@@ -22,7 +22,7 @@
   keywordstyle=\bfseries\color{SQLKeyword},
   keywordstyle=[2]\bfseries\color{SQLType},
   stringstyle=\color{SQLString},commentstyle=\itshape\color{SQLComment},
-  morekeywords={GENERATED,ALWAYS,IDENTITY,STORED,INCLUDE,EXCLUDE,USING,WITH,
+  morekeywords={GENERATED,ALWAYS,IDENTITY,STORED,EXCLUDE,USING,WITH,BEFORE,RETURNING,SHARE,
     PERFORM,RAISE,EXCEPTION,DECLARE,RETURN,QUERY,LANGUAGE,PLPGSQL,SQL,
     SECURITY,DEFINER,RETURNS,ELSIF,END,IF,THEN,IS,DISTINCT,FROM,ERRCODE},
   morekeywords=[2]{bigint,integer,smallint,text,numeric,boolean,timestamp,time,date,tsrange,void},
@@ -290,7 +290,7 @@ CREATE TABLE beauty.master_invitation (
 \toprule Инвариант & Реализация\\\midrule\endhead
 Идентичность и принадлежность & PK, FK, UNIQUE; неизменность роли и владельческих связей; проверка ролей и одного салона триггерами.\\
 Нет пересечения времени & GiST EXCLUDE по мастеру и диапазону для рабочих интервалов и неотменённых записей. Полуоткрытые интервалы допускают соседние посещения.\\
-Запись допустима & Триггер проверяет публикацию, активность, разрешённую пару, горизонт, шаг начала и вхождение всей услуги в один рабочий интервал.\\
+Запись допустима & Триггер проверяет публикацию, активность, разрешённую пару, горизонт и вхождение всей услуги в один рабочий интервал. Шаг начала задан ограничением CHECK.\\
 История и статусы & Снимки неизменны; отмена до начала, результат после окончания. Сокращение графика и деактивация не нарушают ещё не завершённые подтверждённые записи.\\
 Отзывы и модерация & Только COMPLETED, рейтинг 1--5, UNIQUE по типу цели; неизменяемый текст и аудит. CHECK XOR и составные FK для фото.\\
 Фото и приглашения & До 20 неархивных фото; JPEG/PNG до 5 МБ; скрытые фото учитываются в квоте. Уникальный одноразовый токен, срок и взаимное исключение использования и отзыва.\\
@@ -311,7 +311,7 @@ END IF;
 \end{lstlisting}
 
 
-Все бизнес-записи получают единый транзакционный advisory lock до чтения изменяемых условий и блокировки строк. Допускается READ COMMITTED; иной уровень явно отклоняется. Это устраняет проверяемые гонки между записью, графиком, каталогом и токенами, но последовательно выполняет изменения всей платформы. Производительность при 20 параллельных клиентах не подтверждена; для масштабирования требуется более мелкая схема блокировок.
+В схеме 18 пользовательских триггеров. При создании записи блокируются строки каталога и рабочий интервал, от которых зависит доступность. Ограничение EXCLUDE запрещает пересечение записей одного мастера, в том числе при одновременных запросах. Расширение \texttt{btree\_gist} позволяет в этом ограничении проверять равенство идентификаторов мастера вместе с пересечением интервалов.
 
 Backend получает только EXECUTE на API; актор берётся из аутентифицированной сессии. Проверку файлов выполняет файловый сервис.
 
@@ -329,23 +329,21 @@ Backend получает только EXECUTE на API; актор берётс�
 \bottomrule\end{longtable}
 
 
-При подтверждении записи сервер повторно проверяет цену и длительность: изменение каталога требует нового подтверждения клиента. После INSERT триггер проверяет доступность и сохраняет актуальные снимки. Полный пример критической функции:
+При подтверждении записи сервер блокирует строку услуги и повторно проверяет цену и длительность. Если условия изменились, клиент подтверждает их заново. Триггер BEFORE INSERT проверяет доступность и записывает в новую строку название, цену и длительность услуги.
 
 
 \begin{lstlisting}[style=sql]
 CREATE FUNCTION beauty.book_appointment(
   p_client bigint, p_master bigint, p_service bigint,
-  p_start timestamp, p_expected_price numeric,
-  p_expected_duration integer
+  p_start timestamp, p_expected_price numeric, p_expected_duration integer
 ) RETURNS bigint
 LANGUAGE plpgsql SECURITY DEFINER
 SET search_path = pg_catalog, beauty, pg_temp AS $$
 DECLARE s beauty.salon_service; id bigint;
 BEGIN
-  PERFORM beauty.lock_writes();
   PERFORM beauty.require_actor(p_client, ARRAY['CLIENT']);
   SELECT * INTO s FROM beauty.salon_service
-    WHERE salon_service_id = p_service;
+    WHERE salon_service_id = p_service FOR SHARE;
   IF NOT FOUND THEN RAISE EXCEPTION 'Service does not exist'
     USING ERRCODE = '23503'; END IF;
   IF s.price IS DISTINCT FROM p_expected_price OR
@@ -364,41 +362,34 @@ END $$;
 \end{lstlisting}
 
 
-{\raggedright mark\_\allowbreak{}visit фиксирует COMPLETED или NO\_SHOW после окончания посещения. cancel\_\allowbreak{}appointment идемпотентна и сохраняет автора отмены. add\_\allowbreak{}review допускает отзыв клиента о выполненной записи. При активации приглашения проверяются срок и однократность токена.\par}
+{\raggedright mark\_\allowbreak{}visit фиксирует исход посещения, cancel\_\allowbreak{}appointment сохраняет автора отмены. Отзыв доступен после завершения визита. Команда UPDATE\,\ldots\,RETURNING однократно отмечает приглашение использованным. \texttt{pgcrypto} хеширует пароли и генерирует токены.\par}
 
 \section{Индексы по прецедентам}
-В схеме 43 индекса: 23 обеспечивают PK/UNIQUE/EXCLUDE, 19 созданы для запросов и один частичный уникальный индекс защищает открытые приглашения. Индексы ограничений не дублируются.
+В схеме 33 индекса. Из них 23 обеспечивают ограничения PK, UNIQUE и EXCLUDE, 9 ускоряют запросы и один частичный уникальный индекс ограничивает число открытых приглашений.
 
 
 \begin{longtable}{L{6.4cm}L{2.0cm}L{7.3cm}}
 \toprule Индекс & Прецедент & Польза\\\midrule\endhead
 \texttt{idx\_\allowbreak{}salon\_\allowbreak{}public\_\allowbreak{}district} & П2 & Район и идентификатор в опубликованном каталоге.\\
-\texttt{idx\_\allowbreak{}salon\_\allowbreak{}public\_\allowbreak{}coordinates} & П2 & Отбор прямоугольника карты; радиус вычисляется для кандидатов.\\
 \texttt{idx\_\allowbreak{}service\_\allowbreak{}salon\_\allowbreak{}type\_\allowbreak{}price} & П2, П3 & Тип и цена услуги внутри выбранного салона.\\
 \texttt{idx\_\allowbreak{}service\_\allowbreak{}type\_\allowbreak{}price} & П2 & Поиск салонов по типу и диапазону цены одной услуги.\\
 \texttt{idx\_\allowbreak{}master\_\allowbreak{}salon} & П3, П8 & Активные мастера салона.\\
 \texttt{idx\_\allowbreak{}assignment\_\allowbreak{}service} & П3, П4 & Мастера услуги; обратный порядок к PK связи M:N.\\
-\texttt{idx\_\allowbreak{}work\_\allowbreak{}master\_\allowbreak{}date} & П4, П9, П12 & График мастера в нужную дату; INCLUDE окончания.\\
-\texttt{idx\_\allowbreak{}appointment\_\allowbreak{}client\_\allowbreak{}time} & П5 & Последние записи клиента без полной сортировки.\\
+\texttt{idx\_\allowbreak{}work\_\allowbreak{}master\_\allowbreak{}date} & П4, П9, П12 & Рабочие интервалы мастера в нужную дату.\\
+\texttt{idx\_\allowbreak{}appointment\_\allowbreak{}client\_\allowbreak{}time} & П5 & История клиента в порядке от новых записей к старым.\\
 \texttt{idx\_\allowbreak{}appointment\_\allowbreak{}master\_\allowbreak{}time} & П9, П10 & Журнал мастера за дату и история посещений.\\
 \texttt{idx\_\allowbreak{}appointment\_\allowbreak{}service\_\allowbreak{}future} & П8 & Проверка защиты услуги с будущими подтверждёнными записями.\\
-\texttt{idx\_\allowbreak{}appointment\_\allowbreak{}busy} & П4, П12 & GiST-поиск пересекающихся подтверждённых интервалов.\\
-\texttt{idx\_\allowbreak{}review\_\allowbreak{}published\_\allowbreak{}target} & П3, П6, П11 & Опубликованные оценки нужного типа цели.\\
-\texttt{idx\_\allowbreak{}salon\_\allowbreak{}photo\_\allowbreak{}visible}\par \texttt{idx\_\allowbreak{}master\_\allowbreak{}photo\_\allowbreak{}visible} & П3 & Видимые фото родителя в порядке показа.\\
-\texttt{idx\_\allowbreak{}moderation\_\allowbreak{}user}\par \texttt{idx\_\allowbreak{}moderation\_\allowbreak{}salon}\par \texttt{idx\_\allowbreak{}moderation\_\allowbreak{}master}\par \texttt{idx\_\allowbreak{}moderation\_\allowbreak{}review} & П7, П11 & История решений по конкретному объекту; частичные индексы без NULL.\\
-\texttt{idx\_\allowbreak{}invitation\_\allowbreak{}master\_\allowbreak{}history} & П1, П8 & История и повторная выдача приглашений мастера.\\
 \texttt{uq\_\allowbreak{}invitation\_\allowbreak{}open} & П1 & Не более одного неиспользованного, неотозванного токена.\\
 \bottomrule\end{longtable}
 
-Примеры индексов для истории клиента и поиска занятых слотов:
+Примеры индексов для истории клиента и поиска подтверждённых записей по услуге.
 
 \begin{lstlisting}[style=sql]
 CREATE INDEX idx_appointment_client_time
-  ON beauty.appointment (client_user_id, start_at DESC)
-  INCLUDE (status, master_id, salon_service_id);
+  ON beauty.appointment (client_user_id, start_at DESC);
 
-CREATE INDEX idx_appointment_busy
-  ON beauty.appointment USING gist (master_id, slot)
+CREATE INDEX idx_appointment_service_future
+  ON beauty.appointment (salon_service_id, start_at)
   WHERE status = 'CONFIRMED';
 \end{lstlisting}
 

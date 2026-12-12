@@ -1275,11 +1275,6 @@
       "definition": "CREATE INDEX idx_salon_public_district ON beauty.salon USING btree (district_id, salon_id) WHERE (publication_status = 'PUBLISHED'::text)"
     },
     {
-      "name": "idx_salon_public_coordinates",
-      "table": "salon",
-      "definition": "CREATE INDEX idx_salon_public_coordinates ON beauty.salon USING btree (latitude, longitude) WHERE (publication_status = 'PUBLISHED'::text)"
-    },
-    {
       "name": "district_pkey",
       "table": "district",
       "definition": "CREATE UNIQUE INDEX district_pkey ON beauty.district USING btree (district_id)"
@@ -1352,7 +1347,7 @@
     {
       "name": "idx_work_master_date",
       "table": "work_interval",
-      "definition": "CREATE INDEX idx_work_master_date ON beauty.work_interval USING btree (master_id, work_date, start_time) INCLUDE (end_time)"
+      "definition": "CREATE INDEX idx_work_master_date ON beauty.work_interval USING btree (master_id, work_date, start_time)"
     },
     {
       "name": "appointment_pkey",
@@ -1367,22 +1362,17 @@
     {
       "name": "idx_appointment_client_time",
       "table": "appointment",
-      "definition": "CREATE INDEX idx_appointment_client_time ON beauty.appointment USING btree (client_user_id, start_at DESC) INCLUDE (status, master_id, salon_service_id)"
+      "definition": "CREATE INDEX idx_appointment_client_time ON beauty.appointment USING btree (client_user_id, start_at DESC)"
     },
     {
       "name": "idx_appointment_master_time",
       "table": "appointment",
-      "definition": "CREATE INDEX idx_appointment_master_time ON beauty.appointment USING btree (master_id, start_at) INCLUDE (status, client_user_id, salon_service_id)"
+      "definition": "CREATE INDEX idx_appointment_master_time ON beauty.appointment USING btree (master_id, start_at)"
     },
     {
       "name": "idx_appointment_service_future",
       "table": "appointment",
-      "definition": "CREATE INDEX idx_appointment_service_future ON beauty.appointment USING btree (salon_service_id, start_at) INCLUDE (end_at) WHERE (status = 'CONFIRMED'::text)"
-    },
-    {
-      "name": "idx_appointment_busy",
-      "table": "appointment",
-      "definition": "CREATE INDEX idx_appointment_busy ON beauty.appointment USING gist (master_id, slot) WHERE (status = 'CONFIRMED'::text)"
+      "definition": "CREATE INDEX idx_appointment_service_future ON beauty.appointment USING btree (salon_service_id, start_at) WHERE (status = 'CONFIRMED'::text)"
     },
     {
       "name": "salon_photo_pkey",
@@ -1390,19 +1380,9 @@
       "definition": "CREATE UNIQUE INDEX salon_photo_pkey ON beauty.salon_photo USING btree (salon_id, file_path)"
     },
     {
-      "name": "idx_salon_photo_visible",
-      "table": "salon_photo",
-      "definition": "CREATE INDEX idx_salon_photo_visible ON beauty.salon_photo USING btree (salon_id, sort_order) WHERE (visibility = 'PUBLISHED'::text)"
-    },
-    {
       "name": "master_photo_pkey",
       "table": "master_photo",
       "definition": "CREATE UNIQUE INDEX master_photo_pkey ON beauty.master_photo USING btree (master_id, file_path)"
-    },
-    {
-      "name": "idx_master_photo_visible",
-      "table": "master_photo",
-      "definition": "CREATE INDEX idx_master_photo_visible ON beauty.master_photo USING btree (master_id, sort_order) WHERE (visibility = 'PUBLISHED'::text)"
     },
     {
       "name": "review_pkey",
@@ -1415,34 +1395,9 @@
       "definition": "CREATE UNIQUE INDEX review_appointment_id_target_type_key ON beauty.review USING btree (appointment_id, target_type)"
     },
     {
-      "name": "idx_review_published_target",
-      "table": "review",
-      "definition": "CREATE INDEX idx_review_published_target ON beauty.review USING btree (target_type, appointment_id) INCLUDE (rating) WHERE (visibility = 'PUBLISHED'::text)"
-    },
-    {
       "name": "moderation_decision_pkey",
       "table": "moderation_decision",
       "definition": "CREATE UNIQUE INDEX moderation_decision_pkey ON beauty.moderation_decision USING btree (decision_id)"
-    },
-    {
-      "name": "idx_moderation_user",
-      "table": "moderation_decision",
-      "definition": "CREATE INDEX idx_moderation_user ON beauty.moderation_decision USING btree (target_user_id, created_at DESC) WHERE (target_user_id IS NOT NULL)"
-    },
-    {
-      "name": "idx_moderation_salon",
-      "table": "moderation_decision",
-      "definition": "CREATE INDEX idx_moderation_salon ON beauty.moderation_decision USING btree (target_salon_id, created_at DESC) WHERE (target_salon_id IS NOT NULL)"
-    },
-    {
-      "name": "idx_moderation_master",
-      "table": "moderation_decision",
-      "definition": "CREATE INDEX idx_moderation_master ON beauty.moderation_decision USING btree (target_master_id, created_at DESC) WHERE (target_master_id IS NOT NULL)"
-    },
-    {
-      "name": "idx_moderation_review",
-      "table": "moderation_decision",
-      "definition": "CREATE INDEX idx_moderation_review ON beauty.moderation_decision USING btree (target_review_id, created_at DESC) WHERE (target_review_id IS NOT NULL)"
     },
     {
       "name": "master_invitation_pkey",
@@ -1458,28 +1413,9 @@
       "name": "uq_invitation_open",
       "table": "master_invitation",
       "definition": "CREATE UNIQUE INDEX uq_invitation_open ON beauty.master_invitation USING btree (master_id) WHERE ((used_at IS NULL) AND (revoked_at IS NULL))"
-    },
-    {
-      "name": "idx_invitation_master_history",
-      "table": "master_invitation",
-      "definition": "CREATE INDEX idx_invitation_master_history ON beauty.master_invitation USING btree (master_id, created_at DESC)"
     }
   ],
   "routines": [
-    {
-      "kind": "f",
-      "name": "lock_writes",
-      "result": "void",
-      "signature": "beauty.lock_writes()",
-      "security_definer": false
-    },
-    {
-      "kind": "f",
-      "name": "trg_lock",
-      "result": "trigger",
-      "signature": "beauty.trg_lock()",
-      "security_definer": false
-    },
     {
       "kind": "f",
       "name": "local_now",
@@ -1492,6 +1428,13 @@
       "name": "require_actor",
       "result": "beauty.user_account",
       "signature": "beauty.require_actor(bigint,text[])",
+      "security_definer": false
+    },
+    {
+      "kind": "f",
+      "name": "distance_km",
+      "result": "double precision",
+      "signature": "beauty.distance_km(numeric,numeric,numeric,numeric)",
       "security_definer": false
     },
     {
@@ -1514,13 +1457,6 @@
       "result": "trigger",
       "signature": "beauty.trg_future_guard()",
       "security_definer": false
-    },
-    {
-      "kind": "f",
-      "name": "reissue_invitation",
-      "result": "text",
-      "signature": "beauty.reissue_invitation(bigint,bigint)",
-      "security_definer": true
     },
     {
       "kind": "f",
@@ -1580,9 +1516,23 @@
     },
     {
       "kind": "f",
-      "name": "moderate",
+      "name": "invite_master",
+      "result": "TABLE(master_id bigint, token text)",
+      "signature": "beauty.invite_master(bigint,bigint,text,text)",
+      "security_definer": true
+    },
+    {
+      "kind": "f",
+      "name": "reissue_invitation",
+      "result": "text",
+      "signature": "beauty.reissue_invitation(bigint,bigint)",
+      "security_definer": true
+    },
+    {
+      "kind": "f",
+      "name": "accept_invitation",
       "result": "bigint",
-      "signature": "beauty.moderate(bigint,text,bigint,text,text,text)",
+      "signature": "beauty.accept_invitation(text,text)",
       "security_definer": true
     },
     {
@@ -1594,23 +1544,16 @@
     },
     {
       "kind": "f",
-      "name": "distance_km",
-      "result": "double precision",
-      "signature": "beauty.distance_km(numeric,numeric,numeric,numeric)",
-      "security_definer": false
-    },
-    {
-      "kind": "f",
-      "name": "save_work_interval",
-      "result": "bigint",
-      "signature": "beauty.save_work_interval(bigint,bigint,date,time without time zone,time without time zone,bigint)",
+      "name": "search_salons",
+      "result": "TABLE(salon_id bigint, name text, address text, latitude numeric, longitude numeric, min_price numeric, distance_km double precision, rating numeric, review_count bigint)",
+      "signature": "beauty.search_salons(bigint,bigint,numeric,numeric,date,numeric,numeric,numeric,numeric,numeric,numeric,numeric,text)",
       "security_definer": true
     },
     {
       "kind": "f",
-      "name": "search_salons",
-      "result": "TABLE(salon_id bigint, name text, address text, latitude numeric, longitude numeric, min_price numeric, distance_km double precision, rating numeric, review_count bigint)",
-      "signature": "beauty.search_salons(bigint,bigint,numeric,numeric,date,numeric,numeric,numeric,numeric,numeric,numeric,numeric,text)",
+      "name": "appointment_journal",
+      "result": "TABLE(appointment_id bigint, salon_id bigint, master_id bigint, client_name text, master_name text, service_name text, start_at timestamp without time zone, end_at timestamp without time zone, price numeric, status text)",
+      "signature": "beauty.appointment_journal(bigint,date,text)",
       "security_definer": true
     },
     {
@@ -1618,6 +1561,13 @@
       "name": "mark_visit",
       "result": null,
       "signature": "beauty.mark_visit(bigint,bigint,text)",
+      "security_definer": true
+    },
+    {
+      "kind": "f",
+      "name": "register_user",
+      "result": "bigint",
+      "signature": "beauty.register_user(text,text,text,text)",
       "security_definer": true
     },
     {
@@ -1649,17 +1599,10 @@
       "security_definer": true
     },
     {
-      "kind": "f",
-      "name": "invite_master",
-      "result": "TABLE(master_id bigint, token text)",
-      "signature": "beauty.invite_master(bigint,bigint,text,text)",
-      "security_definer": true
-    },
-    {
-      "kind": "f",
-      "name": "register_user",
-      "result": "bigint",
-      "signature": "beauty.register_user(text,text,text,text)",
+      "kind": "p",
+      "name": "archive_photo",
+      "result": null,
+      "signature": "beauty.archive_photo(bigint,text,bigint,text)",
       "security_definer": true
     },
     {
@@ -1678,9 +1621,16 @@
     },
     {
       "kind": "f",
-      "name": "accept_invitation",
+      "name": "moderate",
       "result": "bigint",
-      "signature": "beauty.accept_invitation(text,text)",
+      "signature": "beauty.moderate(bigint,text,bigint,text,text,text)",
+      "security_definer": true
+    },
+    {
+      "kind": "f",
+      "name": "save_work_interval",
+      "result": "bigint",
+      "signature": "beauty.save_work_interval(bigint,bigint,date,time without time zone,time without time zone,bigint)",
       "security_definer": true
     },
     {
@@ -1691,98 +1641,14 @@
       "security_definer": true
     },
     {
-      "kind": "f",
-      "name": "appointment_journal",
-      "result": "TABLE(appointment_id bigint, salon_id bigint, master_id bigint, client_name text, master_name text, service_name text, start_at timestamp without time zone, end_at timestamp without time zone, price numeric, status text)",
-      "signature": "beauty.appointment_journal(bigint,date,text)",
-      "security_definer": true
-    },
-    {
       "kind": "p",
       "name": "put_photo",
       "result": null,
       "signature": "beauty.put_photo(bigint,text,bigint,text,text,integer,text,integer)",
       "security_definer": true
-    },
-    {
-      "kind": "p",
-      "name": "archive_photo",
-      "result": null,
-      "signature": "beauty.archive_photo(bigint,text,bigint,text)",
-      "security_definer": true
     }
   ],
   "triggers": [
-    {
-      "name": "a_lock",
-      "table": "user_account",
-      "definition": "CREATE TRIGGER a_lock BEFORE INSERT OR DELETE OR UPDATE ON beauty.user_account FOR EACH STATEMENT EXECUTE FUNCTION beauty.trg_lock()"
-    },
-    {
-      "name": "a_lock",
-      "table": "district",
-      "definition": "CREATE TRIGGER a_lock BEFORE INSERT OR DELETE OR UPDATE ON beauty.district FOR EACH STATEMENT EXECUTE FUNCTION beauty.trg_lock()"
-    },
-    {
-      "name": "a_lock",
-      "table": "salon",
-      "definition": "CREATE TRIGGER a_lock BEFORE INSERT OR DELETE OR UPDATE ON beauty.salon FOR EACH STATEMENT EXECUTE FUNCTION beauty.trg_lock()"
-    },
-    {
-      "name": "a_lock",
-      "table": "service_type",
-      "definition": "CREATE TRIGGER a_lock BEFORE INSERT OR DELETE OR UPDATE ON beauty.service_type FOR EACH STATEMENT EXECUTE FUNCTION beauty.trg_lock()"
-    },
-    {
-      "name": "a_lock",
-      "table": "salon_service",
-      "definition": "CREATE TRIGGER a_lock BEFORE INSERT OR DELETE OR UPDATE ON beauty.salon_service FOR EACH STATEMENT EXECUTE FUNCTION beauty.trg_lock()"
-    },
-    {
-      "name": "a_lock",
-      "table": "master",
-      "definition": "CREATE TRIGGER a_lock BEFORE INSERT OR DELETE OR UPDATE ON beauty.master FOR EACH STATEMENT EXECUTE FUNCTION beauty.trg_lock()"
-    },
-    {
-      "name": "a_lock",
-      "table": "master_service",
-      "definition": "CREATE TRIGGER a_lock BEFORE INSERT OR DELETE OR UPDATE ON beauty.master_service FOR EACH STATEMENT EXECUTE FUNCTION beauty.trg_lock()"
-    },
-    {
-      "name": "a_lock",
-      "table": "work_interval",
-      "definition": "CREATE TRIGGER a_lock BEFORE INSERT OR DELETE OR UPDATE ON beauty.work_interval FOR EACH STATEMENT EXECUTE FUNCTION beauty.trg_lock()"
-    },
-    {
-      "name": "a_lock",
-      "table": "appointment",
-      "definition": "CREATE TRIGGER a_lock BEFORE INSERT OR DELETE OR UPDATE ON beauty.appointment FOR EACH STATEMENT EXECUTE FUNCTION beauty.trg_lock()"
-    },
-    {
-      "name": "a_lock",
-      "table": "salon_photo",
-      "definition": "CREATE TRIGGER a_lock BEFORE INSERT OR DELETE OR UPDATE ON beauty.salon_photo FOR EACH STATEMENT EXECUTE FUNCTION beauty.trg_lock()"
-    },
-    {
-      "name": "a_lock",
-      "table": "master_photo",
-      "definition": "CREATE TRIGGER a_lock BEFORE INSERT OR DELETE OR UPDATE ON beauty.master_photo FOR EACH STATEMENT EXECUTE FUNCTION beauty.trg_lock()"
-    },
-    {
-      "name": "a_lock",
-      "table": "review",
-      "definition": "CREATE TRIGGER a_lock BEFORE INSERT OR DELETE OR UPDATE ON beauty.review FOR EACH STATEMENT EXECUTE FUNCTION beauty.trg_lock()"
-    },
-    {
-      "name": "a_lock",
-      "table": "moderation_decision",
-      "definition": "CREATE TRIGGER a_lock BEFORE INSERT OR DELETE OR UPDATE ON beauty.moderation_decision FOR EACH STATEMENT EXECUTE FUNCTION beauty.trg_lock()"
-    },
-    {
-      "name": "a_lock",
-      "table": "master_invitation",
-      "definition": "CREATE TRIGGER a_lock BEFORE INSERT OR DELETE OR UPDATE ON beauty.master_invitation FOR EACH STATEMENT EXECUTE FUNCTION beauty.trg_lock()"
-    },
     {
       "name": "b_identity",
       "table": "user_account",

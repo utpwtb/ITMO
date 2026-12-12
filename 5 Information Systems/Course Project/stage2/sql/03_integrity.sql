@@ -1,21 +1,3 @@
--- A single transaction advisory lock serializes business writes in the teaching version.
--- All tables acquire it BEFORE STATEMENT, before row locks. Reads remain concurrent.
-CREATE FUNCTION beauty.lock_writes() RETURNS void LANGUAGE plpgsql VOLATILE
-SET search_path=pg_catalog,beauty AS $$
-BEGIN
- IF current_setting('transaction_isolation')<>'read committed' THEN
-  RAISE EXCEPTION 'Business writes require READ COMMITTED' USING ERRCODE='25000';
- END IF;
- PERFORM pg_advisory_xact_lock(407960,409297);
-END $$;
-CREATE FUNCTION beauty.trg_lock() RETURNS trigger LANGUAGE plpgsql
-SET search_path=pg_catalog,beauty AS $$ BEGIN PERFORM beauty.lock_writes(); RETURN NULL; END $$;
-DO $$ DECLARE t text; BEGIN
- FOREACH t IN ARRAY ARRAY['user_account','district','salon','service_type','salon_service','master',
-  'master_service','work_interval','appointment','salon_photo','master_photo','review','moderation_decision','master_invitation']
- LOOP EXECUTE format('CREATE TRIGGER a_lock BEFORE INSERT OR UPDATE OR DELETE ON beauty.%I FOR EACH STATEMENT EXECUTE FUNCTION beauty.trg_lock()',t); END LOOP;
-END $$;
-
 CREATE FUNCTION beauty.require_actor(p_id bigint,p_roles text[]) RETURNS beauty.user_account LANGUAGE plpgsql
 SET search_path=pg_catalog,beauty AS $$ DECLARE u beauty.user_account; BEGIN
  SELECT * INTO u FROM beauty.user_account WHERE user_id=p_id;
@@ -69,7 +51,7 @@ DO $$ DECLARE t text; BEGIN FOREACH t IN ARRAY ARRAY['salon','master','master_se
 END LOOP; END $$;
 
 CREATE FUNCTION beauty.trg_future_guard() RETURNS trigger LANGUAGE plpgsql SET search_path=pg_catalog,beauty AS $$
-DECLARE bad boolean; BEGIN
+DECLARE bad boolean; replacement tsrange; BEGIN
  IF TG_TABLE_NAME='master' THEN
   IF OLD.is_active AND NOT NEW.is_active THEN SELECT EXISTS(SELECT FROM beauty.appointment WHERE master_id=OLD.master_id AND status='CONFIRMED' AND end_at>beauty.local_now()) INTO bad; END IF;
  ELSIF TG_TABLE_NAME='salon_service' THEN
@@ -77,10 +59,15 @@ DECLARE bad boolean; BEGIN
  ELSIF TG_TABLE_NAME='master_service' THEN
   IF TG_OP='DELETE' OR (OLD.is_active AND NOT NEW.is_active) THEN SELECT EXISTS(SELECT FROM beauty.appointment WHERE master_id=OLD.master_id AND salon_service_id=OLD.salon_service_id AND status='CONFIRMED' AND end_at>beauty.local_now()) INTO bad; END IF;
  ELSIF TG_TABLE_NAME='work_interval' THEN
-  IF TG_OP='UPDATE' AND NEW.master_id<>OLD.master_id THEN RAISE EXCEPTION 'Work interval master is immutable' USING ERRCODE='23514'; END IF;
-  SELECT EXISTS(SELECT FROM beauty.appointment a WHERE a.master_id=OLD.master_id AND a.status='CONFIRMED' AND a.end_at>beauty.local_now()
-   AND NOT EXISTS(SELECT FROM beauty.work_interval w WHERE w.master_id=a.master_id AND w.work_interval_id<>OLD.work_interval_id AND w.slot @> a.slot)
-   AND NOT (TG_OP='UPDATE' AND NEW.master_id=a.master_id AND tsrange(NEW.work_date+NEW.start_time,NEW.work_date+NEW.end_time,'[)') @> a.slot)) INTO bad;
+  IF TG_OP='UPDATE' THEN
+   IF NEW.master_id<>OLD.master_id THEN RAISE EXCEPTION 'Work interval master is immutable' USING ERRCODE='23514'; END IF;
+   replacement:=tsrange(NEW.work_date+NEW.start_time,NEW.work_date+NEW.end_time,'[)');
+  END IF;
+  SELECT EXISTS(
+   SELECT FROM beauty.appointment a WHERE a.master_id=OLD.master_id
+    AND a.status='CONFIRMED' AND a.end_at>beauty.local_now() AND OLD.slot @> a.slot
+    AND (replacement IS NULL OR NOT replacement @> a.slot)
+  ) INTO bad;
  END IF;
  IF coalesce(bad,false) THEN RAISE EXCEPTION 'Change would invalidate a future appointment' USING ERRCODE='23514'; END IF;
  IF TG_OP='DELETE' THEN RETURN OLD; ELSE RETURN NEW; END IF;
@@ -94,22 +81,23 @@ CREATE FUNCTION beauty.trg_appointment() RETURNS trigger LANGUAGE plpgsql SET se
 DECLARE v_service beauty.salon_service; v_master beauty.master; v_salon beauty.salon; u beauty.user_account; v_slot tsrange; v_end timestamp;
 BEGIN
  IF TG_OP='DELETE' THEN RAISE EXCEPTION 'Appointments are historical records' USING ERRCODE='23514'; END IF;
- SELECT * INTO v_service FROM beauty.salon_service WHERE salon_service_id=NEW.salon_service_id;
- SELECT * INTO v_master FROM beauty.master WHERE master_id=NEW.master_id;
- SELECT * INTO v_salon FROM beauty.salon WHERE salon_id=v_service.salon_id;
  IF TG_OP='INSERT' THEN
   PERFORM beauty.require_actor(NEW.client_user_id,ARRAY['CLIENT']);
   IF NEW.status<>'CONFIRMED' THEN RAISE EXCEPTION 'A new appointment must be CONFIRMED' USING ERRCODE='23514'; END IF;
+  -- Keep the catalog and the covering work interval valid until booking commits.
+  SELECT * INTO v_service FROM beauty.salon_service WHERE salon_service_id=NEW.salon_service_id FOR SHARE;
+  SELECT * INTO v_master FROM beauty.master WHERE master_id=NEW.master_id FOR SHARE;
+  SELECT * INTO v_salon FROM beauty.salon WHERE salon_id=v_service.salon_id FOR SHARE;
   IF v_salon.publication_status IS DISTINCT FROM 'PUBLISHED' OR NOT coalesce(v_service.is_active,false)
    OR NOT coalesce(v_master.is_active,false) OR v_master.salon_id IS DISTINCT FROM v_service.salon_id
-   OR NOT EXISTS(SELECT FROM beauty.master_service WHERE master_id=NEW.master_id AND salon_service_id=NEW.salon_service_id AND is_active)
-   OR NOT EXISTS(SELECT FROM beauty.user_account WHERE user_id=v_master.user_id AND account_status='ACTIVE') THEN
+   OR NOT EXISTS(SELECT FROM beauty.master_service WHERE master_id=NEW.master_id AND salon_service_id=NEW.salon_service_id AND is_active FOR SHARE)
+   OR NOT EXISTS(SELECT FROM beauty.user_account WHERE user_id=v_master.user_id AND account_status='ACTIVE' FOR SHARE) THEN
    RAISE EXCEPTION 'Salon, master or service is unavailable' USING ERRCODE='23514'; END IF;
   IF NEW.start_at<beauty.local_now() OR NEW.start_at::date >= beauty.local_now()::date+30 THEN
    RAISE EXCEPTION 'Appointment is outside the 30-day horizon' USING ERRCODE='23514'; END IF;
   NEW.service_name_snapshot:=v_service.name; NEW.price_snapshot:=v_service.price; NEW.duration_snapshot:=v_service.duration_minutes;
   v_slot:=tsrange(NEW.start_at,NEW.start_at+make_interval(mins=>NEW.duration_snapshot),'[)');
-  IF NOT EXISTS(SELECT FROM beauty.work_interval WHERE master_id=NEW.master_id AND slot @> v_slot) THEN
+  IF NOT EXISTS(SELECT FROM beauty.work_interval WHERE master_id=NEW.master_id AND slot @> v_slot FOR SHARE) THEN
    RAISE EXCEPTION 'Appointment does not fit one working interval' USING ERRCODE='23514'; END IF;
  ELSE
   IF ROW(NEW.appointment_id,NEW.client_user_id,NEW.master_id,NEW.salon_service_id,NEW.start_at,NEW.service_name_snapshot,NEW.price_snapshot,NEW.duration_snapshot,NEW.created_at)
@@ -121,6 +109,8 @@ BEGIN
     THEN RAISE EXCEPTION 'Invalid or terminal status transition' USING ERRCODE='23514'; END IF;
    RETURN NEW;
   END IF;
+  SELECT * INTO v_master FROM beauty.master WHERE master_id=OLD.master_id;
+  SELECT * INTO v_salon FROM beauty.salon WHERE salon_id=v_master.salon_id;
   v_end:=OLD.end_at;
   IF NEW.status='CANCELLED' THEN
    u:=beauty.require_actor(NEW.cancelled_by_user_id,ARRAY['CLIENT','MASTER','OWNER','ADMIN']);
@@ -162,9 +152,14 @@ DECLARE n bigint; BEGIN
    IF NEW.salon_id<>OLD.salon_id THEN RAISE EXCEPTION 'Photo owner is immutable' USING ERRCODE='23514'; END IF;
   ELSE IF NEW.master_id<>OLD.master_id THEN RAISE EXCEPTION 'Photo owner is immutable' USING ERRCODE='23514'; END IF; END IF;
  END IF;
- IF NEW.visibility<>'ARCHIVED' THEN
-  IF TG_TABLE_NAME='salon_photo' THEN SELECT count(*) INTO n FROM beauty.salon_photo WHERE salon_id=NEW.salon_id AND visibility<>'ARCHIVED' AND file_path<>NEW.file_path;
-  ELSE SELECT count(*) INTO n FROM beauty.master_photo WHERE master_id=NEW.master_id AND visibility<>'ARCHIVED' AND file_path<>NEW.file_path; END IF;
+ IF NEW.visibility<>'ARCHIVED' AND (TG_OP='INSERT' OR OLD.visibility='ARCHIVED') THEN
+  IF TG_TABLE_NAME='salon_photo' THEN
+   PERFORM FROM beauty.salon WHERE salon_id=NEW.salon_id FOR NO KEY UPDATE;
+   SELECT count(*) INTO n FROM beauty.salon_photo WHERE salon_id=NEW.salon_id AND visibility<>'ARCHIVED';
+  ELSE
+   PERFORM FROM beauty.master WHERE master_id=NEW.master_id FOR NO KEY UPDATE;
+   SELECT count(*) INTO n FROM beauty.master_photo WHERE master_id=NEW.master_id AND visibility<>'ARCHIVED';
+  END IF;
   IF n>=20 THEN RAISE EXCEPTION 'Photo limit is 20' USING ERRCODE='23514'; END IF;
  END IF; RETURN NEW;
 END $$;
@@ -176,12 +171,12 @@ DECLARE cur text; nxt text; BEGIN
  IF TG_OP<>'INSERT' THEN RAISE EXCEPTION 'Moderation decisions are append-only' USING ERRCODE='23514'; END IF;
  PERFORM beauty.require_actor(NEW.admin_user_id,ARRAY['ADMIN']);
  IF NEW.photo_path IS NOT NULL THEN
-  IF NEW.target_salon_id IS NOT NULL THEN SELECT visibility INTO cur FROM beauty.salon_photo WHERE salon_id=NEW.target_salon_id AND file_path=NEW.photo_path;
-  ELSE SELECT visibility INTO cur FROM beauty.master_photo WHERE master_id=NEW.target_master_id AND file_path=NEW.photo_path; END IF;
- ELSIF NEW.target_review_id IS NOT NULL THEN SELECT visibility INTO cur FROM beauty.review WHERE review_id=NEW.target_review_id;
- ELSIF NEW.target_user_id IS NOT NULL THEN SELECT account_status INTO cur FROM beauty.user_account WHERE user_id=NEW.target_user_id;
- ELSIF NEW.target_master_id IS NOT NULL THEN SELECT u.account_status INTO cur FROM beauty.master m JOIN beauty.user_account u ON u.user_id=m.user_id WHERE m.master_id=NEW.target_master_id;
- ELSE SELECT publication_status INTO cur FROM beauty.salon WHERE salon_id=NEW.target_salon_id; END IF;
+  IF NEW.target_salon_id IS NOT NULL THEN SELECT visibility INTO cur FROM beauty.salon_photo WHERE salon_id=NEW.target_salon_id AND file_path=NEW.photo_path FOR NO KEY UPDATE;
+  ELSE SELECT visibility INTO cur FROM beauty.master_photo WHERE master_id=NEW.target_master_id AND file_path=NEW.photo_path FOR NO KEY UPDATE; END IF;
+ ELSIF NEW.target_review_id IS NOT NULL THEN SELECT visibility INTO cur FROM beauty.review WHERE review_id=NEW.target_review_id FOR NO KEY UPDATE;
+ ELSIF NEW.target_user_id IS NOT NULL THEN SELECT account_status INTO cur FROM beauty.user_account WHERE user_id=NEW.target_user_id FOR NO KEY UPDATE;
+ ELSIF NEW.target_master_id IS NOT NULL THEN SELECT u.account_status INTO cur FROM beauty.master m JOIN beauty.user_account u ON u.user_id=m.user_id WHERE m.master_id=NEW.target_master_id FOR NO KEY UPDATE OF u;
+ ELSE SELECT publication_status INTO cur FROM beauty.salon WHERE salon_id=NEW.target_salon_id FOR NO KEY UPDATE; END IF;
  nxt:=CASE
   WHEN NEW.action='HIDE' AND cur='PUBLISHED' AND (NEW.photo_path IS NOT NULL OR NEW.target_review_id IS NOT NULL) THEN 'HIDDEN'
   WHEN NEW.action='RESTORE' AND cur='HIDDEN' AND (NEW.photo_path IS NOT NULL OR NEW.target_review_id IS NOT NULL) THEN 'PUBLISHED'
